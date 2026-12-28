@@ -10,11 +10,14 @@ import relianceLogo from "../assets/companies/reliance.svg";
 import amazonLogo from "../assets/companies/amazon.svg";
 import jindalStainlessLogo from "../assets/companies/jindal-stainless.png";
 import sunPharmaLogo from "../assets/companies/sun-pharma.svg";
+import unnatiPhoto from "../assets/alumni/unnati.jpg";
+import abhishekPhoto from "../assets/alumni/abhishek_yadav.jpg";
+import souravPhoto from "../assets/alumni/sourav.jpg";
 
 const alumniCompanies = [
   {
     id: "hpcl",
-    name: "HPCL",
+    name: "Hindustan Petroleum Corporation Limited",
     shortName: "HPCL",
     logo: hpclLogo,
     logoClass: "h-11 w-auto max-w-full",
@@ -41,6 +44,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "unnati.jpg",
+        photo: unnatiPhoto,
         linkedin: "https://www.linkedin.com/in/unnati-khadatkar-563a3628b/",
         email: "unnatipskhadatkar3022@gmail.com",
       },
@@ -59,6 +63,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "abhishek_yadav.JPG",
+        photo: abhishekPhoto,
         linkedin: "https://www.linkedin.com/in/abhi9840/",
         email: "abhisheky.ic.27@nitj.ac.in",
       },
@@ -111,6 +116,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "sourav.jpg",
+        photo: souravPhoto,
         linkedin: "https://www.linkedin.com/in/sourav-sharma-nitj-b5581627b/",
         email: "souravsharma113377@gmail.com",
       },
@@ -314,7 +320,7 @@ const AlumniNetwork = () => {
                       <img
                         loading="lazy"
                         decoding="async"
-                        src={getimageURL(student.profilePic)}
+                        src={student.photo || getimageURL(student.profilePic)}
                         alt={student.name}
                         className="w-full h-full object-cover object-top"
                       />
