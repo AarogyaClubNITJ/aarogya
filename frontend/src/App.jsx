@@ -4,6 +4,7 @@ import Team from './components/Team'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Mainpage from './components/Mainpage'
 import Gallery from './components/Gallery'
+import AlumniNetwork from './components/AlumniNetwork'
 import MainBlood from './components/MainBlood'
 import Quiz from './components/Quiz'
 import LaunchScreen from './components/LaunchScreen'
@@ -48,6 +49,14 @@ const router=createBrowserRouter(
         <Gallery />
       </div>
 
+    },
+    {
+      path:"/alumni",
+      element:
+      <div>
+        <Navbar />
+        <AlumniNetwork />
+      </div>
     },
     {path:"/bloodbank",
       element:

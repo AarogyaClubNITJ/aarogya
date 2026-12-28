@@ -124,6 +124,18 @@ const Hero = () => {
                     src={flower}
                     alt="Decorative flower"
                 />
+                {/* Alumni Network button */}
+                <Link to="/alumni">
+                    <motion.div
+                        className='mt-3 md:mt-4 relative z-40'
+                        initial={AnimationProps.initial}
+                        animate={AnimationProps.animate}
+                        transition={AnimationProps.transition}
+                    >
+                        <Button buttonColor="#406ED5" textColor="white" buttonText="Alumni Network" />
+                    </motion.div>
+                </Link>
+
                 {/* Temporarily hidden - uncomment to re-enable Quiz and Blood Bank */}
                 {/* <Link to="/quiz">
                     <motion.div
@@ -155,7 +167,7 @@ const Hero = () => {
             {/* Marquee */}
             <Marquee
                 autoFill={true}
-                className='w-full md:w-[80vw] text-xl sm:text-2xl md:text-3xl font-bold fixed mt-[180px] sm:mt-[200px] select-none overflow-hidden'
+                className='w-full md:w-[80vw] text-xl sm:text-2xl md:text-3xl font-bold fixed mt-[150px] sm:mt-[170px] select-none overflow-hidden'
                 gradient={true}
                 gradientColor='white'
                 pauseOnHover={true}

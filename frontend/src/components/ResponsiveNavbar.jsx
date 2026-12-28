@@ -76,6 +76,7 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
                   { name: "Home", link: "/" },
                   { name: "Team", link: "/team" },
                   { name: "Gallery", link: "/gallery" },
+                  { name: "Alumni Network", link: "/alumni" },
                   // Temporarily hidden - uncomment to re-enable Quiz and Blood Bank
                   // { name: "Quiz", link: "/quiz" },
                   // { name: "Blood Bank", link: "/bloodbank" },
