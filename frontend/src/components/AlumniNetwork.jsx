@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowLeft, Linkedin, Mail } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
 import { getimageURL } from "../utils/image-utils";
 
 import hpclLogo from "../assets/companies/hpcl.svg";
@@ -211,18 +210,8 @@ const AlumniNetwork = () => {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.1 }}
-      className="sm:mx-20 mx-5 rounded-3xl mt-8 mb-14 overflow-hidden flex flex-col items-center font-Basic bg-[#fcfbfc] px-5 sm:px-8 py-8 sm:py-10"
+      className="sm:mx-20 mx-5 rounded-3xl mt-8 mb-14 overflow-hidden flex flex-col items-center font-Basic bg-[#fcfbfc] px-5 sm:px-8 py-10 sm:py-12"
     >
-      <div className="w-full max-w-5xl flex justify-start mb-4">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-medium text-gray-700 hover:border-[#406ED5] hover:text-[#406ED5] hover:bg-[#E8F1FF]/40 shadow-sm transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#406ED5]"
-        >
-          <ArrowLeft size={16} />
-          Back to Home
-        </Link>
-      </div>
-
       <p className="bg-[#D8F7FF] text-green-900 px-4 py-1 rounded-3xl text-sm font-medium">
         Alumni Network
       </p>
