@@ -33,8 +33,9 @@ const Navbar = () => {
                 <li><NavLink to='/team' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Teams</NavLink></li>
                 <li><NavLink to='/gallery' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Gallery</NavLink></li>
                 {/* <li className='cursor-pointer hover:text-blue-700'><Link to='/bloodbank'>Blood Bank</Link></li> */}
-                <li><NavLink to='/quiz' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Quiz</NavLink></li>
-                <li><NavLink to='/bloodbank' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Blood Bank</NavLink></li>
+                {/* Temporarily hidden - uncomment to re-enable Quiz and Blood Bank */}
+                {/* <li><NavLink to='/quiz' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Quiz</NavLink></li>
+                <li><NavLink to='/bloodbank' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Blood Bank</NavLink></li> */}
                 {/* <li className='cursor-pointer hover:text-blue-700'>Contact Us</li> */}
             </ul>
             <div className='flex gap-4 items-center'>

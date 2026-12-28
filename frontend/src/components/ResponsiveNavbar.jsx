@@ -76,8 +76,9 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
                   { name: "Home", link: "/" },
                   { name: "Team", link: "/team" },
                   { name: "Gallery", link: "/gallery" },
-                  { name: "Quiz", link: "/quiz" },
-                  { name: "Blood Bank", link: "/bloodbank" },
+                  // Temporarily hidden - uncomment to re-enable Quiz and Blood Bank
+                  // { name: "Quiz", link: "/quiz" },
+                  // { name: "Blood Bank", link: "/bloodbank" },
                 ].map((item) => (
                   <motion.li
                     key={item.name}

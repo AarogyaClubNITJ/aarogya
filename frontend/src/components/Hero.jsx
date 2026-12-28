@@ -124,8 +124,8 @@ const Hero = () => {
                     src={flower}
                     alt="Decorative flower"
                 />
-                {/* Button */}
-                <Link to="/quiz">
+                {/* Temporarily hidden - uncomment to re-enable Quiz and Blood Bank */}
+                {/* <Link to="/quiz">
                     <motion.div
                         className='mt-2 md:mt-3 relative z-40'
                         initial={AnimationProps.initial}
@@ -149,13 +149,13 @@ const Hero = () => {
                         <Button buttonColor="#406ED5" textColor="white" buttonText="Blood Bank" />
 
                     </motion.div>
-                </Link>
+                </Link> */}
             </motion.div>
 
             {/* Marquee */}
             <Marquee
                 autoFill={true}
-                className='w-full md:w-[80vw] text-xl sm:text-2xl md:text-3xl font-bold fixed mt-[150px] select-none overflow-hidden'
+                className='w-full md:w-[80vw] text-xl sm:text-2xl md:text-3xl font-bold fixed mt-[180px] sm:mt-[200px] select-none overflow-hidden'
                 gradient={true}
                 gradientColor='white'
                 pauseOnHover={true}
