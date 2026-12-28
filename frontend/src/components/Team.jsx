@@ -5,19 +5,31 @@ import { useState } from 'react';
 const teamData = [
   // Student Coordinators
   {
-    id: 1,
-    name: "Sarthak Maheshwari",
-    position: "Student Coordinator",
-    profilePic: "Sarthak Maheshwari.png",
-  },
-  {
     id: 2,
     name: "Aman Gautam",
     position: "Student Coordinator",
     profilePic: "Aman_Gautam.jpg",
   },
+  {
+    id: 8,
+    name: "Amrinder Singh",
+    position: "Student Coordinator",
+    profilePic: "amrindersingh.jpeg",
+  },
+  {
+    id: 4,
+    name: "Pratistha Jadia",
+    position: "Student Coordinator",
+    profilePic: "pratisthajadia.jpg",
+  },
 
-  // Outreach Team
+  // Mentors
+  {
+    id: 1,
+    name: "Sarthak Maheshwari",
+    position: "Mentor",
+    profilePic: "Sarthak Maheshwari.png",
+  },
   {
     id: 5,
     name: "Abhishek Yadav",
@@ -80,12 +92,6 @@ const teamData = [
   },
 
   // Technical Team
-  {
-    id: 4,
-    name: "Pratistha Jadia",
-    position: "Outreach Lead",
-    profilePic: "pratisthajadia.jpg",
-  },
   {
     id: 32,
     name: "Harshita",
@@ -187,12 +193,6 @@ const teamData = [
     profilePic: "aditimahajan.jpg",
   },
   {
-    id: 8,
-    name: "Amrinder Singh",
-    position: "Social Media Head",
-    profilePic: "amrindersingh.jpeg",
-  },
-  {
     id: 24,
     name: "Sakshi ",
     position: "Social Media Lead",
@@ -209,12 +209,6 @@ const teamData = [
     name: "Aryan Shukla",
     position: "Social Media Executive",
     profilePic: "aryanshukla.JPG",
-  },
-  {
-    id: 27,
-    name: "Tanvi",
-    position: "Social Media Executive",
-    profilePic: "tanvi.jpg",
   },
   {
     id: 28,
