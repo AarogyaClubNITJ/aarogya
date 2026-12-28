@@ -124,7 +124,7 @@ const Hero = () => {
                     src={flower}
                     alt="Decorative flower"
                 />
-                {/* Alumni Network button */}
+                {/* Alumni Connect button */}
                 <Link to="/alumni">
                     <motion.div
                         className='mt-3 md:mt-4 relative z-40'
@@ -132,7 +132,7 @@ const Hero = () => {
                         animate={AnimationProps.animate}
                         transition={AnimationProps.transition}
                     >
-                        <Button buttonColor="#406ED5" textColor="white" buttonText="Alumni Network" />
+                        <Button buttonColor="#406ED5" textColor="white" buttonText="Alumni Connect" />
                     </motion.div>
                 </Link>
 

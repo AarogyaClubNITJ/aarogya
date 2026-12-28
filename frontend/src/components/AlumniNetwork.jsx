@@ -213,7 +213,7 @@ const AlumniNetwork = () => {
       className="sm:mx-20 mx-5 rounded-3xl mt-8 mb-14 overflow-hidden flex flex-col items-center font-Basic bg-[#fcfbfc] px-5 sm:px-8 py-10 sm:py-12"
     >
       <p className="bg-[#D8F7FF] text-green-900 px-4 py-1 rounded-3xl text-sm font-medium">
-        Alumni Network
+        Alumni Connect
       </p>
 
       <h2 className="text-3xl sm:text-5xl font-semibold text-green-900 mt-4 text-center leading-tight">
