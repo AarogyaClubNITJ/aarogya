@@ -75,6 +75,14 @@ const alumniCompanies = [
         linkedin: "https://www.linkedin.com/in/unnati-khadatkar-563a3628b/",
         email: "unnatipskhadatkar3022@gmail.com",
       },
+      {
+        name: "Aman Gautam",
+        branch: "ICE",
+        batch: "2023-2027",
+        profilePic: "Aman_Gautam.jpg",
+        linkedin: "https://www.linkedin.com/in/sourav-sharma-nitj-b5581627b/",
+        email: "souravsharma113377@gmail.com",
+      },
     ],
   },
   {
@@ -305,13 +313,13 @@ const AlumniNetwork = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-6 sm:gap-7">
+            <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
               {selectedCompany.students.map((student) => {
                 const hasLinkedIn = Boolean(student.linkedin);
                 return (
                   <div
                     key={`${selectedCompany.id}-${student.name}`}
-                    className="flex flex-col items-center bg-white border border-gray-100 rounded-2xl p-4 w-full max-w-[245px] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                    className="flex flex-col items-center bg-white border border-gray-100 rounded-2xl p-4 w-full max-w-[230px] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <div className="w-full aspect-square rounded-xl overflow-hidden bg-gray-100">
                       <img
