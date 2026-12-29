@@ -1,69 +1,143 @@
-
-import { useState } from 'react';
-import aarogya from '../assets/aarogya.png'
-import logo from '../assets/nitjlogo.png'
-import Button from './Button'
-import { motion } from 'motion/react'
-import { GiHamburgerMenu } from "react-icons/gi";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { IoMailOutline } from "react-icons/io5";
+import { useState, useEffect } from 'react';
+import aarogya from '../assets/aarogya.png';
+import logo from '../assets/nitjlogo.png';
+import Button from './Button';
+import { Menu } from 'lucide-react';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { IoMailOutline } from 'react-icons/io5';
 import ResponsiveNavbar from './ResponsiveNavbar';
-import {Link, NavLink} from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom';
 
+const navLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/team', label: 'Teams' },
+  { to: '/gallery', label: 'Gallery' },
+  { to: '/alumni', label: 'Alumni Connect' },
+  // Temporarily hidden - uncomment to re-enable Quiz and Blood Bank
+  // { to: '/quiz', label: 'Quiz' },
+  // { to: '/bloodbank', label: 'Blood Bank' },
+];
 
 const Navbar = () => {
-    const [open, setopen] = useState(false)
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    return (
-        <>
-        <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex justify-around mt-1 bg-white font-Basic items-center">
-            <div className="flex gap-5 items-center">
-                <img src={logo} alt="nit jalandhar logo" className='w-12' />
-                <img src={aarogya} alt="aarogya logo" className='w-16' />
+  return (
+    <>
+      <header
+        className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 border-b ${
+          scrolled ? 'border-slate-200 shadow-sm' : 'border-slate-100'
+        }`}
+      >
+        {/* Subtle brand color bar */}
+        <div className="h-1 w-full bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A]" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <img src={logo} alt="NIT Jalandhar logo" className="w-11 h-11 object-contain" />
+            <img src={aarogya} alt="Aarogya Club logo" className="w-14 h-14 object-contain" />
+            <div className="hidden xl:flex flex-col leading-tight pl-0.5">
+              <span className="font-display font-extrabold text-lg text-[#1E3A8A]">
+                Aarogya Club
+              </span>
+              <span className="text-xs font-medium text-slate-500">
+                NIT Jalandhar
+              </span>
             </div>
-            <ul className="sm:flex hidden gap-1 items-center text-base lg:text-lg">
-                <li><NavLink to='/' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Home</NavLink></li>
-                {/* <li className='cursor-pointer hover:text-blue-700'><a href="#goals">Goals</a></li>
-                <li className='cursor-pointer hover:text-blue-700'><a href='#events'>Events</a></li> */}
-                <li><NavLink to='/team' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Teams</NavLink></li>
-                <li><NavLink to='/gallery' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Gallery</NavLink></li>
-                <li><NavLink to='/alumni' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Alumni Connect</NavLink></li>
-                {/* <li className='cursor-pointer hover:text-blue-700'><Link to='/bloodbank'>Blood Bank</Link></li> */}
-                {/* Temporarily hidden - uncomment to re-enable Quiz and Blood Bank */}
-                {/* <li><NavLink to='/quiz' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Quiz</NavLink></li>
-                <li><NavLink to='/bloodbank' className={({ isActive }) => `rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-[#E8F1FF] hover:text-[#406ED5] ${isActive ? 'bg-[#E8F1FF] text-[#406ED5]' : 'text-gray-800'}`}>Blood Bank</NavLink></li> */}
-                {/* <li className='cursor-pointer hover:text-blue-700'>Contact Us</li> */}
-            </ul>
-            <div className='flex gap-4 items-center'>
-                <div className='hidden sm:flex gap-3 items-center'>
-                    <a href="https://www.instagram.com/aarogya_nitj/" target="_blank" rel="noreferrer" aria-label="Visit Aarogya on Instagram" title="Instagram">
-                        <FaInstagram size="1.7em" className="text-[#E4405F] cursor-pointer hover:opacity-75" />
-                    </a>
-                    <a href="mailto:aarogyaclub@nitj.ac.in" aria-label="Email Aarogya" title="Email">
-                        <IoMailOutline size="1.8em" className="text-[#EA4335] cursor-pointer hover:opacity-75" />
-                    </a>
-                    <a href="https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1" target="_blank" rel="noreferrer" aria-label="Join Aarogya on WhatsApp" title="WhatsApp">
-                        <FaWhatsapp size="1.7em" className="text-[#25D366] cursor-pointer hover:opacity-75" />
-                    </a>
-                </div>
-                <Button buttonColor="#40916c" textColor="white" buttonText="JOIN US" redirect="https://linktr.ee/aarogya_nitj" />
-                 <div className='sm:hidden block'>
-                    <GiHamburgerMenu 
-                        onClick={() => setopen(!open)} 
-                        size="2em" 
-                        className="cursor-pointer" 
-                    />
-                </div> 
-            </div>
-        </motion.div>
-        <ResponsiveNavbar open={open} setOpen={setopen}/>
-        </>
-    )
-}
+          </Link>
 
-export default Navbar
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-3"
+          >
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) =>
+                  `relative inline-flex items-center justify-center px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap border transition-all duration-200 hover:-translate-y-0.5 overflow-hidden ${
+                    isActive
+                      ? 'border-blue-400/70 text-white shadow-[0_5px_14px_-5px_rgba(37,99,235,0.45)] [background:linear-gradient(90deg,#EC4865_0%,#EC4865_50%,#3B82F6_50%,#3B82F6_100%)]'
+                      : 'border-slate-200 text-slate-800 hover:border-blue-300/80 hover:text-slate-900 hover:shadow-sm [background:linear-gradient(90deg,#FDE2E7_0%,#FDE2E7_50%,#DBEAFE_50%,#DBEAFE_100%)] hover:[background:linear-gradient(90deg,#F8B4C2_0%,#F8B4C2_50%,#93C5FD_50%,#93C5FD_100%)]'
+                  }`
+                }
+              >
+                {/* Soft subtle sheen */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2 top-0.5 h-[38%] rounded-full bg-white/35"
+                />
+                <span className="relative">
+                  {link.label}
+                </span>
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden lg:flex items-center gap-1">
+              <a
+                href="https://www.instagram.com/aarogya_nitj/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#E4405F] hover:bg-[#E4405F]/10 transition-colors"
+              >
+                <FaInstagram size={19} />
+              </a>
+              <a
+                href="mailto:aarogyaclub@nitj.ac.in"
+                aria-label="Email"
+                title="Email"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#EA4335] hover:bg-[#EA4335]/10 transition-colors"
+              >
+                <IoMailOutline size={20} />
+              </a>
+              <a
+                href="https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/10 transition-colors"
+              >
+                <FaWhatsapp size={19} />
+              </a>
+            </div>
+
+            <div className="hidden sm:block">
+              <Button
+                buttonText="Join Us"
+                variant="green"
+                redirect="https://linktr.ee/aarogya_nitj"
+                className="min-h-[38px] px-5 py-1.5 text-sm rounded-full"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-label="Open menu"
+              className="md:hidden w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50"
+            >
+              <Menu size={21} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <ResponsiveNavbar open={open} setOpen={setOpen} />
+    </>
+  );
+};
+
+export default Navbar;

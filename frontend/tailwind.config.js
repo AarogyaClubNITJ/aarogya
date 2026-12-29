@@ -7,17 +7,30 @@ export default {
   ],
   theme: {
     extend: {
-      fontFamily:{
-        Basic: ['Roboto']
+      fontFamily: {
+        Basic: ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
-      backgroundImage: {
-        hero: "url('../assets/rectangles.svg')",
+      colors: {
+        aarogya: {
+          blue: '#1D4ED8',
+          navy: '#1E3A8A',
+          sky: '#EFF6FF',
+          gold: '#E5A538',
+          cream: '#FFFBEB',
+          green: '#15803D',
+          mint: '#ECFDF5',
+          coral: '#E11D48',
+          blush: '#FFF1F2',
+        },
       },
       boxShadow: {
-        custom: '8px 8px 0 rgba(0, 0, 0, 1)',
+        card: '0 2px 10px rgba(15, 23, 42, 0.05), 0 12px 30px -14px rgba(30, 58, 138, 0.14)',
+        soft: '0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 16px -8px rgba(15, 23, 42, 0.08)',
+        lift: '0 6px 16px rgba(15, 23, 42, 0.08), 0 20px 36px -14px rgba(30, 58, 138, 0.18)',
       },
     },
   },
   plugins: [],
 }
-

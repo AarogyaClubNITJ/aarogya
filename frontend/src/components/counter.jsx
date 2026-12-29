@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 
 const VisitCounter = () => {
   const [showIframe, setShowIframe] = useState(false);
@@ -10,14 +10,15 @@ const VisitCounter = () => {
   if (!showIframe) return null;
 
   return (
-    <div className="absolute sm:right-0 md:right-4 bottom-0 mb-4 hidden sm:block">
+    <div className="hidden sm:inline-flex items-center justify-center rounded-lg bg-white/95 px-2 py-0.5 shadow-sm overflow-hidden">
       <iframe
         src="/visitor-counter.html"
         title="Visitor Counter"
         style={{
-          width: "200px",
-          height: "100px",
-          overflow: "hidden",
+          width: '120px',
+          height: '32px',
+          overflow: 'hidden',
+          border: 0,
         }}
         scrolling="no"
       />

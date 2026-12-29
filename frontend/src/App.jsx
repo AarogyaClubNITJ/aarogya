@@ -9,7 +9,6 @@ import MainBlood from './components/MainBlood'
 import Quiz from './components/Quiz'
 import LaunchScreen from './components/LaunchScreen'
 import { AuthProvider } from './context/AuthContext'
-import VisitCounter from './components/counter'
 import AdminLogin from './quizorientation/AdminLogin'
 import DisplayScreen from './quizorientation/DisplayScreen'
 import OrientationJoin from './quizorientation/OrientationJoin'
@@ -35,27 +34,30 @@ const router=createBrowserRouter(
     {
       path:"/team",
       element: 
-      <div>
+      <div className="bg-white min-h-screen">
         <Navbar />
-        <Team />  
+        <Team />
+        <Footer />
       </div>
       
     },
     {
       path:"/gallery",
       element: 
-      <div>
+      <div className="bg-white min-h-screen">
         <Navbar />
         <Gallery />
+        <Footer />
       </div>
 
     },
     {
       path:"/alumni",
       element:
-      <div>
+      <div className="bg-white min-h-screen">
         <Navbar />
         <AlumniNetwork />
+        <Footer />
       </div>
     },
     {path:"/bloodbank",
@@ -95,9 +97,8 @@ const router=createBrowserRouter(
 function App() {
   return (
     <AuthProvider>
-      <div className="relative min-h-screen">
+      <div className="relative min-h-screen bg-white text-slate-900">
         <RouterProvider router={router} />
-        <VisitCounter /> 
       </div>
     </AuthProvider>
   )
