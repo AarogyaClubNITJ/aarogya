@@ -16,6 +16,33 @@ import souravPhoto from "../assets/alumni/sourav.jpg";
 
 const alumniCompanies = [
   {
+    id: "siemens-energy",
+    name: "Siemens Energy India Limited",
+    shortName: "Siemens Energy",
+    logo: siemensEnergyLogo,
+    logoClass: "h-8 sm:h-9 w-auto max-w-full",
+    headerLogoClass: "h-9 w-auto max-w-full",
+    students: [
+      {
+        name: "Abhishek Yadav",
+        branch: "ICE",
+        batch: "2023-2027",
+        profilePic: "abhishek_yadav.JPG",
+        photo: abhishekPhoto,
+        linkedin: "https://www.linkedin.com/in/abhi9840/",
+        email: "abhisheky.ic.27@nitj.ac.in",
+      },
+      {
+        name: "Muskan Kaur",
+        branch: "ICE",
+        batch: "2023-2027",
+        profilePic: "muskan.jpg",
+        linkedin: "https://www.linkedin.com/in/muskan-kaur-447337277/",
+        email: "kaurmuskankaur76@gmail.com",
+      },
+    ],
+  },
+  {
     id: "hpcl",
     name: "Hindustan Petroleum Corporation Limited",
     shortName: "HPCL",
@@ -47,33 +74,6 @@ const alumniCompanies = [
         photo: unnatiPhoto,
         linkedin: "https://www.linkedin.com/in/unnati-khadatkar-563a3628b/",
         email: "unnatipskhadatkar3022@gmail.com",
-      },
-    ],
-  },
-  {
-    id: "siemens-energy",
-    name: "Siemens Energy India Limited",
-    shortName: "Siemens Energy",
-    logo: siemensEnergyLogo,
-    logoClass: "h-8 sm:h-9 w-auto max-w-full",
-    headerLogoClass: "h-9 w-auto max-w-full",
-    students: [
-      {
-        name: "Abhishek Yadav",
-        branch: "ICE",
-        batch: "2023-2027",
-        profilePic: "abhishek_yadav.JPG",
-        photo: abhishekPhoto,
-        linkedin: "https://www.linkedin.com/in/abhi9840/",
-        email: "abhisheky.ic.27@nitj.ac.in",
-      },
-      {
-        name: "Muskan Kaur",
-        branch: "ICE",
-        batch: "2023-2027",
-        profilePic: "muskan.jpg",
-        linkedin: "https://www.linkedin.com/in/muskan-kaur-447337277/",
-        email: "kaurmuskankaur76@gmail.com",
       },
     ],
   },
@@ -243,11 +243,10 @@ const AlumniNetwork = () => {
                 aria-pressed={isSelected}
                 aria-label={company.name}
                 title={company.name}
-                className={`snap-start group flex flex-col items-center justify-between gap-1.5 px-2 py-2.5 h-[92px] w-[128px] xl:w-full shrink-0 rounded-xl border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#406ED5] ${
-                  isSelected
+                className={`snap-start group flex flex-col items-center justify-between gap-1.5 px-2 py-2.5 h-[92px] w-[128px] xl:w-full shrink-0 rounded-xl border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#406ED5] ${isSelected
                     ? "border-[#406ED5] bg-[#E8F1FF]/55 ring-2 ring-[#406ED5]/20 shadow-[0_6px_18px_-6px_rgba(64,110,213,0.35)] -translate-y-0.5"
                     : "border-gray-200/80 bg-white hover:border-[#406ED5]/50 hover:shadow-sm"
-                }`}
+                  }`}
               >
                 <div className="w-full flex-1 flex items-center justify-center px-1.5">
                   <img
@@ -255,15 +254,13 @@ const AlumniNetwork = () => {
                     alt={`${company.name} logo`}
                     loading="eager"
                     decoding="async"
-                    className={`${company.logoClass} object-contain transition-transform duration-200 ${
-                      isSelected ? "scale-[1.03]" : "group-hover:scale-[1.03]"
-                    }`}
+                    className={`${company.logoClass} object-contain transition-transform duration-200 ${isSelected ? "scale-[1.03]" : "group-hover:scale-[1.03]"
+                      }`}
                   />
                 </div>
                 <span
-                  className={`text-[11px] font-semibold text-center leading-tight whitespace-nowrap truncate max-w-full ${
-                    isSelected ? "text-[#406ED5]" : "text-gray-700"
-                  }`}
+                  className={`text-[11px] font-semibold text-center leading-tight whitespace-nowrap truncate max-w-full ${isSelected ? "text-[#406ED5]" : "text-gray-700"
+                    }`}
                 >
                   {company.shortName}
                 </span>
