@@ -35,6 +35,7 @@ const teamData = [
     name: "Abhishek Yadav",
     position: "Mentor",
     profilePic: "abhishek_yadav.JPG",
+    objectPos: "50% 56%",
   },
   {
     id: 13,
@@ -65,6 +66,7 @@ const teamData = [
     name: "Vrinda ",
     position: "Technical Lead",
     profilePic: "vrinda copy.jpg",
+    objectPos: "50% 72%",
   },
   {
     id: 24,
@@ -121,6 +123,7 @@ const teamData = [
     name: "Ayush Yadav",
     position: "Management Head",
     profilePic: "ayushyadav.jpeg",
+    objectPos: "65% 60%",
   },
 
   // Content Creation
@@ -129,6 +132,7 @@ const teamData = [
     name: "Sourav Sharma",
     position: "Management Head",
     profilePic: "sourav.jpg",
+    objectPos: "50% 48%",
   },
   {
     id: 6,
@@ -141,18 +145,21 @@ const teamData = [
     name: "Basant",
     position: "Management Lead",
     profilePic: "basant.jpeg",
+    objectPos: "50% 44%",
   },
   {
     id: 35,
     name: "Unnati",
     position: "Management Executive",
     profilePic: "unnati.jpg",
+    objectPos: "42% 85%",
   },
   {
     id: 20,
     name: "Jigyasa",
     position: "Management Executive",
     profilePic: "JIGYASA.jpg",
+    objectPos: "50% 15%",
   },
   {
     id: 17,
@@ -191,12 +198,14 @@ const teamData = [
     name: "Aditi Mahajan",
     position: "Social Media Head",
     profilePic: "aditimahajan.jpg",
+    objectPos: "50% 40%",
   },
   {
     id: 24,
     name: "Sakshi ",
     position: "Social Media Lead",
     profilePic: "sakshi copy.jpg",
+    objectPos: "50% 58%",
   },
   {
     id: 25,
@@ -209,6 +218,7 @@ const teamData = [
     name: "Aryan Shukla",
     position: "Social Media Executive",
     profilePic: "aryanshukla.JPG",
+    objectPos: "50% 62%",
   },
   {
     id: 28,
@@ -248,161 +258,112 @@ const teamData = [
   },
 ];
 
+const getRoleBadgeClass = (position) => {
+  if (position.includes('Coordinator')) return 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]';
+  if (position.includes('Mentor')) return 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]';
+  if (position.includes('Technical')) return 'bg-[#EFF6FF] text-[#1E40AF] border-[#BFDBFE]';
+  if (position.includes('Outreach')) return 'bg-[#ECFDF5] text-[#15803D] border-[#BBF7D0]';
+  if (position.includes('Management')) return 'bg-[#F0FDF4] text-[#166534] border-[#BBF7D0]';
+  if (position.includes('Design')) return 'bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]';
+  if (position.includes('Social Media')) return 'bg-[#F5F3FF] text-[#6D28D9] border-[#DDD6FE]';
+  if (position.includes('Content')) return 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]';
+  return 'bg-slate-100 text-slate-700 border-slate-200';
+};
+
+const filterOptions = [
+  { label: 'All', value: null },
+  { label: 'Coordinators', value: 'Student Coordinator' },
+  { label: 'Management', value: 'Management' },
+  { label: 'Social Media', value: 'Social Media' },
+  { label: 'Outreach', value: 'Outreach' },
+  { label: 'Technical', value: 'Technical' },
+];
+
 const Team = () => {
   const [selection, setSelection] = useState(null);
 
-  function handleAll() {
-    setSelection(null);
-  }
-
-  function handleCoordinator() {
-    setSelection("Student Coordinator");
-  }
-
-  function handleManagement() {
-    setSelection("Management");
-  }
-
-  function handleSocialMedia() {
-    setSelection("Social Media");
-  }
-
-  function handleOutreach() {
-    setSelection("Outreach");
-  }
-
-  function handleTechnical() {
-    setSelection("Technical");
-  }
-
   // Filter team members
   const filteredTeam = selection
-    ? teamData.filter((member) =>
-        member.position.includes(selection)
-      )
+    ? teamData.filter((member) => member.position.includes(selection))
     : teamData;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.5 }}
-    >
-      <div className="min-w-screen sm:mx-20 mx-5 rounded-3xl mt-10 overflow-hidden flex flex-col justify-center items-center font-Basic bg-[#fcfbfc]">
+    <section className="min-h-screen bg-gradient-to-b from-[#EFF6FF]/70 via-white to-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="max-w-7xl mx-auto flex flex-col items-center"
+      >
+        <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] text-xs font-bold">
+          Meet the Team
+        </span>
 
-        <p className="mt-10 bg-red-400 px-4 py-1 rounded-3xl">
-          We're here!
+        <h1 className="mt-3.5 font-display text-3xl sm:text-5xl font-extrabold text-[#1E3A8A] text-center leading-tight">
+          The Minds &amp; Hands Behind Aarogya
+        </h1>
+
+        <p className="mt-3 text-slate-600 text-center max-w-xl text-sm sm:text-base">
+          Coordinators, mentors, and volunteers keeping NIT Jalandhar&apos;s wellness initiatives running strong.
         </p>
 
-        <h2 className="text-2xl sm:text-6xl font-semibold text-green-900 mt-4 text-center">
-          The Minds and Hands
-          <span className="block">Shaping Aarogya Club</span>
-        </h2>
-
-        <div className="flex gap-7 mt-7 flex-1 flex-wrap justify-center">
-
-          {/* All */}
-          <div
-            className={`px-4 py-1 rounded-xl cursor-pointer ${
-              selection === null
-                ? "bg-gray-400"
-                : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            onClick={handleAll}
-          >
-            All
-          </div>
-
-          {/* Coordinators */}
-          <div
-            className={`px-4 py-1 rounded-xl cursor-pointer ${
-              selection === "Student Coordinator"
-                ? "bg-gray-400"
-                : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            onClick={handleCoordinator}
-          >
-            Coordinators
-          </div>
-
-          {/* Management */}
-          <div
-            className={`px-4 py-1 rounded-xl cursor-pointer ${
-              selection === "Management"
-                ? "bg-gray-400"
-                : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            onClick={handleManagement}
-          >
-            Management
-          </div>
-
-          {/* Social Media */}
-          <div
-            className={`px-4 py-1 rounded-xl cursor-pointer ${
-              selection === "Social Media"
-                ? "bg-gray-400"
-                : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            onClick={handleSocialMedia}
-          >
-            Social Media
-          </div>
-
-          {/* Outreach */}
-          <div
-            className={`px-4 py-1 rounded-xl cursor-pointer ${
-              selection === "Outreach"
-                ? "bg-gray-400"
-                : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            onClick={handleOutreach}
-          >
-            Outreach
-          </div>
-
-          {/* Technical */}
-          <div
-            className={`px-4 py-1 rounded-xl cursor-pointer ${
-              selection === "Technical"
-                ? "bg-gray-400"
-                : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            onClick={handleTechnical}
-          >
-            Technical
-          </div>
+        {/* Filter Pills */}
+        <div className="flex flex-wrap justify-center gap-2 mt-8 bg-white border border-slate-200 p-1.5 rounded-2xl shadow-soft">
+          {filterOptions.map((option) => {
+            const isActive = selection === option.value;
+            return (
+              <button
+                key={option.label}
+                type="button"
+                onClick={() => setSelection(option.value)}
+                aria-pressed={isActive}
+                className={`px-4 py-1.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#1D4ED8] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#1D4ED8] hover:bg-[#EFF6FF]'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 md:grid-cols-3 gap-6 w-full sm:w-[75%] my-10 px-4 sm:px-0">
-
+        {/* Team Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 w-full mt-10">
           {filteredTeam.map((team) => (
             <div
-              key={team.id}
-              className="order-4 sm:order-1 flex flex-col items-center gap-3 justify-center"
+              key={`${team.id}-${team.name}`}
+              className="group flex flex-col bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all duration-200"
             >
-              <img
-                loading="lazy"
-                className="rounded-xl w-full max-w-[250px] h-[230px] object-cover"
-                src={getimageURL(team.profilePic)}
-                alt={team.name}
-              />
+              <div className="w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-100">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  style={{ objectPosition: team.objectPos || '50% 28%' }}
+                  src={getimageURL(team.profilePic)}
+                  alt={team.name}
+                />
+              </div>
 
-              <div className="text-center">
-                <h2 className="font-semibold text-nowrap">
+              <div className="pt-3.5 pb-1 text-center flex flex-col items-center gap-1.5">
+                <h2 className="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">
                   {team.name}
                 </h2>
-
-                <p className="text-gray-600 text-nowrap">
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-semibold ${getRoleBadgeClass(
+                    team.position
+                  )}`}
+                >
                   {team.position}
-                </p>
+                </span>
               </div>
             </div>
           ))}
-
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </section>
   );
 };
 
