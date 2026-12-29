@@ -12,7 +12,17 @@ import jindalStainlessLogo from "../assets/companies/jindal-stainless.png";
 import sunPharmaLogo from "../assets/companies/sun-pharma.svg";
 import unnatiPhoto from "../assets/alumni/unnati.jpg";
 import abhishekPhoto from "../assets/alumni/abhishek_yadav.jpg";
-import souravPhoto from "../assets/alumni/sourav.jpg";
+import AditiPhoto from "../assets/alumni/AditiPhoto.png";
+import AjayPhoto from "../assets/alumni/AjayPhoto.png";
+import BasantPhoto from "../assets/alumni/BasantPhoto.jpeg";
+import DipeshPhoto from "../assets/alumni/DipeshPhoto.jpg";
+import JigyasaPhoto from "../assets/alumni/JigyasaPhoto.jpg";
+import KaranPhoto from "../assets/alumni/KaranPhoto.jpeg";
+import MuskanPhoto from "../assets/alumni/MuskanPhoto.jpg";
+import RahulPhoto from "../assets/alumni/RahulPhoto.png";
+import SarthakPhoto from "../assets/alumni/SarthakPhoto.png";
+import SouravPhoto from "../assets/alumni/SouravPhoto.jpeg";
+import UnnatiPhoto from "../assets/alumni/UnnatiPhoto.jpg";
 
 const alumniCompanies = [
   {
@@ -37,6 +47,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "muskan.jpg",
+        photo: MuskanPhoto,
         linkedin: "https://www.linkedin.com/in/muskan-kaur-447337277/",
         email: "kaurmuskankaur76@gmail.com",
       },
@@ -55,6 +66,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "JIGYASA.jpg",
+        photo: JigyasaPhoto,
         linkedin: "https://www.linkedin.com/in/jigyasa-sharma-69666b299/",
         email: "jigyasa14122004@gmail.com",
       },
@@ -63,6 +75,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "aditimahajan.jpg",
+        photo: AditiPhoto,
         linkedin: "https://www.linkedin.com/in/mahajanaditi14/",
         email: "mahajannarula2005@gmail.com",
       },
@@ -71,7 +84,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "unnati.jpg",
-        photo: unnatiPhoto,
+        photo: UnnatiPhoto,
         linkedin: "https://www.linkedin.com/in/unnati-khadatkar-563a3628b/",
         email: "unnatipskhadatkar3022@gmail.com",
       },
@@ -90,6 +103,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "ajaysaini.png",
+        photo: AjayPhoto,
         linkedin: "https://www.linkedin.com/in/ajayyysainii/",
         email: "ajaysaini2003@gmail.com",
       },
@@ -116,7 +130,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "sourav.jpg",
-        photo: souravPhoto,
+        photo: SouravPhoto,
         linkedin: "https://www.linkedin.com/in/sourav-sharma-nitj-b5581627b/",
         email: "souravsharma113377@gmail.com",
       },
@@ -125,6 +139,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "karanbaghel.jpeg",
+        photo: KaranPhoto,
         linkedin: "https://www.linkedin.com/in/karan-kumar-nitj/",
         email: "krnbaghel1002@gmail.com",
       },
@@ -133,6 +148,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "rahulsaini.jpg",
+        photo: RahulPhoto,
         linkedin: "https://www.linkedin.com/in/rahulsaini776/",
         email: "rahulsaini23112003@gmail.com",
       },
@@ -151,6 +167,7 @@ const alumniCompanies = [
         branch: "Chem",
         batch: "2023-2027",
         profilePic: "Sarthak Maheshwari.png",
+        photo: SarthakPhoto,
         linkedin: "https://www.linkedin.com/in/sarthak-maheshwari-7377b028a/",
         email: "sarthakm.cm.27@nitj.ac.in",
       },
@@ -177,6 +194,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "basant.jpeg",
+        photo: BasantPhoto,
         linkedin: "https://www.linkedin.com/in/basant-kumar-a12982289/",
         email: "basantkaswan04@gmail.com",
       },
@@ -195,6 +213,7 @@ const alumniCompanies = [
         branch: "ME",
         batch: "2023-2027",
         profilePic: "dipesh.jpg",
+        photo: DipeshPhoto,
         linkedin: "https://www.linkedin.com/in/dipesh-rewar/",
         email: "rewardipesh8@gmail.com",
       },
