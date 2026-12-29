@@ -169,7 +169,7 @@ const alumniCompanies = [
         profilePic: "Sarthak Maheshwari.png",
         photo: SarthakPhoto,
         linkedin: "https://www.linkedin.com/in/sarthak-maheshwari-7377b028a/",
-        email: "sarthakm.cm.27@nitj.ac.in",
+        email: "msarthak14118@gmail.com",
       },
       {
         name: "Archita Agarwal",
