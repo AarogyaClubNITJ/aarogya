@@ -75,14 +75,6 @@ const alumniCompanies = [
         linkedin: "https://www.linkedin.com/in/unnati-khadatkar-563a3628b/",
         email: "unnatipskhadatkar3022@gmail.com",
       },
-      {
-        name: "Aman Gautam",
-        branch: "ICE",
-        batch: "2023-2027",
-        profilePic: "Aman_Gautam.jpg",
-        linkedin: "https://www.linkedin.com/in/sourav-sharma-nitj-b5581627b/",
-        email: "souravsharma113377@gmail.com",
-      },
     ],
   },
   {
@@ -252,8 +244,8 @@ const AlumniNetwork = () => {
                 aria-label={company.name}
                 title={company.name}
                 className={`snap-start group flex flex-col items-center justify-between gap-1.5 px-2 py-2.5 h-[92px] w-[128px] xl:w-full shrink-0 rounded-xl border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#406ED5] ${isSelected
-                    ? "border-[#406ED5] bg-[#E8F1FF]/55 ring-2 ring-[#406ED5]/20 shadow-[0_6px_18px_-6px_rgba(64,110,213,0.35)] -translate-y-0.5"
-                    : "border-gray-200/80 bg-white hover:border-[#406ED5]/50 hover:shadow-sm"
+                  ? "border-[#406ED5] bg-[#E8F1FF]/55 ring-2 ring-[#406ED5]/20 shadow-[0_6px_18px_-6px_rgba(64,110,213,0.35)] -translate-y-0.5"
+                  : "border-gray-200/80 bg-white hover:border-[#406ED5]/50 hover:shadow-sm"
                   }`}
               >
                 <div className="w-full flex-1 flex items-center justify-center px-1.5">
