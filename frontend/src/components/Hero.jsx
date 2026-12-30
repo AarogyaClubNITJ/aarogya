@@ -76,8 +76,8 @@ const Hero = () => {
             {/* Three separate fluffy light-blue clouds */}
             <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:gap-4">
               {[
-                { id: 'marathon', value: '400+', label: 'Marathon runners', color: 'text-[#1D4ED8]' },
-                { id: 'donors', value: '160+', label: 'Blood donors', color: 'text-[#E11D48]' },
+                { id: 'marathon', value: '500+', label: 'Marathon runners', color: 'text-[#1D4ED8]' },
+                { id: 'donors', value: '250+', label: 'Blood donors', color: 'text-[#E11D48]' },
                 { id: 'eye', value: '200+', label: 'Eye checkups', color: 'text-[#16A34A]' },
               ].map((stat, idx) => (
                 <motion.div
