@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaGoogleDrive, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { IoMailOutline } from 'react-icons/io5';
 import Button from './Button';
 import aarogya from '../assets/aarogya.png';
@@ -112,6 +112,16 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
                   className="w-10 h-10 rounded-lg bg-[#25D366]/10 flex items-center justify-center text-[#25D366]"
                 >
                   <FaWhatsapp size={18} />
+                </a>
+                <a
+                  href="https://drive.google.com/drive/folders/1GRgUUkq7AJ3qC8rDfWL_FMFKWR6D4F03"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open Aarogya Google Drive"
+                  title="Google Drive"
+                  className="w-10 h-10 rounded-lg bg-[#4285F4]/10 flex items-center justify-center text-[#4285F4]"
+                >
+                  <FaGoogleDrive size={17} />
                 </a>
               </div>
 
