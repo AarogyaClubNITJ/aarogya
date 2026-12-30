@@ -31,7 +31,7 @@ const Footer = () => {
       >
         <div className="w-full flex flex-col sm:flex-row items-center gap-2 sm:gap-0">
           <span className="shrink-0 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1E3A8A] px-4 sm:px-6 lg:px-8 sm:border-r sm:border-slate-200 whitespace-nowrap">
-            Our Sponsors
+            Our Past Event Sponsors
           </span>
 
           <div className="relative flex-1 min-w-0 w-full overflow-hidden">
