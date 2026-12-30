@@ -1,13 +1,71 @@
 import { Link } from 'react-router-dom';
+import Marquee from 'react-fast-marquee';
 import { FaGoogleDrive, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { IoMailOutline } from 'react-icons/io5';
 import aarogya from '../assets/aarogya.png';
 import logo from '../assets/nitjlogo.png';
+import thirdEyeLogo from '../assets/sponsors/third-eye-hospital.jpg';
+import snackersLogo from '../assets/sponsors/the-snackers.jpg';
+import rblBankLogo from '../assets/sponsors/rbl-bank.jpg';
+import punjabKesariLogo from '../assets/sponsors/punjab-kesari.jpg';
+import nhsHospitalLogo from '../assets/sponsors/nhs-hospital.jpg';
+import stheticsLogo from '../assets/sponsors/dr-kumars-sthetics.jpg';
 import Button from './Button';
+
+const sponsors = [
+  { name: 'Third Eye Hospital', src: thirdEyeLogo, imgClass: 'h-7 sm:h-8 w-auto' },
+  { name: 'The Snackers', src: snackersLogo, imgClass: 'h-8 sm:h-9 w-auto rounded-md' },
+  { name: 'RBL Bank', src: rblBankLogo, imgClass: 'h-10 sm:h-12 w-auto' },
+  { name: 'Punjab Kesari', src: punjabKesariLogo, imgClass: 'h-8 sm:h-10 w-auto rounded-md' },
+  { name: 'NHS Hospital', src: nhsHospitalLogo, imgClass: 'h-9 sm:h-10 w-auto' },
+  { name: "Dr. Kumar's S-Thetics", src: stheticsLogo, imgClass: 'h-9 sm:h-11 w-auto' },
+];
 
 const Footer = () => {
   return (
     <footer className="bg-[#1E3A8A] text-white mt-8">
+      {/* Thinner full-width scrolling sponsor ribbon aligned flush with the footer */}
+      <div
+        aria-label="Our Sponsors"
+        className="w-full bg-white border-t border-slate-200/80 py-2.5 sm:py-3 overflow-hidden"
+      >
+        <div className="w-full flex flex-col sm:flex-row items-center gap-2 sm:gap-0">
+          <span className="shrink-0 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1E3A8A] px-4 sm:px-6 lg:px-8 sm:border-r sm:border-slate-200 whitespace-nowrap">
+            Our Sponsors
+          </span>
+
+          <div className="relative flex-1 min-w-0 w-full overflow-hidden">
+            {/* Subtle edge fades */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-10 bg-gradient-to-r from-white to-transparent z-10"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-10 bg-gradient-to-l from-white to-transparent z-10"
+              aria-hidden="true"
+            />
+
+            <Marquee autoFill pauseOnHover speed={30} gradient={false}>
+              {sponsors.map((sponsor, idx) => (
+                <div
+                  key={`${sponsor.name}-${idx}`}
+                  title={sponsor.name}
+                  className="mx-7 sm:mx-10 flex items-center justify-center shrink-0"
+                >
+                  <img
+                    src={sponsor.src}
+                    alt={sponsor.name}
+                    loading="lazy"
+                    decoding="async"
+                    className={`${sponsor.imgClass} object-contain select-none`}
+                  />
+                </div>
+              ))}
+            </Marquee>
+          </div>
+        </div>
+      </div>
+
       {/* Brand accent strip */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#E5A538] via-[#38BDF8] to-[#22C55E]" />
 
