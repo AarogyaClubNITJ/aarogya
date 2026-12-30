@@ -10,6 +10,18 @@ import relianceLogo from "../assets/companies/reliance.svg";
 import amazonLogo from "../assets/companies/amazon.svg";
 import jindalStainlessLogo from "../assets/companies/jindal-stainless.png";
 import sunPharmaLogo from "../assets/companies/sun-pharma.svg";
+import abhishekPhoto from "../assets/alumni/abhishek_yadav.jpg";
+import AditiPhoto from "../assets/alumni/AditiPhoto.png";
+import AjayPhoto from "../assets/alumni/AjayPhoto.png";
+import BasantPhoto from "../assets/alumni/BasantPhoto.jpeg";
+import DipeshPhoto from "../assets/alumni/DipeshPhoto.jpg";
+import JigyasaPhoto from "../assets/alumni/JigyasaPhoto.jpg";
+import KaranPhoto from "../assets/alumni/KaranPhoto.jpeg";
+import MuskanPhoto from "../assets/alumni/MuskanPhoto.jpg";
+import RahulPhoto from "../assets/alumni/RahulPhoto.png";
+import SarthakPhoto from "../assets/alumni/SarthakPhoto.png";
+import SouravPhoto from "../assets/alumni/SouravPhoto.jpeg";
+import UnnatiPhoto from "../assets/alumni/UnnatiPhoto.jpg";
 
 const alumniCompanies = [
   {
@@ -25,7 +37,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "abhishek_yadav.JPG",
-        objectPos: "50% 56%",
+        photo: abhishekPhoto,
         linkedin: "https://www.linkedin.com/in/abhi9840/",
         email: "abhi.ydv98170@gmail.com",
       },
@@ -34,6 +46,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "muskan.jpg",
+        photo: MuskanPhoto,
         linkedin: "https://www.linkedin.com/in/muskan-kaur-447337277/",
         email: "kaurmuskankaur76@gmail.com",
       },
@@ -52,7 +65,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "JIGYASA.jpg",
-        objectPos: "50% 15%",
+        photo: JigyasaPhoto,
         linkedin: "https://www.linkedin.com/in/jigyasa-sharma-69666b299/",
         email: "jigyasa14122004@gmail.com",
       },
@@ -61,7 +74,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "aditimahajan.jpg",
-        objectPos: "50% 40%",
+        photo: AditiPhoto,
         linkedin: "https://www.linkedin.com/in/mahajanaditi14/",
         email: "mahajannarula2005@gmail.com",
       },
@@ -70,7 +83,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "unnati.jpg",
-        objectPos: "42% 85%",
+        photo: UnnatiPhoto,
         linkedin: "https://www.linkedin.com/in/unnati-khadatkar-563a3628b/",
         email: "unnatipskhadatkar3022@gmail.com",
       },
@@ -89,6 +102,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "ajaysaini.png",
+        photo: AjayPhoto,
         linkedin: "https://www.linkedin.com/in/ajayyysainii/",
         email: "ajaysaini2003@gmail.com",
       },
@@ -115,7 +129,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "sourav.jpg",
-        objectPos: "50% 48%",
+        photo: SouravPhoto,
         linkedin: "https://www.linkedin.com/in/sourav-sharma-nitj-b5581627b/",
         email: "souravsharma113377@gmail.com",
       },
@@ -124,6 +138,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "karanbaghel.jpeg",
+        photo: KaranPhoto,
         linkedin: "https://www.linkedin.com/in/karan-kumar-nitj/",
         email: "krnbaghel1002@gmail.com",
       },
@@ -132,6 +147,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "rahulsaini.jpg",
+        photo: RahulPhoto,
         linkedin: "https://www.linkedin.com/in/rahulsaini776/",
         email: "rahulsaini23112003@gmail.com",
       },
@@ -150,6 +166,7 @@ const alumniCompanies = [
         branch: "Chem",
         batch: "2023-2027",
         profilePic: "Sarthak Maheshwari.png",
+        photo: SarthakPhoto,
         linkedin: "https://www.linkedin.com/in/sarthak-maheshwari-7377b028a/",
         email: "msarthak14118@gmail.com",
       },
@@ -176,7 +193,7 @@ const alumniCompanies = [
         branch: "ICE",
         batch: "2023-2027",
         profilePic: "basant.jpeg",
-        objectPos: "50% 44%",
+        photo: BasantPhoto,
         linkedin: "https://www.linkedin.com/in/basant-kumar-a12982289/",
         email: "basantkaswan04@gmail.com",
       },
@@ -195,6 +212,7 @@ const alumniCompanies = [
         branch: "ME",
         batch: "2023-2027",
         profilePic: "dipesh.jpg",
+        photo: DipeshPhoto,
         linkedin: "https://www.linkedin.com/in/dipesh-rewar/",
         email: "rewardipesh8@gmail.com",
       },
@@ -328,9 +346,9 @@ const AlumniNetwork = () => {
                         <img
                           loading="lazy"
                           decoding="async"
-                          src={getimageURL(student.profilePic)}
+                          src={student.photo || getimageURL(student.profilePic)}
                           alt={student.name}
-                          style={{ objectPosition: student.objectPos || "50% 25%" }}
+                          style={{ objectPosition: student.objectPos || "50% 20%" }}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
