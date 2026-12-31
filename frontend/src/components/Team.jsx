@@ -164,8 +164,7 @@ const teamData = [
   {
     id: 37,
     name: "Akash",
-    position: "Member",
-    categories: ["Management"],
+    position: "Management Executive",
     profilePic: "akash.jpg",
     objectPos: "50% 18%",
   },
