@@ -162,6 +162,14 @@ const teamData = [
     objectPos: "50% 15%",
   },
   {
+    id: 37,
+    name: "Akash",
+    position: "Member",
+    categories: ["Management"],
+    profilePic: "akash.jpg",
+    objectPos: "50% 18%",
+  },
+  {
     id: 17,
     name: "Muskan ",
     position: "Design Head",
@@ -191,6 +199,8 @@ const teamData = [
     id: 15,
     name: "Karan Gupta",
     position: "Design Executive",
+    categories: ["Technical"],
+    roleByCategory: { Technical: "Technical Executive" },
     profilePic: "karangupta.jpeg",
   },
   {
@@ -282,9 +292,19 @@ const filterOptions = [
 const Team = () => {
   const [selection, setSelection] = useState(null);
 
-  // Filter team members
+  // Filter team members (supports category membership & per-tab role overrides)
   const filteredTeam = selection
-    ? teamData.filter((member) => member.position.includes(selection))
+    ? teamData
+        .filter(
+          (member) =>
+            member.position.includes(selection) ||
+            member.categories?.includes(selection)
+        )
+        .map((member) =>
+          member.roleByCategory?.[selection]
+            ? { ...member, position: member.roleByCategory[selection] }
+            : member
+        )
     : teamData;
 
   return (
