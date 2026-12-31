@@ -197,9 +197,7 @@ const teamData = [
   {
     id: 15,
     name: "Karan Gupta",
-    position: "Design Executive",
-    categories: ["Technical"],
-    roleByCategory: { Technical: "Technical Executive" },
+    position: "Technical Executive",
     profilePic: "karangupta.jpeg",
   },
   {
@@ -291,19 +289,9 @@ const filterOptions = [
 const Team = () => {
   const [selection, setSelection] = useState(null);
 
-  // Filter team members (supports category membership & per-tab role overrides)
+  // Filter team members
   const filteredTeam = selection
-    ? teamData
-        .filter(
-          (member) =>
-            member.position.includes(selection) ||
-            member.categories?.includes(selection)
-        )
-        .map((member) =>
-          member.roleByCategory?.[selection]
-            ? { ...member, position: member.roleByCategory[selection] }
-            : member
-        )
+    ? teamData.filter((member) => member.position.includes(selection))
     : teamData;
 
   return (
