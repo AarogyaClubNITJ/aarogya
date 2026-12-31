@@ -163,7 +163,7 @@ const teamData = [
   },
   {
     id: 37,
-    name: "Akash",
+    name: "Aakash",
     position: "Management Executive",
     profilePic: "akash.jpg",
     objectPos: "50% 18%",
@@ -324,11 +324,10 @@ const Team = () => {
                 type="button"
                 onClick={() => setSelection(option.value)}
                 aria-pressed={isActive}
-                className={`px-4 py-1.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
-                  isActive
+                className={`px-4 py-1.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${isActive
                     ? 'bg-[#1D4ED8] text-white shadow-sm'
                     : 'text-slate-600 hover:text-[#1D4ED8] hover:bg-[#EFF6FF]'
-                }`}
+                  }`}
               >
                 {option.label}
               </button>
