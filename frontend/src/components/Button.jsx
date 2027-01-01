@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 
 const Button = ({
   buttonColor,
@@ -55,7 +55,7 @@ const Button = ({
       } ${className}`}
     >
       <span>{buttonText}</span>
-      <ArrowUpRight
+      <IconArrowUpRight
         size={16}
         className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />

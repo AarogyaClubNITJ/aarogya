@@ -1,72 +1,22 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
-import { Calendar, Droplets, Trophy, Leaf, Footprints, HeartHandshake } from 'lucide-react';
+import {
+  IconCalendar,
+  IconDroplet,
+  IconHeartHandshake,
+  IconLeaf,
+  IconShoe,
+  IconTrophy,
+} from '@tabler/icons-react';
 
 const events = [
-  {
-    id: 1,
-    date: '23rd March, 2025',
-    title: 'Marathon 1.0',
-    description:
-      'Our first NITJ Half Marathon united 400+ runners around "Pace for Positivity — Leave Stress Behind," promoting fitness and mental well-being.',
-    icon: Footprints,
-    stat: '400+ Runners',
-    nodeBg: 'bg-[#1D4ED8]',
-    badgeBg: 'bg-[#DBEAFE] text-[#1D4ED8]',
-    leafStroke: '#3B82F6',
-    leafVein: '#1D4ED8',
-    leafStart: '#FFFFFF',
-    leafMid: '#EFF6FF',
-    leafEnd: '#DBEAFE',
-    branchColor: '#1D4ED8',
-    leafColor: '#16A34A',
-    range: [0.02, 0.28],
-  },
-  {
-    id: 2,
-    date: '6th September, 2025',
-    title: 'Blood Donation Camp 2025',
-    description:
-      'Guided by "Your Blood, Their Lifeline," 170+ voluntary donors stepped up on campus to support community healthcare and save lives.',
-    icon: Droplets,
-    stat: '170+ Donors',
-    nodeBg: 'bg-[#E11D48]',
-    badgeBg: 'bg-[#FFE4E6] text-[#BE123C]',
-    leafStroke: '#F43F5E',
-    leafVein: '#E11D48',
-    leafStart: '#FFFFFF',
-    leafMid: '#FFF1F2',
-    leafEnd: '#FFE4E6',
-    branchColor: '#E11D48',
-    leafColor: '#15803D',
-    range: [0.22, 0.48],
-  },
-  {
-    id: 3,
-    date: '15th February, 2026',
-    title: 'Marathon 2.0',
-    description:
-      'Bigger and stronger, our second edition welcomed 500+ runners — turning morning miles into a celebration of energy and healthy living.',
-    icon: Trophy,
-    stat: '500+ Runners',
-    nodeBg: 'bg-[#E5A538]',
-    badgeBg: 'bg-[#FEF3C7] text-[#B45309]',
-    leafStroke: '#E5A538',
-    leafVein: '#B45309',
-    leafStart: '#FFFFFF',
-    leafMid: '#FFFBEB',
-    leafEnd: '#FEF3C7',
-    branchColor: '#E5A538',
-    leafColor: '#16A34A',
-    range: [0.42, 0.68],
-  },
   {
     id: 4,
     date: '9th September, 2026',
     title: 'Blood Donation Camp 2026',
     description:
       'Our biggest drive yet saw 250+ students and staff donate blood, strengthening the spirit of empathy and service at NIT Jalandhar.',
-    icon: HeartHandshake,
+    icon: IconHeartHandshake,
     stat: '250+ Donors',
     nodeBg: 'bg-[#16A34A]',
     badgeBg: 'bg-[#DCFCE7] text-[#15803D]',
@@ -77,6 +27,63 @@ const events = [
     leafEnd: '#DCFCE7',
     branchColor: '#16A34A',
     leafColor: '#15803D',
+    range: [0.02, 0.28],
+  },
+  {
+    id: 3,
+    date: '15th February, 2026',
+    title: 'Marathon 2.0',
+    description:
+      'Bigger and stronger, our second edition welcomed 500+ runners — turning morning miles into a celebration of energy and healthy living.',
+    icon: IconTrophy,
+    stat: '500+ Runners',
+    nodeBg: 'bg-[#E5A538]',
+    badgeBg: 'bg-[#FEF3C7] text-[#B45309]',
+    leafStroke: '#E5A538',
+    leafVein: '#B45309',
+    leafStart: '#FFFFFF',
+    leafMid: '#FFFBEB',
+    leafEnd: '#FEF3C7',
+    branchColor: '#E5A538',
+    leafColor: '#16A34A',
+    range: [0.22, 0.48],
+  },
+  {
+    id: 2,
+    date: '6th September, 2025',
+    title: 'Blood Donation Camp 2025',
+    description:
+      'Guided by "Your Blood, Their Lifeline," 170+ voluntary donors stepped up on campus to support community healthcare and save lives.',
+    icon: IconDroplet,
+    stat: '170+ Donors',
+    nodeBg: 'bg-[#E11D48]',
+    badgeBg: 'bg-[#FFE4E6] text-[#BE123C]',
+    leafStroke: '#F43F5E',
+    leafVein: '#E11D48',
+    leafStart: '#FFFFFF',
+    leafMid: '#FFF1F2',
+    leafEnd: '#FFE4E6',
+    branchColor: '#E11D48',
+    leafColor: '#15803D',
+    range: [0.42, 0.68],
+  },
+  {
+    id: 1,
+    date: '23rd March, 2025',
+    title: 'Marathon 1.0',
+    description:
+      'Our first NITJ Half Marathon united 400+ runners around "Pace for Positivity — Leave Stress Behind," promoting fitness and mental well-being.',
+    icon: IconShoe,
+    stat: '400+ Runners',
+    nodeBg: 'bg-[#1D4ED8]',
+    badgeBg: 'bg-[#DBEAFE] text-[#1D4ED8]',
+    leafStroke: '#3B82F6',
+    leafVein: '#1D4ED8',
+    leafStart: '#FFFFFF',
+    leafMid: '#EFF6FF',
+    leafEnd: '#DBEAFE',
+    branchColor: '#1D4ED8',
+    leafColor: '#16A34A',
     range: [0.62, 0.88],
   },
 ];
@@ -240,7 +247,7 @@ const TimelineBranchItem = ({ event, index, progress }) => {
           }}
           className={`absolute top-1 ${isLeft ? 'left-6' : 'right-6'}`}
         >
-          <Leaf size={16} fill="currentColor" fillOpacity={0.3} />
+          <IconLeaf size={16} fill="currentColor" fillOpacity={0.3} />
         </motion.span>
 
         {/* Lower leaf sprout on the secondary twig */}
@@ -252,7 +259,7 @@ const TimelineBranchItem = ({ event, index, progress }) => {
           }}
           className={`absolute bottom-0.5 ${isLeft ? 'left-2' : 'right-2'}`}
         >
-          <Leaf size={14} fill="currentColor" fillOpacity={0.24} />
+          <IconLeaf size={14} fill="currentColor" fillOpacity={0.24} />
         </motion.span>
       </div>
 
@@ -283,7 +290,7 @@ const TimelineBranchItem = ({ event, index, progress }) => {
           }}
           className="absolute -top-0.5 right-2"
         >
-          <Leaf size={13} fill="currentColor" fillOpacity={0.28} />
+          <IconLeaf size={13} fill="currentColor" fillOpacity={0.28} />
         </motion.span>
       </div>
 
@@ -311,7 +318,7 @@ const TimelineBranchItem = ({ event, index, progress }) => {
           <div className="relative z-10 w-full">
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5 lg:mb-2">
               <span className="inline-flex items-center gap-1 text-[10.5px] lg:text-xs font-medium text-slate-600 whitespace-nowrap">
-                <Calendar size={12} className="text-[#1D4ED8] shrink-0" />
+                <IconCalendar size={12} className="text-[#1D4ED8] shrink-0" />
                 {event.date}
               </span>
               <span className={`px-2 py-0.5 rounded-full text-[10.5px] lg:text-xs font-semibold whitespace-nowrap ${event.badgeBg}`}>
@@ -345,7 +352,7 @@ const TimelineBranchItem = ({ event, index, progress }) => {
           <div className="relative z-10 w-full">
             <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
               <span className="inline-flex items-center gap-1 text-[9.5px] font-medium text-slate-600 whitespace-nowrap">
-                <Calendar size={10} className="text-[#1D4ED8] shrink-0" />
+                <IconCalendar size={10} className="text-[#1D4ED8] shrink-0" />
                 {event.date}
               </span>
               <span className={`px-1.5 py-0.5 rounded-full text-[9.5px] font-semibold whitespace-nowrap ${event.badgeBg}`}>
@@ -411,8 +418,8 @@ const Timeline = () => {
               style={{ scale: sproutScale, opacity: sproutOpacity }}
               className="flex items-center gap-0.5 text-[#16A34A]"
             >
-              <Leaf size={18} fill="currentColor" fillOpacity={0.3} className="-rotate-45" />
-              <Leaf size={18} fill="currentColor" fillOpacity={0.3} className="rotate-45 scale-x-[-1]" />
+              <IconLeaf size={18} fill="currentColor" fillOpacity={0.3} className="-rotate-45" />
+              <IconLeaf size={18} fill="currentColor" fillOpacity={0.3} className="rotate-45 scale-x-[-1]" />
             </motion.div>
           </div>
 

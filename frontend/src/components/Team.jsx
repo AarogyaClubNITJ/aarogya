@@ -78,7 +78,7 @@ const teamData = [
     id: 18,
     name: "Nikhil Yadav",
     position: "Technical Executive",
-    profilePic: "nikhil.jpg",
+    profilePic: "nikhil_ydv.jpg",
   },
   {
     id: 30,

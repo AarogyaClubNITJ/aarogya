@@ -2,11 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import frame from "../../assets/troffee/frame.png"
 import { question } from "../../quizQuestions";
 import {
-  CheckIcon,
-  DocumentTextIcon,
-  EyeIcon,
-  SparklesIcon,
-} from "@heroicons/react/24/outline";
+  IconCheck,
+  // IconFileText,
+  // IconEye,
+  // IconSparkles,
+} from "@tabler/icons-react";
 import Submission from "../submission/Submission";
 import { useAuth } from "../../context/AuthContext";
 import { authAPI, quizAPI } from "../../utils/api";
@@ -368,7 +368,7 @@ const QuizStages = ({ onClose }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 <div className="border border-gray-200 rounded-lg p-3 sm:p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <DocumentTextIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+                    <IconFileText className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
                     <span className="font-semibold text-sm sm:text-base">Clarity of approach</span>
                   </div>
                   <p className="text-xs sm:text-sm text-gray-600">Your plan is explained in a clear, logical, and easy-to-follow way</p>
@@ -376,7 +376,7 @@ const QuizStages = ({ onClose }) => {
 
                 <div className="border border-gray-200 rounded-lg p-3 sm:p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <EyeIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+                    <IconEye className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
                     <span className="font-semibold text-sm sm:text-base">Effectiveness</span>
                   </div>
                   <p className="text-xs sm:text-sm text-gray-600">Your actions can address the situation and create positive change</p>
@@ -384,7 +384,7 @@ const QuizStages = ({ onClose }) => {
 
                 <div className="border border-gray-200 rounded-lg p-3 sm:p-4 md:col-span-2 lg:col-span-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <SparklesIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+                    <IconSparkles className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
                     <span className="font-semibold text-sm sm:text-base">Creativity & Effort</span>
                   </div>
                   <p className="text-xs sm:text-sm text-gray-600">Your idea is original and shows real effort to solve the problem</p>
@@ -430,7 +430,7 @@ const QuizStages = ({ onClose }) => {
                     ) : (
                       <>
                         Submit
-                        <CheckIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <IconCheck className="w-4 h-4 sm:w-5 sm:h-5" />
                       </>
                     )}
                   </button>
@@ -441,7 +441,7 @@ const QuizStages = ({ onClose }) => {
                     className="px-6 sm:px-8 py-2 sm:py-3 bg-gray-400 text-gray-600 text-sm sm:text-base font-medium rounded-lg cursor-not-allowed flex items-center gap-2"
                   >
                     Submit
-                    <CheckIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <IconCheck className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
                 )}
               </div>
@@ -520,7 +520,7 @@ const QuizStages = ({ onClose }) => {
             <div className="mb-6 sm:mb-8 flex justify-center items-center flex-col">
               {/* Icon or illustration */}
               <div className="w-16 h-16 sm:w-20 sm:h-20 bg-orange-100 rounded-full flex items-center justify-center mb-4">
-                <CheckIcon className="w-8 h-8 sm:w-10 sm:h-10 text-orange-600" />
+                <IconCheck className="w-8 h-8 sm:w-10 sm:h-10 text-orange-600" />
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-bold text-orange-600 mb-3 sm:mb-4">

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Ally from '../assets/Ally_image.svg'
-import { CheckCircleIcon } from '@heroicons/react/24/outline';
+import { IconCircleCheck } from '@tabler/icons-react';
 import GiftSVG from '../assets/giftbox.svg';
 import BloodAllyForm from './BloodAllyForm';
 
@@ -35,7 +35,7 @@ const BloodAlly = () => {
         {/* Eligibility Criteria */}
         <div className="sm:mb-8 mb-4">
           <div className="flex items-center mb-3 gap-2">
-            <div className="text-2xl"><CheckCircleIcon className="sm:h-10 sm:w-10 h-6 w-6 text-green-500 stroke-[2.5]" /></div>
+            <div className="text-2xl"><IconCircleCheck className="sm:h-10 sm:w-10 h-6 w-6 text-green-500 stroke-[2.5]" /></div>
             <h3 className="font-bold text-md sm:text-2xl">Eligibility Criteria</h3>
           </div>
           <ol className="list-decimal list-inside space-y-2 text-md sm:text-xl font-[500] sm:font-semibold leading-relaxed">

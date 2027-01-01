@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { IconArrowLeft, IconEye, IconEyeOff, IconLock } from '@tabler/icons-react';
+import { IconArrowLeft, IconEye, IconEyeOff, IconLock, IconUser } from '@tabler/icons-react';
 import { alumniApi } from '../utils/alumniApi';
 
 const AdminLogin = () => {
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -15,8 +16,7 @@ const AdminLogin = () => {
     setError('');
     setSubmitting(true);
     try {
-      // The admin account is fixed; only ask the administrator for the password.
-      const data = await alumniApi.adminLogin('admin', password);
+      const data = await alumniApi.adminLogin(username.trim(), password);
       if (!data?.success || !data?.token) {
         throw new Error(data?.error || 'Login failed.');
       }
@@ -51,6 +51,25 @@ const AdminLogin = () => {
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
+          <label className="block">
+            <span className="block text-[13px] font-medium text-[#172B45]">Username</span>
+            <div className="group relative mt-1.5">
+              <IconUser
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] transition-colors group-focus-within:text-[#12345A]"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                placeholder="Enter username"
+                required
+                autoComplete="username"
+                className="h-[42px] w-full rounded-[6px] border border-[#E5EAF0] bg-white pl-10 pr-3.5 text-[15px] font-normal text-[#172B45] placeholder:text-[14px] placeholder:text-[#718096] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15"
+              />
+            </div>
+          </label>
+
           <label className="block">
             <span className="block text-[13px] font-medium text-[#172B45]">Password</span>
             <div className="group relative mt-1.5">

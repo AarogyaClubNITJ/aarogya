@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import Marquee from 'react-fast-marquee';
-import { FaGoogleDrive, FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { IoMailOutline } from 'react-icons/io5';
+import {
+  IconBrandGoogleDrive,
+  IconBrandInstagram,
+  IconBrandWhatsapp,
+  IconMail,
+} from '@tabler/icons-react';
 import aarogya from '../assets/aarogya.png';
 import logo from '../assets/nitjlogo.png';
 import thirdEyeLogo from '../assets/sponsors/third-eye-hospital.jpg';
@@ -83,7 +87,7 @@ const Footer = () => {
           <Button
             buttonText="Join Aarogya Club"
             variant="gold"
-            redirect="https://linktr.ee/aarogya_nitj"
+            redirect="/links"
             className="shrink-0 rounded-full px-6"
           />
         </div>
@@ -147,24 +151,24 @@ const Footer = () => {
           <h3 className="font-display font-bold text-sm text-[#FDE68A] tracking-wide uppercase mb-3.5">
             Connect
           </h3>
-          <div className="flex items-center lg:justify-end gap-2.5">
+          <div className="flex items-center lg:justify-end gap-3">
             <a
               href="https://www.instagram.com/aarogya_nitj/"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
               title="Instagram"
-              className="w-10 h-10 rounded-xl bg-white text-[#E4405F] flex items-center justify-center hover:-translate-y-0.5 transition-transform shadow-sm"
+              className="w-9 h-9 text-white flex items-center justify-center hover:opacity-75 transition-opacity"
             >
-              <FaInstagram size={19} />
+              <IconBrandInstagram size={20} />
             </a>
             <a
               href="mailto:aarogyaclub@nitj.ac.in"
               aria-label="Email"
               title="Email"
-              className="w-10 h-10 rounded-xl bg-white text-[#EA4335] flex items-center justify-center hover:-translate-y-0.5 transition-transform shadow-sm"
+              className="w-9 h-9 text-white flex items-center justify-center hover:opacity-75 transition-opacity"
             >
-              <IoMailOutline size={21} />
+              <IconMail size={21} />
             </a>
             <a
               href="https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1"
@@ -172,9 +176,9 @@ const Footer = () => {
               rel="noreferrer"
               aria-label="WhatsApp"
               title="WhatsApp"
-              className="w-10 h-10 rounded-xl bg-white text-[#25D366] flex items-center justify-center hover:-translate-y-0.5 transition-transform shadow-sm"
+              className="w-9 h-9 text-white flex items-center justify-center hover:opacity-75 transition-opacity"
             >
-              <FaWhatsapp size={19} />
+              <IconBrandWhatsapp size={20} />
             </a>
             <a
               href="https://drive.google.com/drive/folders/1GRgUUkq7AJ3qC8rDfWL_FMFKWR6D4F03"
@@ -182,9 +186,9 @@ const Footer = () => {
               rel="noreferrer"
               aria-label="Open Aarogya Google Drive"
               title="Google Drive"
-              className="w-10 h-10 rounded-xl bg-white text-[#4285F4] flex items-center justify-center hover:-translate-y-0.5 transition-transform shadow-sm"
+              className="w-9 h-9 text-white flex items-center justify-center hover:opacity-75 transition-opacity"
             >
-              <FaGoogleDrive size={18} />
+              <IconBrandGoogleDrive size={19} />
             </a>
           </div>
           <a

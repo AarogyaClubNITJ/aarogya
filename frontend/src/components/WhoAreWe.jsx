@@ -5,23 +5,23 @@ import flower from '../assets/flower.svg';
 import giftbox from '../assets/giftbox.svg';
 import svg1 from '../assets/svg1.svg';
 import { motion } from 'motion/react';
-import { Heart, ShieldCheck, Activity } from 'lucide-react';
+import { IconActivity, IconHeart, IconShieldCheck } from '@tabler/icons-react';
 
 const pillars = [
   {
-    icon: Activity,
+    icon: IconActivity,
     title: 'Fitness & Marathons',
     text: 'Encouraging active student life through runs, cyclothons, and campus sports.',
     iconBg: 'bg-[#EFF6FF] text-[#1D4ED8]',
   },
   {
-    icon: Heart,
+    icon: IconHeart,
     title: 'Blood Donation',
     text: 'Regular donation camps in partnership with local hospitals to save lives.',
     iconBg: 'bg-[#FFF1F2] text-[#E11D48]',
   },
   {
-    icon: ShieldCheck,
+    icon: IconShieldCheck,
     title: 'Health & Checkups',
     text: 'Free eye tests, vital screenings, and doctor-led wellness workshops.',
     iconBg: 'bg-[#ECFDF5] text-[#16A34A]',

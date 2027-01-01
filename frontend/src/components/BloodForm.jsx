@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { ArrowRightIcon ,CheckCircleIcon} from '@heroicons/react/24/outline';
+import { IconArrowRight, IconCircleCheck } from '@tabler/icons-react';
 
 const BloodForm = () => {
   const {
@@ -330,7 +330,7 @@ const handleFileChange = (e) => {
               <span className="font-medium text-gray-800">
                 Fill Blood Request Details
               </span>
-              <ArrowRightIcon className="h-5 w-5 text-gray-600" />
+              <IconArrowRight className="h-5 w-5 text-gray-600" />
             </button>
           </div>
         )}
@@ -513,7 +513,7 @@ const handleFileChange = (e) => {
       <div className="flex flex-col justify-center items-center w-full">
         {/* File Uploaded Successfully Message */}
         <div className="flex justify-center items-center mb-2">
-          <CheckCircleIcon className="w-6 h-6 text-green-600 mr-1" />
+          <IconCircleCheck className="w-6 h-6 text-green-600 mr-1" />
           <span className="text-green-600 text-sm">
             File uploaded successfully
           </span>

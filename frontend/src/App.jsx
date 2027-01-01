@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MinimalFooter from './components/MinimalFooter';
 import Team from './components/Team';
 import {
   createBrowserRouter,
@@ -8,25 +9,25 @@ import {
   RouterProvider,
   useSearchParams,
 } from 'react-router-dom';
-import Mainpage from './components/Mainpage';
-import Gallery from './components/Gallery';
-import AlumniNetwork from './components/AlumniNetwork';
-import MainBlood from './components/MainBlood';
-import Quiz from './components/Quiz';
-import LaunchScreen from './components/LaunchScreen';
-import WebsitePopup from './components/WebsitePopup';
+import Mainpage from './pages/Mainpage';
+import Gallery from './pages/Gallery';
+import MainBlood from './pages/MainBlood';
+import Quiz from './pages/Quiz';
+import LaunchScreen from './pages/LaunchScreen';
 import { AuthProvider } from './context/AuthContext';
-import OrientationAdminLogin from './quizorientation/AdminLogin';
-import DisplayScreen from './quizorientation/DisplayScreen';
-import OrientationJoin from './quizorientation/OrientationJoin';
-import ActiveQuiz from './quizorientation/ActiveQuiz';
 import AdminLogin from './admin/AdminLogin';
 import AdminPanel from './admin/AdminPanel';
 import AdminPassword from './admin/AdminPassword';
 import AdminLoginHistory from './admin/AdminLoginHistory';
-import AlumniAdmin from './pages/AlumniAdmin';
-import AlumniRegister from './pages/AlumniRegister';
 import LinkPage from './pages/LinkPage';
+import Alumni, { AlumniDetailPage } from './pages/Alumni';
+import AlumniRegister from './pages/AlumniRegister';
+import AlumniAdmin from './pages/AlumniAdmin';
+import WebsitePopup from './components/WebsitePopup';
+import OrientationAdminLogin from './quizorientation/AdminLogin';
+import DisplayScreen from './quizorientation/DisplayScreen';
+import OrientationJoin from './quizorientation/OrientationJoin';
+import ActiveQuiz from './quizorientation/ActiveQuiz';
 
 const PublicLayout = () => (
   <>
@@ -94,28 +95,6 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/alumni',
-        element: (
-          <div className="bg-white min-h-screen">
-            <Navbar />
-            <AlumniNetwork />
-            <Footer />
-          </div>
-        ),
-      },
-      {
-        path: '/alumni/register',
-        element: (
-          <div className="bg-white min-h-screen flex flex-col">
-            <Navbar />
-            <div className="flex-1">
-              <AlumniRegister />
-            </div>
-            <Footer />
-          </div>
-        ),
-      },
-      {
         path: '/bloodbank',
         element: (
           <div>
@@ -130,6 +109,42 @@ const router = createBrowserRouter([
           <div className="min-h-screen">
             <Navbar />
             <Quiz />
+          </div>
+        ),
+      },
+      {
+        path: '/alumni',
+        element: (
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <div className="flex-1">
+              <Alumni />
+            </div>
+            <MinimalFooter />
+          </div>
+        ),
+      },
+      {
+        path: '/alumni/register',
+        element: (
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <div className="flex-1">
+              <AlumniRegister />
+            </div>
+            <MinimalFooter />
+          </div>
+        ),
+      },
+      {
+        path: '/alumni/:id',
+        element: (
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <div className="flex-1">
+              <AlumniDetailPage />
+            </div>
+            <MinimalFooter />
           </div>
         ),
       },
@@ -152,16 +167,16 @@ const router = createBrowserRouter([
     element: <ActiveQuiz />,
   },
   {
+    path: '/admin/alumni',
+    element: <LegacyAdminSectionRedirect />,
+  },
+  {
     path: '/admin',
     element: <AdminLogin />,
   },
   {
     path: '/admin/dashboard',
     element: <AdminDashboardRoute />,
-  },
-  {
-    path: '/admin/alumni',
-    element: <LegacyAdminSectionRedirect />,
   },
   {
     path: '/admin/panel',
@@ -176,7 +191,7 @@ const router = createBrowserRouter([
 function App() {
   return (
     <AuthProvider>
-      <div className="relative min-h-screen bg-white text-slate-900">
+      <div className="relative min-h-screen bg-white text-[#182230]">
         <RouterProvider router={router} />
       </div>
     </AuthProvider>
