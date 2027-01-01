@@ -2,11 +2,9 @@ import { useState, useEffect } from 'react';
 import aarogya from '../assets/aarogya.png';
 import logo from '../assets/nitjlogo.png';
 import Button from './Button';
-import {
-  IconBrandInstagram,
-  IconMail,
-  IconMenu2,
-} from '@tabler/icons-react';
+import { Menu } from 'lucide-react';
+import { FaGoogleDrive, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { IoMailOutline } from 'react-icons/io5';
 import ResponsiveNavbar from './ResponsiveNavbar';
 import { Link, NavLink } from 'react-router-dom';
 
@@ -92,45 +90,45 @@ const Navbar = () => {
                 rel="noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                className="w-9 h-9 flex items-center justify-center text-black hover:opacity-70 transition-opacity"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#E4405F] hover:bg-[#E4405F]/10 transition-colors"
               >
-                <IconBrandInstagram size={19} />
+                <FaInstagram size={19} />
               </a>
               <a
                 href="mailto:aarogyaclub@nitj.ac.in"
                 aria-label="Email"
                 title="Email"
-                className="w-9 h-9 flex items-center justify-center text-black hover:opacity-70 transition-opacity"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#EA4335] hover:bg-[#EA4335]/10 transition-colors"
               >
-                <IconMail size={20} />
+                <IoMailOutline size={20} />
               </a>
-              {/* <a
+              <a
                 href="https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="WhatsApp"
                 title="WhatsApp"
-                className="w-9 h-9 flex items-center justify-center text-black hover:opacity-70 transition-opacity"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/10 transition-colors"
               >
-                <IconBrandWhatsapp size={19} />
-              </a> */}
-              {/* <a
+                <FaWhatsapp size={19} />
+              </a>
+              <a
                 href="https://drive.google.com/drive/folders/1GRgUUkq7AJ3qC8rDfWL_FMFKWR6D4F03"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Open Aarogya Google Drive"
                 title="Google Drive"
-                className="w-9 h-9 flex items-center justify-center text-black hover:opacity-70 transition-opacity"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#4285F4] hover:bg-[#4285F4]/10 transition-colors"
               >
-                <IconBrandGoogleDrive size={18} />
-              </a> */}
+                <FaGoogleDrive size={18} />
+              </a>
             </div>
 
             <div className="hidden sm:block">
               <Button
                 buttonText="Join Us"
                 variant="green"
-                redirect="/links"
+                redirect="https://linktr.ee/aarogya_nitj"
                 className="min-h-[38px] px-5 py-1.5 text-sm rounded-full"
               />
             </div>
@@ -141,7 +139,7 @@ const Navbar = () => {
               aria-label="Open menu"
               className="md:hidden w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50"
             >
-              <IconMenu2 size={21} />
+              <Menu size={21} />
             </button>
           </div>
         </div>

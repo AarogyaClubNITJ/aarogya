@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import Marquee from 'react-fast-marquee';
-import { IconChevronLeft, IconChevronRight, IconX } from '@tabler/icons-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 import marathonImg from '../assets/whatwedo/marathon.webp';
 import campImg from '../assets/whatwedo/healthcamp.jpg';
@@ -88,34 +89,35 @@ const HomeGalleryReel = () => {
   return (
     <section
       aria-label="Event Gallery Ribbon"
-      className="relative w-full bg-white border-t border-[#E5E7EB] py-4 overflow-hidden"
+      className="relative w-full bg-white border-t border-slate-200/80 py-3.5 sm:py-4 overflow-hidden"
     >
+      {/* Edge ribbon fades */}
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-white to-transparent z-10"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-white to-transparent z-10"
         aria-hidden="true"
       />
 
-      <Marquee autoFill pauseOnHover speed={32} gradient={false}>
+      <Marquee autoFill pauseOnHover speed={36} gradient={false}>
         {photos.map((item, idx) => (
           <button
             key={`${item.url}-${idx}`}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="group relative mx-2.5 h-36 sm:h-44 w-56 sm:w-64 shrink-0 overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-[#F7F9F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173B70] cursor-pointer"
+            className="group relative mx-2.5 sm:mx-3 h-36 sm:h-48 w-56 sm:w-72 shrink-0 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 shadow-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer"
           >
             <img
               src={item.url}
               alt={item.title}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-[#182230]/75 px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center">
-              <span className="text-white text-xs font-medium text-left line-clamp-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+              <span className="text-white text-xs font-semibold text-left line-clamp-1">
                 {item.title}
               </span>
             </div>
@@ -123,62 +125,73 @@ const HomeGalleryReel = () => {
         ))}
       </Marquee>
 
-      {activePhoto && (
-        <div
-          onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-50 bg-[#182230]/85 flex items-center justify-center p-4"
-        >
-          <button
-            type="button"
+      {/* Lightbox with Chevron Navigation */}
+      <AnimatePresence>
+        {activePhoto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={() => setLightboxIdx(null)}
-            aria-label="Close image preview"
-            className="absolute top-5 right-5 w-10 h-10 rounded-[6px] bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <IconX size={20} />
-          </button>
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              aria-label="Close image preview"
+              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            >
+              <X size={20} />
+            </button>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              showPrev();
-            }}
-            aria-label="Previous image"
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-[6px] bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
-          >
-            <IconChevronLeft size={22} />
-          </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                showPrev();
+              }}
+              aria-label="Previous image"
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            >
+              <ChevronLeft size={24} />
+            </button>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              showNext();
-            }}
-            aria-label="Next image"
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-[6px] bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
-          >
-            <IconChevronRight size={22} />
-          </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                showNext();
+              }}
+              aria-label="Next image"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            >
+              <ChevronRight size={24} />
+            </button>
 
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="flex flex-col items-center gap-3 max-w-[82vw]"
-          >
-            <img
-              src={activePhoto.url}
-              alt={activePhoto.title}
-              className="max-h-[78vh] max-w-full rounded-[8px] object-contain"
-            />
-            <div className="flex items-center gap-3 text-sm">
-              <p className="text-white font-medium">{activePhoto.title}</p>
-              <span className="text-white/70 text-xs">
-                {lightboxIdx + 1} / {photos.length}
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
+            <motion.div
+              key={lightboxIdx}
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="flex flex-col items-center gap-3 max-w-[82vw]"
+            >
+              <img
+                src={activePhoto.url}
+                alt={activePhoto.title}
+                className="max-h-[78vh] max-w-full rounded-2xl shadow-2xl object-contain"
+              />
+              <div className="flex items-center gap-3 text-sm">
+                <p className="text-white font-medium">{activePhoto.title}</p>
+                <span className="text-white/60 text-xs">
+                  {lightboxIdx + 1} / {photos.length}
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

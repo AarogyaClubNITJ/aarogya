@@ -1,13 +1,6 @@
 import { useState, useEffect } from 'react';
 import footer from '../assets/bloodFooter1.svg';
-import {
-  IconChevronLeft,
-  IconChevronRight,
-  IconChevronsLeft,
-  IconChevronsRight,
-  IconFilter,
-  IconSearch,
-} from '@tabler/icons-react';
+import { MagnifyingGlassIcon, ChevronDoubleLeftIcon, ChevronLeftIcon, ChevronRightIcon, ChevronDoubleRightIcon, FunnelIcon } from '@heroicons/react/24/outline';
 import { donorsAPI } from '../utils/api';
 
 const Donors = () => {
@@ -92,7 +85,7 @@ const Donors = () => {
 
       {/* Search bar */}
       <div className="w-[90%] sm:w-[60%] md:w-[45%] mb-4 bg-[#F0F4FE] border-[1px] border-[#8EB1FF] rounded-md flex items-center px-3 sm:pl-10 py-2 focus-within:ring-2 focus-within:ring-blue-400">
-        <IconSearch className="w-5 h-5 text-black mr-2" />
+        <MagnifyingGlassIcon className="w-5 h-5 text-black mr-2" />
         <input
           type="text"
           placeholder="See your name shine on the donor list"
@@ -134,7 +127,7 @@ const Donors = () => {
               <th className="px-4 py-3 font-normal">
                 <div className="flex items-center justify-center gap-1 sm:gap-2">
                   <span>Blood Group</span>
-                  <IconFilter
+                  <FunnelIcon
                     className="w-4 h-4 sm:w-6 sm:h-6 cursor-pointer"
                     onClick={() => setShowBloodFilter(prev => !prev)}
                   />
@@ -195,28 +188,28 @@ const Donors = () => {
                   disabled={!pagination.hasPrev} 
                   className="px-3 py-2 rounded-lg border border-[#8EB1FF] bg-[#E5EDFF] disabled:opacity-70 hover:bg-[#D1E7FF] transition-colors"
                 >
-                  <IconChevronsLeft className="w-6 h-6" />
+                  <ChevronDoubleLeftIcon className="w-6 h-6" />
                 </button>
                 <button 
                   onClick={() => goToPage(currentPage - 1)} 
                   disabled={!pagination.hasPrev} 
                   className="px-3 py-2 rounded-lg border border-[#8EB1FF] bg-[#E5EDFF] disabled:opacity-70 hover:bg-[#D1E7FF] transition-colors"
                 >
-                  <IconChevronLeft className="w-6 h-6" />
+                  <ChevronLeftIcon className="w-6 h-6" />
                 </button>
                 <button 
                   onClick={() => goToPage(currentPage + 1)} 
                   disabled={!pagination.hasNext} 
                   className="px-3 py-2 rounded-lg border border-[#8EB1FF] bg-[#E5EDFF] disabled:opacity-70 hover:bg-[#D1E7FF] transition-colors"
                 >
-                  <IconChevronRight className="w-6 h-6" />
+                  <ChevronRightIcon className="w-6 h-6" />
                 </button>
                 <button 
                   onClick={() => goToPage(pagination.totalPages)} 
                   disabled={!pagination.hasNext} 
                   className="px-3 py-2 rounded-lg border border-[#8EB1FF] bg-[#E5EDFF] disabled:opacity-70 hover:bg-[#D1E7FF] transition-colors"
                 >
-                  <IconChevronsRight className="w-6 h-6" />
+                  <ChevronDoubleRightIcon className="w-6 h-6" />
                 </button>
               </>
             )}

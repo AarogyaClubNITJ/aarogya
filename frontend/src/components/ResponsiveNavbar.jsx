@@ -1,14 +1,12 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import {
-  IconArrowUpRight,
-  IconBrandGoogleDrive,
-  IconBrandInstagram,
-  IconBrandWhatsapp,
-  IconMail,
-  IconX,
-} from '@tabler/icons-react';
+import { X } from 'lucide-react';
+import { FaGoogleDrive, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { IoMailOutline } from 'react-icons/io5';
+import Button from './Button';
+import aarogya from '../assets/aarogya.png';
+import logo from '../assets/nitjlogo.png';
 
 const mobileLinks = [
   { name: 'Home', link: '/' },
@@ -20,47 +18,13 @@ const mobileLinks = [
   // { name: "Blood Bank", link: "/bloodbank" },
 ];
 
-const socialLinks = [
-  {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/aarogya_nitj/',
-    icon: IconBrandInstagram,
-    external: true,
-  },
-  {
-    name: 'Email',
-    href: 'mailto:aarogyaclub@nitj.ac.in',
-    icon: IconMail,
-    external: false,
-  },
-  {
-    name: 'WhatsApp',
-    href: 'https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1',
-    icon: IconBrandWhatsapp,
-    external: true,
-  },
-  {
-    name: 'Google Drive',
-    href: 'https://drive.google.com/drive/folders/1GRgUUkq7AJ3qC8rDfWL_FMFKWR6D4F03',
-    icon: IconBrandGoogleDrive,
-    external: true,
-  },
-];
-
 const ResponsiveNavbar = ({ open, setOpen }) => {
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape' && open) {
-        setOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, setOpen]);
+  }, [open]);
 
   const handleLinkClick = () => setOpen(false);
 
@@ -72,104 +36,101 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#172B45]/45 md:hidden"
+            className="fixed inset-0 bg-slate-900/40 z-50"
             onClick={handleLinkClick}
           />
 
           <motion.aside
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation menu"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="fixed top-0 right-0 z-50 flex h-[100dvh] w-[80%] max-w-[300px] flex-col overflow-y-auto border-l border-[#E5EAF0] bg-white shadow-xl md:hidden"
+            className="fixed top-0 right-0 h-screen w-[78%] max-w-xs bg-white z-50 shadow-2xl p-6 flex flex-col justify-between"
           >
-            <div className="h-1 w-full shrink-0 bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A]" />
-
-            <div className="flex flex-col px-5 py-5">
-              {/* Brand Name Header (without duplicate navbar logos) */}
-              <div className="flex items-center justify-between border-b border-[#E5EAF0] pb-4">
-                <div>
-                  <p className="text-[22px] font-semibold leading-none tracking-tight text-[#12345A]">
-                    Aarogya
-                  </p>
-                  <p className="mt-1 text-[12px] font-normal text-[#718096]">
-                    NIT Jalandhar
-                  </p>
+            <div>
+              <div className="h-1 w-full bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A] rounded-full mb-5" />
+              <div className="flex items-center justify-between pb-5 border-b border-slate-100">
+                <div className="flex items-center gap-2.5">
+                  <img src={logo} alt="NIT Jalandhar Logo" className="w-8 h-8 object-contain" />
+                  <img src={aarogya} alt="Aarogya Logo" className="w-10 h-10 object-contain" />
                 </div>
-
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#E5EAF0] bg-white text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+                  className="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600"
                 >
-                  <IconX size={18} stroke={1.9} />
+                  <X size={18} />
                 </button>
               </div>
 
-              {/* Menu Links */}
-              <nav aria-label="Mobile Navigation" className="mt-4">
-                <ul className="flex flex-col gap-1">
-                  {mobileLinks.map((item) => (
-                    <li key={item.name}>
-                      <NavLink
-                        to={item.link}
-                        end={item.link === '/'}
-                        onClick={handleLinkClick}
-                        className={({ isActive }) =>
-                          `block rounded-[6px] px-3.5 py-2.5 text-[15px] transition-colors ${
-                            isActive
-                              ? 'border-l-2 border-[#12345A] bg-[#F7F9FC] font-semibold text-[#12345A]'
-                              : 'font-medium text-[#172B45] hover:bg-[#F7F9FC] hover:text-[#12345A]'
-                          }`
-                        }
-                      >
-                        {item.name}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+              <ul className="flex flex-col gap-1.5 mt-5">
+                {mobileLinks.map((item) => (
+                  <li key={item.name}>
+                    <NavLink
+                      to={item.link}
+                      end={item.link === '/'}
+                      onClick={handleLinkClick}
+                      className={({ isActive }) =>
+                        `block px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+                          isActive
+                            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                            : 'text-slate-700 hover:bg-slate-50'
+                        }`
+                      }
+                    >
+                      {item.name}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              {/* Social Links */}
-              <div className="mt-5 border-t border-[#E5EAF0] pt-5">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#718096]">
-                  Connect With Us
-                </p>
-                <div className="mt-3 flex items-center gap-3">
-                  {socialLinks.map((social) => {
-                    const SocialIcon = social.icon;
-                    return (
-                      <a
-                        key={social.name}
-                        href={social.href}
-                        target={social.external ? '_blank' : undefined}
-                        rel={social.external ? 'noreferrer' : undefined}
-                        aria-label={social.name}
-                        title={social.name}
-                        className="inline-flex h-9 w-9 items-center justify-center text-black transition-opacity hover:opacity-70"
-                      >
-                        <SocialIcon size={20} stroke={1.8} />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Join Page Button */}
-              <div className="mt-5 border-t border-[#E5EAF0] pt-5">
+            <div className="pt-5 border-t border-slate-100 space-y-4">
+              <div className="flex items-center justify-center gap-3">
                 <a
-                  href="/links"
-                  onClick={handleLinkClick}
-                  className="inline-flex min-h-[40px] w-fit items-center gap-1.5 rounded-[6px] bg-[#16A34A] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#15803D]"
+                  href="https://www.instagram.com/aarogya_nitj/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="w-10 h-10 rounded-lg bg-[#E4405F]/10 flex items-center justify-center text-[#E4405F]"
                 >
-                  <span>Join Us</span>
-                  <IconArrowUpRight size={16} stroke={2} aria-hidden="true" />
+                  <FaInstagram size={18} />
+                </a>
+                <a
+                  href="mailto:aarogyaclub@nitj.ac.in"
+                  aria-label="Email"
+                  className="w-10 h-10 rounded-lg bg-[#EA4335]/10 flex items-center justify-center text-[#EA4335]"
+                >
+                  <IoMailOutline size={20} />
+                </a>
+                <a
+                  href="https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="WhatsApp"
+                  className="w-10 h-10 rounded-lg bg-[#25D366]/10 flex items-center justify-center text-[#25D366]"
+                >
+                  <FaWhatsapp size={18} />
+                </a>
+                <a
+                  href="https://drive.google.com/drive/folders/1GRgUUkq7AJ3qC8rDfWL_FMFKWR6D4F03"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open Aarogya Google Drive"
+                  title="Google Drive"
+                  className="w-10 h-10 rounded-lg bg-[#4285F4]/10 flex items-center justify-center text-[#4285F4]"
+                >
+                  <FaGoogleDrive size={17} />
                 </a>
               </div>
+
+              <Button
+                buttonText="Join Group"
+                variant="green"
+                redirect="https://chat.whatsapp.com/IkzxkkqbSLPDLmw6SJC0ws?s=cl&p=a&ilr=1"
+                className="w-full"
+              />
             </div>
           </motion.aside>
         </>
