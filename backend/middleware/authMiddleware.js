@@ -8,8 +8,14 @@ const authenticateAdmin = (req, res, next) => {
   
   jwt.verify(token, JWT_SECRET, (err, decoded) => {
     if (err) return res.status(401).json({ error: 'Unauthorized' });
+    req.user = decoded;
     next();
   });
 };
 
-module.exports = { authenticateAdmin };
+const authorizeRoles = (...roles) => (req, res, next) => {
+  if (!req.user || !roles.includes(req.user.role)) return res.status(403).json({ error: 'Insufficient permissions' });
+  next();
+};
+
+module.exports = { authenticateAdmin, authorizeRoles };

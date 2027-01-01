@@ -13,6 +13,7 @@
     "@heroicons/react": "^2.2.0",
     "@lottiefiles/dotlottie-react": "^0.15.0",
     "@tabler/icons-preact": "^3.29.0",
+    "@tabler/icons-react": "^3.64.0",
     "canvas-confetti": "^1.9.3",
     "clsx": "^2.1.1",
     "confetti-js": "^0.0.18",

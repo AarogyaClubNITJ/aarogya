@@ -8,6 +8,7 @@ router.get("/", async (req, res) => {
     // Get images
     const result = await cloudinary.search
       .expression("asset_folder:Events/*")
+      .sort_by("created_at", "desc")
       .max_results(500)
       .execute();
 
