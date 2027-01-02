@@ -836,6 +836,20 @@ const AlumniAdmin = () => {
         <AlumniAdminFormModal
           token={token}
           item={editorItem}
+          existingCompanies={Array.from(
+            new Set(
+              [
+                'Siemens Energy India Limited',
+                'Hindustan Petroleum Corporation Limited',
+                'Accenture',
+                'Reliance Industries Limited',
+                'Amazon',
+                'Jindal Stainless',
+                'Sun Pharma',
+                ...alumniList.map((a) => String(a.currentCompany || '').trim()).filter(Boolean),
+              ]
+            )
+          ).sort((a, b) => a.localeCompare(b))}
           onClose={() => {
             setEditorOpen(false);
             setEditorItem(null);

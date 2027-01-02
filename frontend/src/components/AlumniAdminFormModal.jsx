@@ -64,7 +64,7 @@ const toFormState = (item) => {
   };
 };
 
-const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) => {
+const AlumniAdminFormModal = ({ token, item, existingCompanies = [], onClose, onSaved, onAuthError }) => {
   const isEditing = Boolean(item?._id);
   const [form, setForm] = useState(() => toFormState(item));
   const [photoFile, setPhotoFile] = useState(null);
@@ -299,13 +299,31 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
             </div>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#19378C]">Current Company</span>
-              <input type="text" value={form.currentCompany} onChange={(e) => update('currentCompany', e.target.value)} className={fieldClass} />
+              <span className="text-[13px] font-semibold text-slate-700">Current Company</span>
+              <input
+                list="existing-alumni-companies"
+                type="text"
+                value={form.currentCompany}
+                onChange={(e) => update('currentCompany', e.target.value)}
+                placeholder="Select existing or type new company"
+                className={fieldClass}
+              />
+              <datalist id="existing-alumni-companies">
+                {existingCompanies.map((company) => (
+                  <option key={company} value={company} />
+                ))}
+              </datalist>
             </label>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#19378C]">Current Designation</span>
-              <input type="text" value={form.currentDesignation} onChange={(e) => update('currentDesignation', e.target.value)} className={fieldClass} />
+              <span className="text-[13px] font-semibold text-slate-700">Current Designation</span>
+              <input
+                type="text"
+                value={form.currentDesignation}
+                onChange={(e) => update('currentDesignation', e.target.value)}
+                placeholder="e.g. Software Engineer"
+                className={fieldClass}
+              />
             </label>
 
             <label className="hidden">
@@ -313,22 +331,63 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
               <input type="text" value={form.industry} onChange={(e) => update('industry', e.target.value)} className={fieldClass} />
             </label>
 
-            <div className="hidden">
-              <span className="text-[13px] font-medium text-[#19378C]">Company Logo (Cloudinary · optional)</span>
-              <div className="mt-1.5 flex items-center gap-2">
-                {(logoPreview || form.companyLogo) && (
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-4 rounded-2xl border border-blue-100 bg-[#EFF6FF]/60 p-4">
+              <div className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
+                {logoPreview || form.companyLogo ? (
                   <img
                     src={logoPreview || resolveMediaUrl(form.companyLogo)}
-                    alt="Company logo"
-                    className="h-9 w-9 rounded-xl border border-[#E5EAF0] object-contain"
+                    alt="Company logo preview"
+                    className="h-full w-full object-contain"
                   />
+                ) : (
+                  <span className="text-center text-[10px] font-semibold leading-tight text-slate-400">
+                    No Logo
+                  </span>
                 )}
+              </div>
+              <div className="min-w-[200px] flex-1 space-y-2">
+                <div>
+                  <span className="block text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8]">
+                    Company Logo (Optional · For New Companies)
+                  </span>
+                  <p className="mt-0.5 text-[12px] text-slate-500">
+                    Matching an existing company groups them under that section automatically. For a new company, upload its logo to create a new card on /alumni.
+                  </p>
+                </div>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={(e) => handleFileSelect(e, 'logo')}
-                  className="block w-full text-[13px] text-[#718096] file:mr-2 file:rounded-xl file:border file:border-[#E5EAF0] file:bg-[#F7F9FC] file:px-2.5 file:py-1.5 file:text-[13px] file:font-medium file:text-[#19378C]"
+                  className="block w-full text-[13px] text-slate-600 file:mr-3 file:rounded-full file:border file:border-blue-200 file:bg-white file:px-3.5 file:py-1.5 file:text-[12.5px] file:font-semibold file:text-[#1D4ED8] hover:file:bg-blue-50"
                 />
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={form.companyLogo}
+                    onChange={(e) => {
+                      if (logoPreview) URL.revokeObjectURL(logoPreview);
+                      setLogoFile(null);
+                      setLogoPreview('');
+                      update('companyLogo', e.target.value);
+                    }}
+                    placeholder="Or paste company logo URL (https://...)"
+                    className="min-h-[38px] flex-1 rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-800 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15"
+                  />
+                  {(form.companyLogo || logoPreview) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (logoPreview) URL.revokeObjectURL(logoPreview);
+                        setLogoFile(null);
+                        setLogoPreview('');
+                        update('companyLogo', '');
+                      }}
+                      className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-[#FFF1F2] hover:text-[#E11D48]"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
