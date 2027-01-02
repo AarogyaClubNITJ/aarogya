@@ -23,7 +23,7 @@ const BloodAlly = () => {
 
       {/* Content */}
       <div className="relative max-w-5xl mx-auto sm:tracking-wide" >
-        <h2 className="text-lg sm:text-5xl font-bold text-[#406ED5] mb-4">
+        <h2 className="text-lg sm:text-5xl font-bold text-[#17399D] mb-4">
           Become an Aarogya Blood Ally
         </h2>
         <p className="mb-3 sm:mb-8 text-md sm:text-2xl font-medium leading-relaxed">
@@ -72,7 +72,7 @@ const BloodAlly = () => {
         <div className="mt-3 flex justify-center sm:justify-end">
           <button
             onClick={() => setIsOpen(true)}
-            className="bg-[#406ED5] hover:bg-[#335ac1] text-white sm:shadow-custom ring-1 sm:ring-black-400 border border-black px-10 py-2 rounded-xl sm:rounded-lg text-md sm:text-2xl font-bold transition transform active:scale-95"
+            className="bg-[#17399D] hover:bg-[#17399D] text-white sm:shadow-custom ring-1 sm:ring-black-400 border border-black px-10 py-2 rounded-xl sm:rounded-lg text-md sm:text-2xl font-bold transition transform active:scale-95"
           >
             Join as a Blood Ally
           </button>

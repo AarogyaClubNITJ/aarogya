@@ -24,7 +24,7 @@ const WhyJoinusnew = () => {
 
   return (
     <div className="flex flex-col bg-white w-[70vw] items-center font-Basic mb-10 mt-36 rounded-3xl h-[77vh] overflow-hidden px-32 shadow-custom">
-      <h1 className="pt-10 text-7xl font-black text-[#406ED5]">{title}</h1>
+      <h1 className="pt-10 text-7xl font-black text-[#17399D]">{title}</h1>
       <motion.p
         ref={element}
         style={{ opacity: scrollYProgress }}

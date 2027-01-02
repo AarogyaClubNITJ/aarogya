@@ -87,7 +87,7 @@ const AdminLayout = ({
     <div className="flex h-full flex-col bg-white">
       <div className="flex items-center justify-between border-b border-[#E5EAF0] px-6 py-5">
         <div>
-          <p className="text-[18px] font-semibold leading-tight text-[#12345A]">
+          <p className="text-[18px] font-semibold leading-tight text-[#19378C]">
             Aarogya Admin
           </p>
           <p className="mt-0.5 text-[13px] font-normal text-[#718096]">NIT Jalandhar</p>
@@ -97,7 +97,7 @@ const AdminLayout = ({
           type="button"
           onClick={() => setMobileOpen(false)}
           aria-label="Close navigation menu"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#E5EAF0] text-[#718096] transition-colors hover:border-[#12345A] hover:text-[#12345A] md:hidden"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5EAF0] text-[#718096] transition-colors hover:border-[#19378C] hover:text-[#19378C] md:hidden"
         >
           <IconX className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -111,10 +111,10 @@ const AdminLayout = ({
               key={key}
               to={to}
               onClick={() => setMobileOpen(false)}
-              className={`flex min-h-[42px] items-center gap-3 rounded-[6px] px-3.5 py-2 text-[14px] font-medium transition-colors ${
+              className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2 text-[14px] font-medium transition-colors ${
                 isActive
-                  ? 'bg-[#12345A] text-white'
-                  : 'text-[#172B45] hover:bg-[#F7F9FC] hover:text-[#12345A]'
+                  ? 'bg-[#19378C] text-white'
+                  : 'text-[#19378C] hover:bg-[#F7F9FC] hover:text-[#19378C]'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -127,7 +127,7 @@ const AdminLayout = ({
       <div className="space-y-2 border-t border-[#E5EAF0] p-4">
         <Link
           to="/"
-          className="flex min-h-[38px] w-full items-center justify-between rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+          className="flex min-h-[38px] w-full items-center justify-between rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
         >
           <span>Public Website</span>
           <IconExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -135,7 +135,7 @@ const AdminLayout = ({
 
         <Link
           to="/alumni/register"
-          className="flex min-h-[38px] w-full items-center justify-between rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+          className="flex min-h-[38px] w-full items-center justify-between rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
         >
           <span className="inline-flex items-center gap-2">
             <IconUserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -147,7 +147,7 @@ const AdminLayout = ({
         <button
           type="button"
           onClick={onSignOut}
-          className="flex min-h-[38px] w-full items-center justify-center gap-2 rounded-[6px] border border-[#E5EAF0] bg-[#F7F9FC] px-3.5 py-2 text-[13px] font-medium text-[#12345A] transition-colors hover:border-[#12345A] hover:bg-white"
+          className="flex min-h-[38px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5EAF0] bg-[#F7F9FC] px-3.5 py-2 text-[13px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:bg-white"
         >
           <IconLogout className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Sign Out</span>
@@ -157,7 +157,7 @@ const AdminLayout = ({
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] font-Registan text-[#172B45]">
+    <div className="min-h-screen bg-[#F7F9FC] font-Registan text-[#19378C]">
       {/* Fixed Desktop Sidebar */}
       <aside
         aria-label="Admin sidebar"
@@ -169,7 +169,7 @@ const AdminLayout = ({
       {/* Mobile Top Bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E5EAF0] bg-white px-4 py-3 md:hidden">
         <div>
-          <p className="text-[18px] font-semibold leading-tight text-[#12345A]">
+          <p className="text-[18px] font-semibold leading-tight text-[#19378C]">
             Aarogya Admin
           </p>
         </div>
@@ -177,7 +177,7 @@ const AdminLayout = ({
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Open admin menu"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#E5EAF0] bg-white text-[#12345A]"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5EAF0] bg-white text-[#19378C]"
         >
           <IconMenu2 className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -204,7 +204,7 @@ const AdminLayout = ({
         <header className="border-b border-[#E5EAF0] bg-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[#12345A]">
+              <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-[#19378C]">
                 {title}
               </h1>
               {subtitle && (

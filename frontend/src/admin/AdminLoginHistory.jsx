@@ -50,9 +50,9 @@ const AdminLoginHistory = () => {
       title="Login history"
       subtitle="Recent administrator sign-in attempts."
     >
-      <section className="overflow-hidden rounded-[10px] border border-[#E5EAF0] bg-white">
+      <section className="overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white">
         {error && (
-          <div role="alert" className="m-5 rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
+          <div role="alert" className="m-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
             {error}
           </div>
         )}
@@ -62,7 +62,7 @@ const AdminLoginHistory = () => {
             <thead className="border-b border-[#E5EAF0] bg-[#F7F9FC]">
               <tr>
                 <th className="px-5 py-3 text-[13px] font-medium text-[#718096]">Status</th>
-                <th className="px-5 py-3 text-[13px] font-medium text-[#718096]">Username</th>
+                <th className="px-5 py-3 text-[13px] font-medium text-[#718096]">Email</th>
                 <th className="px-5 py-3 text-[13px] font-medium text-[#718096]">Date &amp; time</th>
                 <th className="px-5 py-3 text-[13px] font-medium text-[#718096]">IP address</th>
                 <th className="px-5 py-3 text-[13px] font-medium text-[#718096]">Browser / device</th>
@@ -95,8 +95,8 @@ const AdminLoginHistory = () => {
                         {item.success ? 'Successful' : 'Failed'}
                       </span>
                     </td>
-                    <td className="px-5 py-4 align-top text-[14px] font-medium text-[#172B45]">
-                      {item.username || 'Unknown'}
+                    <td className="px-5 py-4 align-top text-[14px] font-medium text-[#19378C]">
+                      {item.email || 'Unknown'}
                       {!item.success && item.failureReason && (
                         <p className="mt-1 text-[12px] font-normal text-[#718096]">{item.failureReason}</p>
                       )}

@@ -30,7 +30,7 @@ const WhyJoinUs = () => {
     return (
         <div
             className="flex flex-col items-center gap-y-10 mx-12 mt-12">
-            <h2 className="text-6xl font-semibold text-[#406ED5] text-nowrap">WHY JOIN US ....</h2>
+            <h2 className="text-6xl font-semibold text-[#17399D] text-nowrap">WHY JOIN US ....</h2>
             <motion.div 
              initial={{
                 opacity: 0,

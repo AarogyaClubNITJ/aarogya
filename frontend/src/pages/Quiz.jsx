@@ -1,17 +1,17 @@
 import { useState } from "react";
 import winnerResponses from "../winnerAns";
-import troffee from "../assets/troffee/troffee.png";
-import cup from '../assets/troffee/cup.png'
-import coupon from '../assets/troffee/coupon1.png'
-import bars from '../assets/troffee/bars.png'
-import Adarsh from '../assets/jury/Adarsh_Kumar.jpg'
-import Dr_Jagdeep from '../assets/jury/mahajan.jpg'
-import Dr_Ravi from '../assets/jury/jana.jpg'
-import Madhavi from '../assets/jury/jaya.jpg'
-import Tanveer from '../assets/jury/Tanveer.jpg'
-import shubham from '../assets/jury/shubham.jpg'
-import abhay from '../assets/jury/abhayy.jpg'
-import abhijeet from '../assets/jury/abhijeet.jpg'
+import troffee from "../assets/troffee/troffee.webp";
+import cup from '../assets/troffee/cup.webp'
+import coupon from '../assets/troffee/coupon1.webp'
+import bars from '../assets/troffee/bars.webp'
+import Adarsh from '../assets/jury/Adarsh_Kumar.webp'
+import Dr_Jagdeep from '../assets/jury/mahajan.webp'
+import Dr_Ravi from '../assets/jury/jana.webp'
+import Madhavi from '../assets/jury/jaya.webp'
+import Tanveer from '../assets/jury/Tanveer.webp'
+import shubham from '../assets/jury/shubham.webp'
+import abhay from '../assets/jury/abhayy.webp'
+import abhijeet from '../assets/jury/abhijeet.webp'
 
 
 import {

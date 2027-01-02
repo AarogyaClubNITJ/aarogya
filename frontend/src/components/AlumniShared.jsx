@@ -15,7 +15,7 @@ export const AlumniPortrait = ({ src, alt, className = '', textClassName = 'text
   if (!resolved || failed) {
     return (
       <div
-        className={`flex items-center justify-center bg-[#F7F9F8] font-semibold tracking-wide text-[#173B70] select-none ${textClassName} ${className}`}
+        className={`flex items-center justify-center bg-[#F4F7FF] font-semibold tracking-wide text-[#19378C] select-none ${textClassName} ${className}`}
         role="img"
         aria-label={alt || 'Alumni portrait'}
       >
@@ -46,7 +46,7 @@ export const CompanyLogo = ({ src, companyName, className = 'h-6 w-6' }) => {
     <img
       src={resolved}
       alt={`${companyName || 'Company'} logo`}
-      className={`shrink-0 rounded-[6px] border border-[#E5E7EB] bg-white object-contain p-0.5 ${className}`}
+      className={`shrink-0 rounded-xl border border-[#E5E7EB] bg-white object-contain p-0.5 ${className}`}
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}

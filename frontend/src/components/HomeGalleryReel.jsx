@@ -3,9 +3,9 @@ import Marquee from 'react-fast-marquee';
 import { IconChevronLeft, IconChevronRight, IconX } from '@tabler/icons-react';
 
 import marathonImg from '../assets/whatwedo/marathon.webp';
-import campImg from '../assets/whatwedo/healthcamp.jpg';
-import workshopImg from '../assets/whatwedo/healthworkshop.jpeg';
-import eventImg from '../assets/whatwedo/image.png';
+import campImg from '../assets/whatwedo/healthcamp.webp';
+import workshopImg from '../assets/whatwedo/healthworkshop.webp';
+import eventImg from '../assets/whatwedo/image.webp';
 
 const fallbackPhotos = [
   { url: marathonImg, title: 'NITJ Half Marathon' },
@@ -105,7 +105,7 @@ const HomeGalleryReel = () => {
             key={`${item.url}-${idx}`}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="group relative mx-2.5 h-36 sm:h-44 w-56 sm:w-64 shrink-0 overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-[#F7F9F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173B70] cursor-pointer"
+            className="group relative mx-2.5 h-36 sm:h-44 w-56 sm:w-64 shrink-0 overflow-hidden rounded-[22px] border border-[#19378C]/10 bg-[#F4F7FF] shadow-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17399D] cursor-pointer"
           >
             <img
               src={item.url}
@@ -132,7 +132,7 @@ const HomeGalleryReel = () => {
             type="button"
             onClick={() => setLightboxIdx(null)}
             aria-label="Close image preview"
-            className="absolute top-5 right-5 w-10 h-10 rounded-[6px] bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
           >
             <IconX size={20} />
           </button>
@@ -144,7 +144,7 @@ const HomeGalleryReel = () => {
               showPrev();
             }}
             aria-label="Previous image"
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-[6px] bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
           >
             <IconChevronLeft size={22} />
           </button>
@@ -156,7 +156,7 @@ const HomeGalleryReel = () => {
               showNext();
             }}
             aria-label="Next image"
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-[6px] bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-10 cursor-pointer"
           >
             <IconChevronRight size={22} />
           </button>
@@ -168,7 +168,7 @@ const HomeGalleryReel = () => {
             <img
               src={activePhoto.url}
               alt={activePhoto.title}
-              className="max-h-[78vh] max-w-full rounded-[8px] object-contain"
+              className="max-h-[78vh] max-w-full rounded-[24px] object-contain"
             />
             <div className="flex items-center gap-3 text-sm">
               <p className="text-white font-medium">{activePhoto.title}</p>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import frame from "../../assets/troffee/frame.png"
+import frame from "../../assets/troffee/frame.webp"
 import { question } from "../../quizQuestions";
 import {
   IconCheck,

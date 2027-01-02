@@ -319,7 +319,7 @@ const LaunchScreen = () => {
                     key={i}
                     animate={{
                       scale: [1, 1.5, 1],
-                      backgroundColor: ['#3B82F6', '#8B5CF6', '#3B82F6'],
+                      backgroundColor: ['#17399D', '#8B5CF6', '#17399D'],
                     }}
                     transition={{
                       duration: 1,

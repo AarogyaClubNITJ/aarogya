@@ -128,7 +128,7 @@ const handleFileChange = (e) => {
       )}
 
       {/* Desktop */}
-      <h2 className="hidden sm:block text-2xl sm:text-4xl lg:text-5xl font-bold text-[#406ED5] mb-6 sm:mb-8 text-left">
+      <h2 className="hidden sm:block text-2xl sm:text-4xl lg:text-5xl font-bold text-[#17399D] mb-6 sm:mb-8 text-left">
         Blood Request Form
       </h2>
 
@@ -320,12 +320,12 @@ const handleFileChange = (e) => {
         {/* Show Form*/}
         {!showForm && (
           <div className="bg-white rounded-xl p-4 max-w-sm mx-auto w-full">
-            <h2 className="text-xl font-bold text-[#406ED5] mb-4">
+            <h2 className="text-xl font-bold text-[#17399D] mb-4">
               Need Blood? Fill This Form
             </h2>
             <button
               onClick={() => setShowForm(true)}
-              className="flex items-center justify-between w-full border border-[#406ED5] bg-blue-100 px-4 py-3 rounded-md shadow-sm hover:bg-blue-200"
+              className="flex items-center justify-between w-full border border-[#17399D] bg-blue-100 px-4 py-3 rounded-md shadow-sm hover:bg-blue-200"
             >
               <span className="font-medium text-gray-800">
                 Fill Blood Request Details
@@ -339,7 +339,7 @@ const handleFileChange = (e) => {
         {showForm && (
           <div className="min-h-screen py-6 px-4 bg-gray-300 flex justify-center">
             <div className="bg-white rounded-xl p-4 mx-auto max-w-sm shadow-md relative w-full">
-              <h2 className="text-xl font-bold text-[#406ED5] mb-2 text-left">
+              <h2 className="text-xl font-bold text-[#17399D] mb-2 text-left">
                 Blood Request Form
               </h2>
 

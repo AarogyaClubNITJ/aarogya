@@ -1,0 +1,213 @@
+/* Scoped styles for the Aarogya Half Marathon campaign page (/half-marathon).
+ * All selectors are prefixed with .hm-campaign so the rest of the site is untouched.
+ */
+
+@font-face {
+  font-family: 'GESIT';
+  src: url('/fonts/GESIT-BF6a4cc96d2ac03.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hm-campaign {
+  --hm-navy: #203F91;
+  --hm-brand: #19378C;
+  --hm-green: #159B62;
+  --hm-yellow: #E5A538;
+  --hm-ink: #101C35;
+  --hm-surface: #F4F7FF;
+  --hm-white: #FFFFFF;
+  --hm-muted: #475569;
+  --hm-hairline: rgba(25, 55, 140, 0.14);
+
+  --hm-font-display: 'GESIT', 'Registan', sans-serif;
+  --hm-font-body: 'Registan', 'Inter', system-ui, sans-serif;
+
+  background-color: var(--hm-white);
+  color: var(--hm-ink);
+  font-family: var(--hm-font-body);
+  font-synthesis: none;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Main headings use GESIT at its true natural Regular weight — zero faux bold/italic */
+.hm-campaign h1,
+.hm-campaign h2,
+.hm-campaign h3,
+.hm-campaign h4,
+.hm-display {
+  font-family: var(--hm-font-display);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hm-campaign p,
+.hm-campaign figcaption,
+.hm-campaign button,
+.hm-campaign input,
+.hm-campaign label,
+.hm-campaign a,
+.hm-body {
+  font-family: var(--hm-font-body);
+}
+
+/* Slow cinematic background zoom (Ken Burns) — GPU transform only */
+@keyframes hm-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -0.6%, 0);
+  }
+}
+
+.hm-ken-burns {
+  animation: hm-ken-burns 22s ease-out infinite alternate;
+  will-change: transform;
+}
+
+/* Seamless horizontal typography marquee */
+@keyframes hm-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hm-marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.hm-marquee-wrap:hover .hm-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Minimal animated scroll-cue hairline */
+@keyframes hm-scroll-pulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.25;
+  }
+}
+
+.hm-scroll-line {
+  animation: hm-scroll-pulse 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Explicit light-editorial gradient scrims over full-bleed dawn photographs.
+ * Defined in CSS so contrast never depends on Tailwind opacity-scale tokens.
+ */
+.hm-scrim-hero {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.9) 38%,
+    rgba(255, 255, 255, 0.56) 62%,
+    rgba(255, 255, 255, 0.14) 84%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+.hm-scrim-movement {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 247, 255, 0.96) 0%,
+    rgba(244, 247, 255, 0.88) 40%,
+    rgba(244, 247, 255, 0.5) 64%,
+    rgba(244, 247, 255, 0.14) 86%,
+    rgba(244, 247, 255, 0.04) 100%
+  );
+}
+
+.hm-scrim-distance {
+  background:
+    radial-gradient(
+      ellipse 70% 56% at 50% 48%,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(244, 247, 255, 0.62) 55%,
+      rgba(255, 255, 255, 0.38) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(244, 247, 255, 0.45) 36%,
+      rgba(244, 247, 255, 0.55) 68%,
+      rgba(255, 255, 255, 0.95) 100%
+    );
+}
+
+.hm-scrim-energy {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.86) 30%,
+    rgba(255, 255, 255, 0.42) 58%,
+    rgba(255, 255, 255, 0.16) 85%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+}
+
+.hm-scrim-finish {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.93) 42%,
+    rgba(255, 255, 255, 0.58) 64%,
+    rgba(255, 255, 255, 0.12) 84%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hm-scrim-hero,
+  .hm-scrim-finish {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.86) 65%,
+      rgba(255, 255, 255, 0.58) 100%
+    );
+  }
+
+  .hm-scrim-movement {
+    background: linear-gradient(
+      90deg,
+      rgba(244, 247, 255, 0.96) 0%,
+      rgba(244, 247, 255, 0.86) 65%,
+      rgba(244, 247, 255, 0.56) 100%
+    );
+  }
+}
+
+/* Respect reduced motion preferences completely */
+@media (prefers-reduced-motion: reduce) {
+  .hm-ken-burns,
+  .hm-marquee-track,
+  .hm-scroll-line {
+    animation: none !important;
+    transform: none !important;
+  }
+}

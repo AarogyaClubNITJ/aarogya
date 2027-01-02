@@ -22,7 +22,7 @@ const CheckBlood = () => {
   return (
     <div className="pt-14 pb-6 sm:py-28 mx-auto px-2 max-w-5xl">
       {/* Heading */}
-      <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#406ED5] text-left">
+      <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#17399D] text-left">
         NITJ का अपना Blood Bank
       </h2>
 

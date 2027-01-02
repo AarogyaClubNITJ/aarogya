@@ -142,20 +142,22 @@
 
 /* Shared Aarogya admin theme */
 :root {
+  --brand-navy: #19378C;
+  --brand-blue: #17399D;
   --card: #ffffff;
-  --ring: #3b82f6;
+  --ring: #17399D;
   --input: #e5e7eb;
   --muted: #f9fafb;
-  --accent: #e0f2fe;
+  --accent: #e8efff;
   --border: #e5e7eb;
-  --radius: 0.375rem;
-  --chart-1: #3b82f6;
-  --chart-2: #2563eb;
-  --chart-3: #1d4ed8;
-  --chart-4: #1e40af;
-  --chart-5: #1e3a8a;
+  --radius: 1rem;
+  --chart-1: #17399D;
+  --chart-2: #19378C;
+  --chart-3: #17399D;
+  --chart-4: #19378C;
+  --chart-5: #19378C;
   --popover: #ffffff;
-  --primary: #3b82f6;
+  --primary: #17399D;
   --sidebar: #f9fafb;
   --font-mono: 'JetBrains Mono', monospace;
   --font-sans: Inter, sans-serif;
@@ -164,37 +166,37 @@
   --font-serif: 'Source Serif 4', serif;
   --foreground: #333333;
   --destructive: #ef4444;
-  --sidebar-ring: #3b82f6;
-  --sidebar-accent: #e0f2fe;
+  --sidebar-ring: #17399D;
+  --sidebar-accent: #e8efff;
   --sidebar-border: #e5e7eb;
   --card-foreground: #333333;
-  --sidebar-primary: #3b82f6;
+  --sidebar-primary: #17399D;
   --muted-foreground: #6b7280;
-  --accent-foreground: #1e3a8a;
+  --accent-foreground: #19378C;
   --popover-foreground: #333333;
   --primary-foreground: #ffffff;
   --sidebar-foreground: #333333;
   --secondary-foreground: #4b5563;
   --destructive-foreground: #ffffff;
-  --sidebar-accent-foreground: #1e3a8a;
+  --sidebar-accent-foreground: #19378C;
   --sidebar-primary-foreground: #ffffff;
 }
 
 .dark {
   --card: #262626;
-  --ring: #3b82f6;
+  --ring: #17399D;
   --input: #404040;
   --muted: #1f1f1f;
-  --accent: #1e3a8a;
+  --accent: #19378C;
   --border: #404040;
   --popover: #262626;
-  --primary: #3b82f6;
+  --primary: #17399D;
   --sidebar: #171717;
   --secondary: #262626;
   --background: #171717;
   --foreground: #e5e5e5;
   --muted-foreground: #a3a3a3;
-  --accent-foreground: #bfdbfe;
+  --accent-foreground: #e8efff;
   --popover-foreground: #e5e5e5;
   --card-foreground: #e5e5e5;
   --sidebar-foreground: #e5e5e5;
@@ -214,13 +216,37 @@
 .admin-app .bg-neutral-200 { background: var(--secondary); }
 .admin-app .bg-black { background: var(--primary); }
 .admin-app .text-white { color: var(--primary-foreground); }
-.admin-app .rounded-md { border-radius: 0.75rem; }
-.admin-app .rounded-3xl { border-radius: 1.25rem; }
+.admin-app .rounded-md { border-radius: 1rem; }
+.admin-app .rounded-3xl { border-radius: 1.75rem; }
 
 .admin-app .focus\:ring-black:focus { --tw-ring-color: var(--ring); }
 .admin-app .hover\:bg-black:hover { background: var(--chart-2); }
 
 .admin-app form,
 .admin-app section {
-  border-radius: 1.25rem;
+  border-radius: 1.75rem;
+}
+
+/* Soft cloud shadow for Hero stat clouds */
+.cloud-stat {
+  filter: drop-shadow(0 8px 16px rgba(23, 57, 157, 0.12));
+  transition: transform 0.3s ease-out;
+}
+.cloud-stat:hover {
+  transform: translateY(-4px);
+}
+
+/* Subtle medical cross pattern for the About (Who We Are) section background */
+.medical-cross-bg {
+  background-color: #F4F7FF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M25 18h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%2319378C' fill-opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-stat,
+  .cloud-stat:hover {
+    transition: none;
+    transform: none;
+  }
 }

@@ -1,16 +1,22 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MinimalFooter from './components/MinimalFooter';
+import HealthLoader from './components/HealthLoader';
+import NoInternet from './components/NoInternet';
 import Team from './pages/Team';
 import {
   createBrowserRouter,
   Navigate,
   Outlet,
   RouterProvider,
+  useLocation,
   useSearchParams,
 } from 'react-router-dom';
 import Mainpage from './pages/Mainpage';
 import Gallery from './pages/Gallery';
+import HalfMarathon from './pages/HalfMarathon';
 import MainBlood from './pages/MainBlood';
 import Quiz from './pages/Quiz';
 import LaunchScreen from './pages/LaunchScreen';
@@ -28,8 +34,32 @@ import WebsitePopup from './components/WebsitePopup';
 // import HallOfFame from './pages/HallOfFame';
 // import HallOfFameStory from './pages/HallOfFameStory';
 
+// Reset scroll position to the top on route changes, or smoothly scroll to hash anchors
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return () => cancelAnimationFrame(timer);
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return undefined;
+  }, [pathname, hash]);
+
+  return null;
+};
+
 const PublicLayout = () => (
   <>
+    <ScrollManager />
     <Outlet />
     <WebsitePopup />
   </>
@@ -59,6 +89,10 @@ const router = createBrowserRouter([
   {
     path: '/links',
     element: <LinkPage />,
+  },
+  {
+    path: '/half-marathon',
+    element: <HalfMarathon />,
   },
   {
     element: <PublicLayout />,
@@ -198,10 +232,80 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  useEffect(() => {
+    let minTimer;
+    let maxTimer;
+    let ready = document.readyState === 'complete';
+    let minElapsed = false;
+
+    const finishIfReady = () => {
+      if (ready && minElapsed) {
+        setIsLoading(false);
+      }
+    };
+
+    const onWindowLoad = () => {
+      ready = true;
+      finishIfReady();
+    };
+
+    minTimer = setTimeout(() => {
+      minElapsed = true;
+      finishIfReady();
+    }, 900);
+
+    // Safety cap so slow external images/fonts never trap the user on the loader
+    maxTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2600);
+
+    if (!ready) {
+      window.addEventListener('load', onWindowLoad, { once: true });
+    }
+
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+      window.removeEventListener('load', onWindowLoad);
+    };
+  }, []);
+
   return (
     <AuthProvider>
       <div className="relative min-h-screen bg-white text-[#182230]">
         <RouterProvider router={router} />
+        <AnimatePresence>
+          {isLoading && <HealthLoader key="health-loader" />}
+          {isOffline && (
+            <NoInternet
+              key="no-internet"
+              onRetry={() => {
+                if (navigator.onLine) {
+                  setIsOffline(false);
+                } else {
+                  window.location.reload();
+                }
+              }}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </AuthProvider>
   );

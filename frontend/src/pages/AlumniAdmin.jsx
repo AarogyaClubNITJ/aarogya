@@ -219,7 +219,7 @@ const AlumniAdmin = () => {
               setEditorItem(null);
               setEditorOpen(true);
             }}
-            className="inline-flex h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-[8px] bg-[#12345A] px-3.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#1D456D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12345A]/30 focus-visible:ring-offset-1"
+            className="inline-flex h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-2xl bg-[#19378C] px-3.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#17399D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19378C]/30 focus-visible:ring-offset-1"
           >
             <IconPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Add Alumni Profile</span>
@@ -230,7 +230,7 @@ const AlumniAdmin = () => {
       {activeTab === 'alumni' && (
         <>
           {/* Summary Strip */}
-          <div className="grid grid-cols-2 divide-y divide-[#E5EAF0] rounded-[10px] border border-[#E5EAF0] bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="grid grid-cols-2 divide-y divide-[#E5EAF0] rounded-3xl border border-[#E5EAF0] bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {[
               ['Total Profiles', summary.total],
               ['Pending Review', summary.pending],
@@ -239,29 +239,29 @@ const AlumniAdmin = () => {
             ].map(([label, value]) => (
               <div key={label} className="px-4 py-3.5 sm:px-5">
                 <p className="text-[13px] font-normal text-[#718096]">{label}</p>
-                <p className="mt-0.5 text-[18px] font-semibold text-[#12345A]">{value}</p>
+                <p className="mt-0.5 text-[18px] font-semibold text-[#19378C]">{value}</p>
               </div>
             ))}
           </div>
 
           {notice.error && (
-            <div role="alert" className="rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
               {notice.error}
             </div>
           )}
           {notice.message && (
-            <div role="status" className="rounded-[6px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
+            <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
               {notice.message}
             </div>
           )}
 
           {/* Minimal Search & Filters */}
-          <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-3.5 sm:p-5">
+          <div className="rounded-3xl border border-[#E5EAF0] bg-white p-3.5 sm:p-5">
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-12">
               <label className="group relative block sm:col-span-2 lg:col-span-6">
                 <span className="sr-only">Search alumni</span>
                 <IconSearch
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] transition-colors group-focus-within:text-[#12345A]"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] transition-colors group-focus-within:text-[#19378C]"
                   aria-hidden="true"
                 />
                 <input
@@ -271,14 +271,14 @@ const AlumniAdmin = () => {
                   placeholder="Search by name or current company"
                   value={filters.search}
                   onChange={(e) => setFilters((c) => ({ ...c, search: e.target.value }))}
-                  className="h-[40px] w-full appearance-none rounded-[6px] border border-[#E5EAF0] bg-white pl-10 pr-9 text-[14px] font-normal text-[#172B45] placeholder:text-[#718096] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15 sm:h-[42px] [&::-webkit-search-cancel-button]:hidden"
+                  className="h-[40px] w-full appearance-none rounded-xl border border-[#E5EAF0] bg-white pl-10 pr-9 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15 sm:h-[42px] [&::-webkit-search-cancel-button]:hidden"
                 />
                 {filters.search && (
                   <button
                     type="button"
                     onClick={() => setFilters((c) => ({ ...c, search: '' }))}
                     aria-label="Clear search query"
-                    className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-[#718096] hover:text-[#12345A]"
+                    className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-[#718096] hover:text-[#19378C]"
                   >
                     <IconX className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -290,8 +290,8 @@ const AlumniAdmin = () => {
                   aria-label="Filter by status"
                   value={filters.status}
                   onChange={(e) => setFilters((c) => ({ ...c, status: e.target.value }))}
-                  className={`h-[40px] w-full cursor-pointer appearance-none rounded-[6px] border border-[#E5EAF0] bg-white pl-3.5 pr-9 text-[14px] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15 sm:h-[42px] ${
-                    filters.status ? 'font-medium text-[#172B45]' : 'font-normal text-[#718096]'
+                  className={`h-[40px] w-full cursor-pointer appearance-none rounded-xl border border-[#E5EAF0] bg-white pl-3.5 pr-9 text-[14px] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15 sm:h-[42px] ${
+                    filters.status ? 'font-medium text-[#19378C]' : 'font-normal text-[#718096]'
                   }`}
                 >
                   <option value="">All Statuses</option>
@@ -300,7 +300,7 @@ const AlumniAdmin = () => {
                   <option value="rejected">Rejected ({summary.rejected ?? 0})</option>
                 </select>
                 <IconChevronDown
-                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] group-focus-within:text-[#12345A]"
+                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] group-focus-within:text-[#19378C]"
                   aria-hidden="true"
                 />
               </div>
@@ -310,8 +310,8 @@ const AlumniAdmin = () => {
                   aria-label="Filter by visibility"
                   value={filters.visibility}
                   onChange={(e) => setFilters((c) => ({ ...c, visibility: e.target.value }))}
-                  className={`h-[40px] w-full cursor-pointer appearance-none rounded-[6px] border border-[#E5EAF0] bg-white pl-3.5 pr-9 text-[14px] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15 sm:h-[42px] ${
-                    filters.visibility ? 'font-medium text-[#172B45]' : 'font-normal text-[#718096]'
+                  className={`h-[40px] w-full cursor-pointer appearance-none rounded-xl border border-[#E5EAF0] bg-white pl-3.5 pr-9 text-[14px] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15 sm:h-[42px] ${
+                    filters.visibility ? 'font-medium text-[#19378C]' : 'font-normal text-[#718096]'
                   }`}
                 >
                   <option value="">All Visibility</option>
@@ -320,7 +320,7 @@ const AlumniAdmin = () => {
                   <option value="featured">Featured Only</option>
                 </select>
                 <IconChevronDown
-                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] group-focus-within:text-[#12345A]"
+                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] group-focus-within:text-[#19378C]"
                   aria-hidden="true"
                 />
               </div>
@@ -334,7 +334,7 @@ const AlumniAdmin = () => {
                 <button
                   type="button"
                   onClick={() => setFilters({ status: '', search: '', visibility: '' })}
-                  className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#E5EAF0] bg-[#F7F9FC] px-3 py-1.5 text-[13px] font-medium text-[#12345A] transition-colors hover:border-[#1D456D] hover:bg-white"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5EAF0] bg-[#F7F9FC] px-3 py-1.5 text-[13px] font-medium text-[#19378C] transition-colors hover:border-[#17399D] hover:bg-white"
                 >
                   <IconX className="h-3.5 w-3.5" aria-hidden="true" />
                   Clear filters
@@ -345,12 +345,12 @@ const AlumniAdmin = () => {
 
           {/* Minimal 3-Column Tabular View: Name, Current Company, Manage */}
           {loading ? (
-            <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-8 text-center text-[14px] text-[#718096]">
+            <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center text-[14px] text-[#718096]">
               Loading alumni records…
             </div>
           ) : filteredAlumni.length === 0 ? (
-            <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-8 text-center">
-              <p className="text-[14px] font-medium text-[#172B45]">
+            <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center">
+              <p className="text-[14px] font-medium text-[#19378C]">
                 No alumni records match these filters.
               </p>
               <p className="mt-1 text-[13px] font-normal text-[#718096]">
@@ -358,7 +358,7 @@ const AlumniAdmin = () => {
               </p>
             </div>
           ) : (
-            <div className="rounded-[10px] border border-[#E2E8F0] bg-white">
+            <div className="rounded-3xl border border-[#E2E8F0] bg-white">
               <table className="w-full border-collapse text-left">
                 <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC]">
                   <tr>

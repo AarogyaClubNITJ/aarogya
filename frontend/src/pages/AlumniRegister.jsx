@@ -41,25 +41,25 @@ const initialForm = {
 };
 
 const inputClass =
-  'mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#182230] outline-none transition-colors focus:border-[#173B70]';
+  'mt-1.5 min-h-[42px] w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#182230] outline-none transition-colors focus:border-[#19378C]';
 const textareaClass =
-  'mt-1.5 w-full rounded-[6px] border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#182230] outline-none transition-colors focus:border-[#173B70]';
+  'mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#182230] outline-none transition-colors focus:border-[#19378C]';
 
 const VisibilityToggle = ({ label, value, onChange, disabled = false }) => (
-  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[#E5E7EB] bg-[#F7F9F8] px-4 py-3">
+  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F7F9F8] px-4 py-3">
     <div>
       <p className="text-sm font-medium text-[#182230]">{label}</p>
       {disabled && (
         <p className="text-xs text-[#667085]">Enter this contact detail above to choose public visibility.</p>
       )}
     </div>
-    <div className="inline-flex rounded-[6px] border border-[#E5E7EB] bg-white p-0.5">
+    <div className="inline-flex rounded-xl border border-[#E5E7EB] bg-white p-0.5">
       <button
         type="button"
         disabled={disabled}
         onClick={() => onChange(true)}
         className={`rounded-[4px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-          value ? 'bg-[#173B70] text-white' : 'text-[#667085] hover:text-[#182230]'
+          value ? 'bg-[#19378C] text-white' : 'text-[#667085] hover:text-[#182230]'
         } disabled:cursor-not-allowed disabled:opacity-40`}
       >
         Yes
@@ -206,21 +206,21 @@ const AlumniRegister = () => {
   if (submitted) {
     return (
       <main className="min-h-screen bg-[#F7F9F8] px-4 py-14 font-Registan sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl rounded-[10px] border border-[#E5E7EB] bg-white p-8 text-center sm:p-10">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[8px] border border-[#E5E7EB] bg-[#F7F9F8] text-[#159957]">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-[#E5E7EB] bg-white p-8 text-center sm:p-10">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-[#F7F9F8] text-[#159957]">
             <IconCircleCheck className="h-7 w-7" aria-hidden="true" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-[#173B70] sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold text-[#19378C] sm:text-3xl">
             Submission Received
           </h1>
           <p className="mt-3 text-base leading-7 text-[#667085]">{successMessage}</p>
-          <p className="mt-4 rounded-[8px] border border-[#E5E7EB] bg-[#F7F9F8] px-4 py-3 text-sm text-[#667085]">
-            Status: <span className="font-semibold text-[#173B70]">Pending Administrative Review</span>. Only fields you marked as public will appear once your profile is approved.
+          <p className="mt-4 rounded-2xl border border-[#E5E7EB] bg-[#F7F9F8] px-4 py-3 text-sm text-[#667085]">
+            Status: <span className="font-semibold text-[#19378C]">Pending Administrative Review</span>. Only fields you marked as public will appear once your profile is approved.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               to="/alumni"
-              className="inline-flex min-h-[40px] items-center rounded-[6px] bg-[#173B70] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#122F5B]"
+              className="inline-flex min-h-[40px] items-center rounded-xl bg-[#19378C] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#19378C]"
             >
               Return to Alumni Network
             </Link>
@@ -235,17 +235,17 @@ const AlumniRegister = () => {
       <div className="mx-auto max-w-4xl">
         <Link
           to="/alumni"
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#173B70] hover:underline"
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#19378C] hover:underline"
         >
           <IconArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Alumni Network
         </Link>
 
-        <header className="mt-4 rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+        <header className="mt-4 rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#159957]">
             Alumni Registration
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#173B70] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#19378C] sm:text-4xl">
             Join Our Alumni Network
           </h1>
           <p className="mt-3 text-base leading-7 text-[#667085]">
@@ -256,7 +256,7 @@ const AlumniRegister = () => {
         {error && (
           <div
             role="alert"
-            className="mt-6 rounded-[8px] border border-[#173B70] bg-white px-5 py-4 text-sm font-medium text-[#182230]"
+            className="mt-6 rounded-2xl border border-[#19378C] bg-white px-5 py-4 text-sm font-medium text-[#182230]"
           >
             {error}
           </div>
@@ -264,7 +264,7 @@ const AlumniRegister = () => {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-6" noValidate>
           {/* Section 1: Basic Information */}
-          <section className="rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#182230]">1. Basic Information</h2>
             <p className="mt-1 text-sm text-[#667085]">Essential details for your alumni directory card.</p>
 
@@ -287,8 +287,8 @@ const AlumniRegister = () => {
                 <span className="block text-sm font-medium text-[#182230]">
                   Profile Photograph <span className="text-red-600">*</span>
                 </span>
-                <div className="mt-2 flex flex-col gap-4 rounded-[8px] border border-dashed border-[#E5E7EB] bg-[#F7F9F8] p-4 sm:flex-row sm:items-center">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white text-[#173B70]">
+                <div className="mt-2 flex flex-col gap-4 rounded-2xl border border-dashed border-[#E5E7EB] bg-[#F7F9F8] p-4 sm:flex-row sm:items-center">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white text-[#19378C]">
                     {photoPreview ? (
                       <img src={photoPreview} alt="Profile preview" className="h-full w-full object-cover" />
                     ) : (
@@ -300,7 +300,7 @@ const AlumniRegister = () => {
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
                       onChange={handlePhotoChange}
-                      className="block w-full text-sm text-[#667085] file:mr-4 file:rounded-[6px] file:border file:border-[#E5E7EB] file:bg-white file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#173B70] hover:file:border-[#173B70]"
+                      className="block w-full text-sm text-[#667085] file:mr-4 file:rounded-xl file:border file:border-[#E5E7EB] file:bg-white file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#19378C] hover:file:border-[#19378C]"
                     />
                     <p className="mt-1.5 text-xs text-[#667085]">
                       JPG, PNG, or WebP format. Maximum file size: 5 MB.
@@ -383,7 +383,7 @@ const AlumniRegister = () => {
           {/* Optional detailed association fields are kept in the payload for existing records,
               but are not shown in the shorter registration form. */}
           {false && (
-          <section className="rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#182230]">2. Aarogya Association</h2>
             <p className="mt-1 text-sm text-[#667085]">Your role and involvement during your time at Aarogya NITJ.</p>
 
@@ -460,7 +460,7 @@ const AlumniRegister = () => {
           )}
 
           {/* Section 2: Current Work */}
-          <section className="rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#182230]">2. Current Work</h2>
             <p className="mt-1 text-sm text-[#667085]">Tell us where you are working now.</p>
 
@@ -515,7 +515,7 @@ const AlumniRegister = () => {
           </section>
 
           {false && (
-          <section className="rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#182230]">4. Introduction &amp; Reflections</h2>
             <p className="mt-1 text-sm text-[#667085]">
               Empty sections will automatically be omitted from your public profile.
@@ -570,7 +570,7 @@ const AlumniRegister = () => {
           )}
 
           {/* Section 3: Contact Information */}
-          <section className="rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#182230]">3. Contact Information</h2>
             <p className="mt-1 text-sm text-[#667085]">
               Your email helps us verify submissions and prevent duplicates. Public visibility is strictly controlled below.
@@ -627,7 +627,7 @@ const AlumniRegister = () => {
           </section>
 
           {/* Keep consent visible; detailed privacy choices use their safe defaults. */}
-          <section className="rounded-[10px] border border-[#E5E7EB] bg-white p-6 sm:p-8">
+          <section className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-[#182230]">Consent</h2>
             <div className="hidden mt-5 space-y-3">
               <VisibilityToggle
@@ -660,12 +660,12 @@ const AlumniRegister = () => {
               />
             </div>
 
-            <label className="mt-6 flex items-start gap-3 rounded-[8px] border border-[#E5E7EB] bg-[#F7F9F8] p-4">
+            <label className="mt-6 flex items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F7F9F8] p-4">
               <input
                 type="checkbox"
                 checked={form.consentAccepted}
                 onChange={(e) => update('consentAccepted', e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#173B70]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#19378C]"
               />
               <span className="text-sm font-medium leading-6 text-[#182230]">
                 I agree to the publication of the information I have selected for public display on the Aarogya NITJ website.
@@ -676,14 +676,14 @@ const AlumniRegister = () => {
           <div className="flex flex-wrap items-center justify-end gap-3">
             <Link
               to="/alumni"
-              className="inline-flex min-h-[42px] items-center rounded-[6px] border border-[#E5E7EB] bg-white px-5 py-2 text-sm font-medium text-[#182230] transition-colors hover:border-[#173B70] hover:text-[#173B70]"
+              className="inline-flex min-h-[42px] items-center rounded-xl border border-[#E5E7EB] bg-white px-5 py-2 text-sm font-medium text-[#182230] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-[42px] items-center rounded-[6px] bg-[#159957] px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-[#128048] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[42px] items-center rounded-xl bg-[#159957] px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-[#128048] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? 'Submitting profile…' : 'Submit Registration'}
             </button>

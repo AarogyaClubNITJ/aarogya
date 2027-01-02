@@ -24,7 +24,7 @@ const Eligibility = () => {
 
   return (
     <div className='flex flex-col justify-start mx-auto px-4 max-w-5xl my-14 sm:my-28'>
-      <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#406ED5] mb-1 sm:mb-4 text-left">
+      <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#17399D] mb-1 sm:mb-4 text-left">
         Who Can Donate?
       </h1>
       <h2 className='text-gray-400 text-md sm:text-2xl lg:text-3xl mb-3 sm:mb-8 tracking-tight'>

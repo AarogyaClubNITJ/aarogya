@@ -72,7 +72,7 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#172B45]/45 md:hidden"
+            className="fixed inset-0 z-50 bg-[#19378C]/45 md:hidden"
             onClick={handleLinkClick}
           />
 
@@ -86,13 +86,13 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             className="fixed top-0 right-0 z-50 flex h-[100dvh] w-[80%] max-w-[300px] flex-col overflow-y-auto border-l border-[#E5EAF0] bg-white shadow-xl md:hidden"
           >
-            <div className="h-1 w-full shrink-0 bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A]" />
+            <div className="h-1 w-full shrink-0 bg-gradient-to-r from-[#17399D] via-[#E5A538] to-[#16A34A]" />
 
             <div className="flex flex-col px-5 py-5">
               {/* Brand Name Header (without duplicate navbar logos) */}
               <div className="flex items-center justify-between border-b border-[#E5EAF0] pb-4">
                 <div>
-                  <p className="text-[22px] font-semibold leading-none tracking-tight text-[#12345A]">
+                  <p className="text-[22px] font-semibold leading-none tracking-tight text-[#19378C]">
                     Aarogya
                   </p>
                   <p className="mt-1 text-[12px] font-normal text-[#718096]">
@@ -104,7 +104,7 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#E5EAF0] bg-white text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#19378C]/20 bg-white text-[#19378C] transition-colors hover:bg-[#17399D] hover:text-white"
                 >
                   <IconX size={18} stroke={1.9} />
                 </button>
@@ -112,7 +112,7 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
 
               {/* Menu Links */}
               <nav aria-label="Mobile Navigation" className="mt-4">
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-1.5">
                   {mobileLinks.map((item) => (
                     <li key={item.name}>
                       <NavLink
@@ -120,10 +120,10 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
                         end={item.link === '/'}
                         onClick={handleLinkClick}
                         className={({ isActive }) =>
-                          `block rounded-[6px] px-3.5 py-2.5 text-[15px] transition-colors ${
+                          `block rounded-2xl px-4 py-2.5 text-[15px] transition-colors ${
                             isActive
-                              ? 'border-l-2 border-[#12345A] bg-[#F7F9FC] font-semibold text-[#12345A]'
-                              : 'font-medium text-[#172B45] hover:bg-[#F7F9FC] hover:text-[#12345A]'
+                              ? 'bg-[#17399D] font-semibold text-white shadow-sm'
+                              : 'font-medium text-[#19378C] hover:bg-[#17399D]/10 hover:text-[#17399D]'
                           }`
                         }
                       >
@@ -160,11 +160,11 @@ const ResponsiveNavbar = ({ open, setOpen }) => {
               </div>
 
               {/* Join Page Button */}
-              <div className="mt-5 border-t border-[#E5EAF0] pt-5">
+              <div className="mt-5 border-t border-[#E5EAF0] pt-5 flex justify-center">
                 <a
                   href="/links"
                   onClick={handleLinkClick}
-                  className="inline-flex min-h-[40px] w-fit items-center gap-1.5 rounded-[6px] bg-[#16A34A] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#15803D]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-[#16A34A] px-5 py-2.5 text-[14px] font-semibold text-white shadow-soft transition-colors hover:bg-[#15803D]"
                 >
                   <span>Join Us</span>
                   <IconArrowUpRight size={16} stroke={2} aria-hidden="true" />

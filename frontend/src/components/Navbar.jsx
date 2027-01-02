@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import aarogya from '../assets/aarogya.png';
-import logo from '../assets/nitjlogo.png';
+import aarogya from '../assets/aarogya.webp';
+import logo from '../assets/nitjlogo.webp';
 import Button from './Button';
 import {
   IconBrandGoogleDrive,
@@ -41,20 +41,39 @@ const Navbar = () => {
         }`}
       >
         {/* Subtle brand color bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#17399D] via-[#E5A538] to-[#16A34A]" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0">
-            <img src={logo} alt="NIT Jalandhar logo" className="w-11 h-11 object-contain" />
-            <img src={aarogya} alt="Aarogya Club logo" className="w-14 h-14 object-contain" />
-            <div className="hidden xl:flex flex-col leading-tight pl-0.5">
-              <span className="font-display font-extrabold text-lg text-[#1E3A8A]">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+            <img
+              src={logo}
+              alt="NIT Jalandhar logo"
+              className="hidden sm:block w-11 h-11 object-contain shrink-0"
+            />
+            <img
+              src={aarogya}
+              alt="Aarogya Club logo"
+              className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
+            />
+            <div className="hidden xl:flex flex-col leading-tight pl-0.5 whitespace-nowrap">
+              <span className="font-display font-extrabold text-lg text-[#19378C]">
                 Aarogya Club
               </span>
               <span className="text-xs font-medium text-slate-500">
                 NIT Jalandhar
               </span>
             </div>
+          </Link>
+
+          {/* Centered Club Name on Mobile */}
+          <Link
+            to="/"
+            className="md:hidden absolute left-1/2 -translate-x-1/2 flex flex-col items-center text-center leading-tight whitespace-nowrap"
+          >
+            <span className="font-display font-extrabold text-[24px] text-[#19378C]">
+              Aarogya Club
+            </span>
+         
           </Link>
 
           <nav
@@ -69,8 +88,8 @@ const Navbar = () => {
                 className={({ isActive }) =>
                   `relative inline-flex items-center justify-center px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap border transition-all duration-200 hover:-translate-y-0.5 overflow-hidden ${
                     isActive
-                      ? 'border-blue-400/70 text-white shadow-[0_5px_14px_-5px_rgba(37,99,235,0.45)] [background:linear-gradient(90deg,#EC4865_0%,#EC4865_50%,#3B82F6_50%,#3B82F6_100%)]'
-                      : 'border-slate-200 text-slate-800 hover:border-blue-300/80 hover:text-slate-900 hover:shadow-sm [background:linear-gradient(90deg,#FDE2E7_0%,#FDE2E7_50%,#DBEAFE_50%,#DBEAFE_100%)] hover:[background:linear-gradient(90deg,#F8B4C2_0%,#F8B4C2_50%,#93C5FD_50%,#93C5FD_100%)]'
+                      ? 'border-[#17399D]/70 text-white shadow-[0_5px_14px_-5px_rgba(23,57,157,0.45)] [background:linear-gradient(90deg,#EC4865_0%,#EC4865_50%,#17399D_50%,#17399D_100%)]'
+                      : 'border-slate-200 text-slate-800 hover:border-[#17399D]/40 hover:text-[#19378C] hover:shadow-sm [background:linear-gradient(90deg,#FDE2E7_0%,#FDE2E7_50%,#E8EEFF_50%,#E8EEFF_100%)] hover:[background:linear-gradient(90deg,#F8B4C2_0%,#F8B4C2_50%,#C7D7FF_50%,#C7D7FF_100%)]'
                   }`
                 }
               >
@@ -141,7 +160,7 @@ const Navbar = () => {
               type="button"
               onClick={() => setOpen(!open)}
               aria-label="Open menu"
-              className="md:hidden w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50"
+              className="md:hidden w-10 h-10 rounded-full border border-[#19378C]/20 flex items-center justify-center text-[#19378C] hover:bg-[#17399D]/5 transition-colors"
             >
               <IconMenu2 size={21} />
             </button>

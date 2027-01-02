@@ -16,7 +16,7 @@ const MAX_GALLERY_BYTES = 10 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const inputClass =
-  'h-[40px] sm:h-[42px] w-full rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#172B45] placeholder:text-[#718096] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15';
+  'h-[40px] sm:h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15';
 
 const GalleryAdminSection = ({ token, onAuthError }) => {
   const [configured, setConfigured] = useState(true);
@@ -195,17 +195,17 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
   return (
     <section className="space-y-6" aria-label="Event Gallery Management">
       {/* Upload Card */}
-      <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-5 sm:p-6">
+      <div className="rounded-3xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5EAF0] pb-4">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#12345A]">Upload Gallery Photos</h2>
+            <h2 className="text-[18px] font-semibold text-[#19378C]">Upload Gallery Photos</h2>
             <p className="mt-1 text-[14px] font-normal text-[#718096]">
-              Photos are stored in Cloudinary under <span className="font-medium text-[#172B45]">Events</span> and appear directly on the public Gallery page.
+              Photos are stored in Cloudinary under <span className="font-medium text-[#19378C]">Events</span> and appear directly on the public Gallery page.
             </p>
           </div>
           <Link
             to="/gallery"
-            className="inline-flex min-h-[38px] w-fit items-center gap-1.5 rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+            className="inline-flex min-h-[38px] w-fit items-center gap-1.5 rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
           >
             <span>View Gallery Page</span>
             <IconExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -213,19 +213,19 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
         </div>
 
         {!configured && !loading && (
-          <div className="mt-4 rounded-[6px] border border-[#B89B62] bg-[#F7F9FC] px-4 py-3 text-[13px] font-medium text-[#172B45]">
+          <div className="mt-4 rounded-xl border border-[#B89B62] bg-[#F7F9FC] px-4 py-3 text-[13px] font-medium text-[#19378C]">
             Cloudinary is not configured yet on the backend. Add your Cloudinary key to upload gallery and alumni images.
           </div>
         )}
 
         {notice.error && (
-          <div role="alert" className="mt-4 rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
+          <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
             {notice.error}
           </div>
         )}
 
         {notice.message && (
-          <div role="status" className="mt-4 rounded-[6px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
+          <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
             {notice.message}
           </div>
         )}
@@ -234,15 +234,15 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
           {/* Destination Toggle */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <span className="block text-[13px] font-medium text-[#172B45]">Destination Event</span>
-              <div className="mt-1.5 inline-flex rounded-[6px] border border-[#E5EAF0] bg-[#F7F9FC] p-1">
+              <span className="block text-[13px] font-medium text-[#19378C]">Destination Event</span>
+              <div className="mt-1.5 inline-flex rounded-xl border border-[#E5EAF0] bg-[#F7F9FC] p-1">
                 <button
                   type="button"
                   onClick={() => setMode('new')}
                   className={`rounded-[4px] px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                     mode === 'new'
-                      ? 'bg-[#12345A] text-white'
-                      : 'text-[#718096] hover:text-[#172B45]'
+                      ? 'bg-[#19378C] text-white'
+                      : 'text-[#718096] hover:text-[#19378C]'
                   }`}
                 >
                   New Event
@@ -253,8 +253,8 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                   onClick={() => setMode('existing')}
                   className={`rounded-[4px] px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                     mode === 'existing'
-                      ? 'bg-[#12345A] text-white'
-                      : 'text-[#718096] hover:text-[#172B45]'
+                      ? 'bg-[#19378C] text-white'
+                      : 'text-[#718096] hover:text-[#19378C]'
                   } disabled:cursor-not-allowed disabled:opacity-45`}
                 >
                   Existing Event ({events.length})
@@ -264,7 +264,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
 
             {mode === 'existing' && events.length > 0 ? (
               <label className="block">
-                <span className="block text-[13px] font-medium text-[#172B45]">Select Event Folder</span>
+                <span className="block text-[13px] font-medium text-[#19378C]">Select Event Folder</span>
                 <div className="group relative mt-1.5">
                   <select
                     value={selectedFolder}
@@ -278,14 +278,14 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                     ))}
                   </select>
                   <IconChevronDown
-                    className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] group-focus-within:text-[#12345A]"
+                    className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096] group-focus-within:text-[#19378C]"
                     aria-hidden="true"
                   />
                 </div>
               </label>
             ) : (
               <label className="block">
-                <span className="block text-[13px] font-medium text-[#172B45]">Event Title</span>
+                <span className="block text-[13px] font-medium text-[#19378C]">Event Title</span>
                 <input
                   type="text"
                   value={newEventName}
@@ -300,23 +300,23 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
           {/* File Selector */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] font-medium text-[#172B45]">
+              <span className="text-[13px] font-medium text-[#19378C]">
                 Event Photographs (JPG, PNG, WebP · up to {MAX_GALLERY_FILES} images, max 10 MB each)
               </span>
               {queuedFiles.length > 0 && (
                 <button
                   type="button"
                   onClick={clearQueue}
-                  className="text-[13px] font-medium text-[#718096] hover:text-[#12345A] hover:underline"
+                  className="text-[13px] font-medium text-[#718096] hover:text-[#19378C] hover:underline"
                 >
                   Clear selected ({queuedFiles.length})
                 </button>
               )}
             </div>
 
-            <label className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-[8px] border border-dashed border-[#E5EAF0] bg-[#F7F9FC] px-4 py-6 text-center transition-colors hover:border-[#12345A]/60">
-              <IconUpload className="h-6 w-6 text-[#12345A]" aria-hidden="true" />
-              <span className="mt-2 text-[14px] font-medium text-[#172B45]">
+            <label className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#E5EAF0] bg-[#F7F9FC] px-4 py-6 text-center transition-colors hover:border-[#19378C]/60">
+              <IconUpload className="h-6 w-6 text-[#19378C]" aria-hidden="true" />
+              <span className="mt-2 text-[14px] font-medium text-[#19378C]">
                 Choose photos to upload
               </span>
               <span className="mt-0.5 text-[13px] font-normal text-[#718096]">
@@ -336,7 +336,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                 {queuedFiles.map((item) => (
                   <div
                     key={item.id}
-                    className="group relative overflow-hidden rounded-[8px] border border-[#E5EAF0] bg-[#F7F9FC]"
+                    className="group relative overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#F7F9FC]"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden">
                       <img
@@ -349,7 +349,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                       type="button"
                       onClick={() => removeQueuedFile(item.id)}
                       aria-label={`Remove ${item.file.name}`}
-                      className="absolute right-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-white/95 text-[#172B45] border border-[#E5EAF0] hover:text-red-600"
+                      className="absolute right-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-white/95 text-[#19378C] border border-[#E5EAF0] hover:text-red-600"
                     >
                       <IconX className="h-3.5 w-3.5" />
                     </button>
@@ -366,7 +366,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
             <button
               type="submit"
               disabled={uploading || !queuedFiles.length || !configured}
-              className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-[6px] bg-[#12345A] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#1D456D] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-xl bg-[#19378C] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#17399D] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <IconPhoto className="h-4 w-4" aria-hidden="true" />
               <span>{uploading ? 'Uploading to Cloudinary…' : 'Upload to Gallery'}</span>
@@ -378,18 +378,18 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
       {/* Existing Event Albums */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-[18px] font-semibold text-[#12345A]">
+          <h3 className="text-[18px] font-semibold text-[#19378C]">
             Uploaded Event Albums ({events.length})
           </h3>
         </div>
 
         {loading ? (
-          <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-6 text-center text-[14px] text-[#718096]">
+          <div className="rounded-3xl border border-[#E5EAF0] bg-white p-6 text-center text-[14px] text-[#718096]">
             Loading Cloudinary gallery albums…
           </div>
         ) : events.length === 0 ? (
-          <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-8 text-center">
-            <p className="text-[14px] font-medium text-[#172B45]">
+          <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center">
+            <p className="text-[14px] font-medium text-[#19378C]">
               {configured
                 ? 'No event folders uploaded under Events/ yet.'
                 : 'Gallery albums will appear once Cloudinary credentials are configured.'}
@@ -405,7 +405,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
               return (
                 <div
                   key={ev.folder}
-                  className="overflow-hidden rounded-[10px] border border-[#E5EAF0] bg-white"
+                  className="overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white"
                 >
                   <button
                     type="button"
@@ -414,7 +414,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F7F9FC]"
                   >
                     <div className="flex flex-wrap items-baseline gap-3">
-                      <span className="text-[18px] font-semibold text-[#12345A]">
+                      <span className="text-[18px] font-semibold text-[#19378C]">
                         {ev.title}
                       </span>
                       <span className="text-[13px] font-normal text-[#718096]">
@@ -437,7 +437,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                           {ev.photos.map((photo) => (
                             <div
                               key={photo.publicId}
-                              className="group relative aspect-[4/3] overflow-hidden rounded-[8px] border border-[#E5EAF0] bg-[#F7F9FC]"
+                              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#F7F9FC]"
                             >
                               <img
                                 src={photo.url}
@@ -451,7 +451,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
                                 disabled={deletingId === photo.publicId}
                                 onClick={() => handleDeletePhoto(photo.publicId, ev.title)}
                                 aria-label={`Delete photo from ${ev.title}`}
-                                className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#E5EAF0] bg-white/95 text-[#172B45] transition-colors hover:border-red-300 hover:text-red-600 disabled:opacity-50"
+                                className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-xl border border-[#E5EAF0] bg-white/95 text-[#19378C] transition-colors hover:border-red-300 hover:text-red-600 disabled:opacity-50"
                               >
                                 <IconTrash className="h-3.5 w-3.5" />
                               </button>

@@ -73,11 +73,11 @@ export const alumniApi = {
 
   getHallOfFameById: (id) => requestJson(`/api/hall-of-fame/${encodeURIComponent(id)}`),
 
-  adminLogin: (username, password) =>
+  adminLogin: (email, password) =>
     requestJson('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     }),
 
   adminChangePassword: (token, oldPassword, newPassword) =>

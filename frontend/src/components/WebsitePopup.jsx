@@ -11,7 +11,7 @@ const isSafeInternalPath = (url) =>
   typeof url === 'string' && url.startsWith('/') && !url.startsWith('//');
 
 const ctaClass =
-  'inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#12345A] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(18,52,90,0.7)] ring-1 ring-inset ring-[#D9C08A]/40 transition-colors hover:bg-[#0C2744] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B89B62]';
+  'inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#17399D] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(23,57,157,0.65)] ring-1 ring-inset ring-[#D9C08A]/40 transition-colors hover:bg-[#19378C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B89B62]';
 
 const WebsitePopup = () => {
   const [popup, setPopup] = useState(null);
@@ -119,13 +119,13 @@ const WebsitePopup = () => {
           type="button"
           onClick={dismiss}
           aria-label="Close announcement popup"
-          className="absolute -right-[18px] -top-[18px] z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#12345A] shadow-md ring-1 ring-[#B89B62]/40 backdrop-blur transition-colors hover:bg-[#12345A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B89B62]"
+          className="absolute -right-[18px] -top-[18px] z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#19378C] shadow-md ring-1 ring-[#B89B62]/40 backdrop-blur transition-colors hover:bg-[#17399D] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B89B62]"
         >
           <IconX className="h-4 w-4" stroke={2.25} aria-hidden="true" />
         </button>
 
         <div
-          className={`max-h-[85vh] overflow-y-auto rounded-[20px] shadow-[0_32px_80px_-20px_rgba(3,12,24,0.75)] ${
+          className={`max-h-[85vh] overflow-y-auto rounded-[28px] shadow-[0_32px_80px_-20px_rgba(3,12,24,0.75)] ${
             imageOnly ? '' : 'bg-white'
           }`}
         >
@@ -159,7 +159,7 @@ const WebsitePopup = () => {
                 </span>
               )}
               {popup.title && (
-                <h2 className="mt-3 text-[22px] font-semibold leading-tight text-[#12345A]">
+                <h2 className="mt-3 text-[22px] font-semibold leading-tight text-[#19378C]">
                   {popup.title}
                 </h2>
               )}

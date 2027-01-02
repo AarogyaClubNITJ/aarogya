@@ -25,7 +25,7 @@ const HangingStethoscope = ({ children }) => {
             <stop offset="100%" stopColor="#070C17" />
           </linearGradient>
           <filter id="steth-drop-back" x="-40%" y="-15%" width="190%" height="150%">
-            <feDropShadow dx="3" dy="8" stdDeviation="5.5" floodColor="#1E3A8A" floodOpacity="0.14" />
+            <feDropShadow dx="3" dy="8" stdDeviation="5.5" floodColor="#19378C" floodOpacity="0.14" />
           </filter>
         </defs>
         <g filter="url(#steth-drop-back)">
@@ -122,7 +122,7 @@ const HangingStethoscope = ({ children }) => {
           </clipPath>
 
           <filter id="steth-drop-soft" x="-40%" y="-15%" width="190%" height="150%">
-            <feDropShadow dx="3" dy="8" stdDeviation="5.5" floodColor="#1E3A8A" floodOpacity="0.14" />
+            <feDropShadow dx="3" dy="8" stdDeviation="5.5" floodColor="#19378C" floodOpacity="0.14" />
           </filter>
 
           <filter id="steth-chest-drop" x="-45%" y="-30%" width="190%" height="180%">

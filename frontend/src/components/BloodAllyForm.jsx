@@ -90,7 +90,7 @@ const BloodAllyForm = ({ isOpen, setIsOpen }) => {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
       <div className="bg-white top-[50px] rounded-lg shadow-xl w-[90%] max-w-lg p-6 relative">
-        <h3 className="text-xl sm:text-2xl font-bold mb-4 text-[#406ED5]">
+        <h3 className="text-xl sm:text-2xl font-bold mb-4 text-[#17399D]">
           Join as a Blood Ally
         </h3>
 
@@ -142,7 +142,7 @@ const BloodAllyForm = ({ isOpen, setIsOpen }) => {
               className={`px-5 py-2 rounded-md ${
                 isSubmitting 
                   ? 'bg-gray-400 cursor-not-allowed' 
-                  : 'bg-[#406ED5] hover:bg-[#335ac1]'
+                  : 'bg-[#17399D] hover:bg-[#17399D]'
               } text-white`}
             >
               {isSubmitting ? 'Submitting...' : 'Submit'}

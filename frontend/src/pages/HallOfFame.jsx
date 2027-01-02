@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IconExternalLink } from '@tabler/icons-react';
-import heroPhoto from '../assets/whatwedo/healthcamp.jpg';
+import heroPhoto from '../assets/whatwedo/healthcamp.webp';
 import { alumniApi } from '../utils/alumniApi';
 import { formatBatchLabel } from '../utils/alumniConstants';
 import { AlumniPortrait } from '../components/AlumniShared';
@@ -33,7 +33,7 @@ const FeaturedHonoureeCard = ({ entry }) => {
     : 'Aarogya NITJ';
 
   return (
-    <article className="grid overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] transition-all duration-200 hover:border-[#406ED5]/45 hover:shadow-[0_6px_20px_rgba(64,110,213,0.09)] motion-reduce:transition-none sm:grid-cols-[220px_1fr] sm:gap-6">
+    <article className="grid overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] transition-all duration-200 hover:border-[#17399D]/45 hover:shadow-[0_6px_20px_rgba(64,110,213,0.09)] motion-reduce:transition-none sm:grid-cols-[220px_1fr] sm:gap-6">
       <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#EEF3FB]">
         <AlumniPortrait
           src={entry.profileImage}
@@ -46,7 +46,7 @@ const FeaturedHonoureeCard = ({ entry }) => {
       <div className="mt-4 flex flex-col justify-between px-1 sm:mt-0 sm:py-1">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full bg-[#E8F1FF] px-3 py-1 text-xs font-medium text-[#406ED5]">
+            <span className="rounded-full bg-[#E8F1FF] px-3 py-1 text-xs font-medium text-[#17399D]">
               {entry.category}
             </span>
             {entry.servicePeriod && (
@@ -59,7 +59,7 @@ const FeaturedHonoureeCard = ({ entry }) => {
           </h3>
           {batchAndDept && <p className="mt-0.5 text-sm text-gray-500">{batchAndDept}</p>}
 
-          <p className="mt-2 text-sm font-medium text-[#406ED5]">{positionText}</p>
+          <p className="mt-2 text-sm font-medium text-[#17399D]">{positionText}</p>
 
           {entry.achievementTitle && (
             <h4 className="mt-3 text-base font-semibold text-gray-900">
@@ -75,7 +75,7 @@ const FeaturedHonoureeCard = ({ entry }) => {
         <div className="mt-5 flex justify-end">
           <Link
             to={`/hall-of-fame/${entry._id}`}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-4 py-1.5 text-sm text-gray-700 transition hover:bg-[#406ED5] hover:text-white"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-4 py-1.5 text-sm text-gray-700 transition hover:bg-[#17399D] hover:text-white"
           >
             <span>Read Story</span>
             <IconExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -95,7 +95,7 @@ const HallOfFameCard = ({ entry }) => {
     : 'Aarogya NITJ';
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-gray-200/80 bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] transition-all duration-200 hover:border-[#406ED5]/45 hover:shadow-[0_6px_20px_rgba(64,110,213,0.09)] motion-reduce:transition-none">
+    <article className="flex h-full flex-col rounded-2xl border border-gray-200/80 bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] transition-all duration-200 hover:border-[#17399D]/45 hover:shadow-[0_6px_20px_rgba(64,110,213,0.09)] motion-reduce:transition-none">
       <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#EEF3FB]">
         <AlumniPortrait
           src={entry.profileImage}
@@ -107,7 +107,7 @@ const HallOfFameCard = ({ entry }) => {
 
       <div className="mt-4 flex flex-1 flex-col px-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full bg-[#E8F1FF] px-2.5 py-0.5 text-xs font-medium text-[#406ED5]">
+          <span className="rounded-full bg-[#E8F1FF] px-2.5 py-0.5 text-xs font-medium text-[#17399D]">
             {entry.category}
           </span>
           {entry.servicePeriod && (
@@ -120,7 +120,7 @@ const HallOfFameCard = ({ entry }) => {
         </h3>
         {batchAndDept && <p className="mt-0.5 text-sm text-gray-500">{batchAndDept}</p>}
 
-        <p className="mt-2 text-sm text-[#406ED5]">{positionText}</p>
+        <p className="mt-2 text-sm text-[#17399D]">{positionText}</p>
 
         {entry.achievementTitle && (
           <h4 className="mt-2.5 text-sm font-semibold text-gray-900">
@@ -137,7 +137,7 @@ const HallOfFameCard = ({ entry }) => {
         <div className="mt-auto flex items-center justify-end pt-5">
           <Link
             to={`/hall-of-fame/${entry._id}`}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-sm text-gray-700 transition hover:bg-[#406ED5] hover:text-white"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-sm text-gray-700 transition hover:bg-[#17399D] hover:text-white"
           >
             <span>Read Story</span>
             <IconExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -187,7 +187,7 @@ const HallOfFame = () => {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/alumni"
-                  className="inline-flex min-h-[42px] items-center rounded-lg bg-[#406ED5] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#3259B5]"
+                  className="inline-flex min-h-[42px] items-center rounded-lg bg-[#17399D] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#17399D]"
                 >
                   Explore Alumni
                 </Link>
@@ -220,7 +220,7 @@ const HallOfFame = () => {
             <button
               type="button"
               onClick={loadHallOfFame}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#406ED5] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#3259B5]"
+              className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#17399D] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#17399D]"
             >
               Try Again
             </button>
@@ -228,7 +228,7 @@ const HallOfFame = () => {
         )}
 
         {!loading && !error && items.length === 0 && (
-          <div className="mx-auto max-w-2xl border-l-4 border-[#406ED5] bg-white px-6 py-7 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:px-8">
+          <div className="mx-auto max-w-2xl border-l-4 border-[#17399D] bg-white px-6 py-7 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:px-8">
             <h2 className="text-2xl font-semibold text-gray-900">
               No Hall of Fame profiles published yet.
             </h2>
@@ -238,7 +238,7 @@ const HallOfFame = () => {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 to="/alumni"
-                className="inline-flex min-h-[40px] items-center rounded-lg bg-[#406ED5] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#3259B5]"
+                className="inline-flex min-h-[40px] items-center rounded-lg bg-[#17399D] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#17399D]"
               >
                 Explore Alumni
               </Link>

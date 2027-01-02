@@ -27,13 +27,13 @@ const Button = ({
 
   const variantClasses = {
     primary:
-      "bg-[#1D4ED8] text-white hover:bg-[#1E40AF] shadow-[0_6px_16px_-6px_rgba(29,78,216,0.5)]",
+      "bg-[#17399D] text-white hover:bg-[#19378C] shadow-[0_6px_16px_-6px_rgba(23,57,157,0.5)]",
     green:
       "bg-[#16A34A] text-white hover:bg-[#15803D] shadow-[0_6px_16px_-6px_rgba(22,163,74,0.45)]",
     gold:
-      "bg-[#E5A538] text-[#1E293B] hover:bg-[#D99626] shadow-[0_6px_16px_-6px_rgba(229,165,56,0.5)]",
+      "bg-[#E5A538] text-[#182230] hover:bg-[#D99626] shadow-[0_6px_16px_-6px_rgba(229,165,56,0.5)]",
     white:
-      "bg-white text-[#1E3A8A] hover:bg-[#EFF6FF] shadow-md",
+      "bg-white text-[#19378C] hover:bg-[#F2F6FF] shadow-md",
   };
 
   const customStyle =
@@ -50,7 +50,7 @@ const Button = ({
       onClick={redirect ? handleClick : undefined}
       onKeyDown={handleKeyDown}
       style={customStyle}
-      className={`group inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 cursor-pointer ${
+      className={`group inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17399D] focus-visible:ring-offset-2 cursor-pointer ${
         customStyle ? "" : variantClasses[variant] || variantClasses.primary
       } ${className}`}
     >

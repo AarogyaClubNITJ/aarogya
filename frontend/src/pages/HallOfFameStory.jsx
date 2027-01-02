@@ -41,14 +41,14 @@ const HallOfFameStory = () => {
   if (state.error || !story) {
     return (
       <main className="min-h-screen bg-[#F8FAFC] px-4 py-16 font-Registan sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl border-l-4 border-[#406ED5] bg-white p-8 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+        <div className="mx-auto max-w-2xl border-l-4 border-[#17399D] bg-white p-8 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
           <h1 className="text-2xl font-semibold text-gray-900">Profile Unavailable</h1>
           <p className="mt-2 text-sm text-gray-600">
             {state.error || 'This Hall of Fame story could not be found.'}
           </p>
           <Link
             to="/hall-of-fame"
-            className="mt-6 inline-flex min-h-[40px] items-center rounded-lg bg-[#406ED5] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#3259B5]"
+            className="mt-6 inline-flex min-h-[40px] items-center rounded-lg bg-[#17399D] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#17399D]"
           >
             Back to Hall of Fame
           </Link>
@@ -77,7 +77,7 @@ const HallOfFameStory = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/hall-of-fame"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#406ED5] hover:underline"
+            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#17399D] hover:underline"
           >
             <IconArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Hall of Fame
@@ -86,14 +86,14 @@ const HallOfFameStory = () => {
           <div className="flex flex-wrap gap-2">
             <Link
               to="/alumni"
-              className="inline-flex min-h-[36px] items-center rounded-full border border-gray-300 bg-white px-4 py-1.5 text-xs font-medium text-gray-800 transition hover:border-[#406ED5] hover:text-[#406ED5]"
+              className="inline-flex min-h-[36px] items-center rounded-full border border-gray-300 bg-white px-4 py-1.5 text-xs font-medium text-gray-800 transition hover:border-[#17399D] hover:text-[#17399D]"
             >
               Explore Alumni
             </Link>
             {story.alumniId && (
               <Link
                 to={`/alumni/${story.alumniId}`}
-                className="inline-flex min-h-[36px] items-center rounded-full bg-gray-100 px-4 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-[#406ED5] hover:text-white"
+                className="inline-flex min-h-[36px] items-center rounded-full bg-gray-100 px-4 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-[#17399D] hover:text-white"
               >
                 Full Alumni Profile
               </Link>
@@ -114,7 +114,7 @@ const HallOfFameStory = () => {
             </div>
 
             <div>
-              <span className="rounded-full bg-[#E8F1FF] px-3 py-1 text-xs font-medium text-[#406ED5]">
+              <span className="rounded-full bg-[#E8F1FF] px-3 py-1 text-xs font-medium text-[#17399D]">
                 {story.category}
               </span>
 
@@ -133,7 +133,7 @@ const HallOfFameStory = () => {
               </p>
 
               {story.leadershipPosition && (
-                <p className="mt-3 text-base font-medium text-[#406ED5]">
+                <p className="mt-3 text-base font-medium text-[#17399D]">
                   {story.leadershipPosition}, Aarogya NITJ
                 </p>
               )}
@@ -145,7 +145,7 @@ const HallOfFameStory = () => {
               )}
 
               {story.shortDescription && (
-                <blockquote className="mt-2.5 border-l-2 border-[#406ED5] pl-4 text-base leading-7 text-gray-700">
+                <blockquote className="mt-2.5 border-l-2 border-[#17399D] pl-4 text-base leading-7 text-gray-700">
                   &ldquo;{story.shortDescription}&rdquo;
                 </blockquote>
               )}
@@ -157,7 +157,7 @@ const HallOfFameStory = () => {
                       href={connect.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#406ED5] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#3259B5]"
+                      className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#17399D] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#17399D]"
                     >
                       <IconBrandLinkedin className="h-3.5 w-3.5" aria-hidden="true" />
                       LinkedIn
@@ -166,18 +166,18 @@ const HallOfFameStory = () => {
                   {hasEmail && (
                     <a
                       href={`mailto:${connect.email}`}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-xs font-medium text-gray-800 transition hover:bg-[#E8F1FF] hover:text-[#406ED5]"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-xs font-medium text-gray-800 transition hover:bg-[#E8F1FF] hover:text-[#17399D]"
                     >
-                      <IconMail className="h-3.5 w-3.5 text-[#406ED5]" aria-hidden="true" />
+                      <IconMail className="h-3.5 w-3.5 text-[#17399D]" aria-hidden="true" />
                       Email
                     </a>
                   )}
                   {hasMobile && (
                     <a
                       href={`tel:${connect.mobile}`}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-xs font-medium text-gray-800 transition hover:bg-[#E8F1FF] hover:text-[#406ED5]"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-xs font-medium text-gray-800 transition hover:bg-[#E8F1FF] hover:text-[#17399D]"
                     >
-                      <IconPhone className="h-3.5 w-3.5 text-[#406ED5]" aria-hidden="true" />
+                      <IconPhone className="h-3.5 w-3.5 text-[#17399D]" aria-hidden="true" />
                       {connect.mobile}
                     </a>
                   )}
@@ -186,9 +186,9 @@ const HallOfFameStory = () => {
                       href={connect.website}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-xs font-medium text-gray-800 transition hover:bg-[#E8F1FF] hover:text-[#406ED5]"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-gray-100 px-3.5 py-1.5 text-xs font-medium text-gray-800 transition hover:bg-[#E8F1FF] hover:text-[#17399D]"
                     >
-                      <IconWorld className="h-3.5 w-3.5 text-[#406ED5]" aria-hidden="true" />
+                      <IconWorld className="h-3.5 w-3.5 text-[#17399D]" aria-hidden="true" />
                       Website
                     </a>
                   )}
@@ -221,7 +221,7 @@ const HallOfFameStory = () => {
             <h2 className="text-xl font-semibold text-gray-900">Major Achievements</h2>
             <ul className="mt-3 space-y-2.5 text-gray-700">
               {story.majorAchievements.map((item, idx) => (
-                <li key={idx} className="border-l-2 border-[#406ED5] pl-4 leading-7">
+                <li key={idx} className="border-l-2 border-[#17399D] pl-4 leading-7">
                   {item}
                 </li>
               ))}
@@ -261,7 +261,7 @@ const HallOfFameStory = () => {
 
             {story.previousExperience && (
               <div className="mt-4">
-                <h3 className="text-sm font-semibold text-[#406ED5]">Earlier Experience</h3>
+                <h3 className="text-sm font-semibold text-[#17399D]">Earlier Experience</h3>
                 <p className="mt-1.5 whitespace-pre-line text-base leading-7 text-gray-700">
                   {story.previousExperience}
                 </p>
@@ -282,7 +282,7 @@ const HallOfFameStory = () => {
                   <button
                     type="button"
                     onClick={() => setLightboxPhoto(photo)}
-                    className="block w-full overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-[#406ED5]"
+                    className="block w-full overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-[#17399D]"
                   >
                     <img
                       src={resolveMediaUrl(photo.url)}
