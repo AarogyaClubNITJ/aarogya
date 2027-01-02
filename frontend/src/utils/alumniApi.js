@@ -1,7 +1,8 @@
-const rawOrigin =
+const rawOrigin = (
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_URL ||
-  'http://localhost:5001';
+  (import.meta.env.PROD ? 'https://aarogya-7put.onrender.com' : 'http://localhost:5001')
+).trim();
 
 export const API_ORIGIN = rawOrigin.replace(/\/$/, '').replace(/\/api$/, '');
 

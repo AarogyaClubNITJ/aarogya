@@ -1,6 +1,7 @@
 import { getimageURL } from '../utils/image-utils';
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { alumniApi, resolveMediaUrl } from '../utils/alumniApi';
 
 const teamData = [
   // Student Coordinators
@@ -286,13 +287,51 @@ const filterOptions = [
   { label: 'Technical', value: 'Technical' },
 ];
 
+const resolveTeamImage = (src) => {
+  if (!src) return '';
+  if (/^https?:\/\//i.test(src) || src.startsWith('/uploads/')) {
+    return resolveMediaUrl(src);
+  }
+  return getimageURL(src);
+};
+
 const Team = () => {
   const [selection, setSelection] = useState(null);
+  const [members, setMembers] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Filter team members
+  useEffect(() => {
+    let active = true;
+
+    const loadTeam = async () => {
+      try {
+        const data = await alumniApi.listTeam();
+        if (!active) return;
+        if (Array.isArray(data?.items)) {
+          setMembers(data.items);
+        } else {
+          setMembers(teamData);
+        }
+      } catch {
+        // Fall back to bundled team list only if backend is unreachable
+        if (active) setMembers(teamData);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadTeam();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Filter team members (case-insensitive to support any position edited via Admin)
   const filteredTeam = selection
-    ? teamData.filter((member) => member.position.includes(selection))
-    : teamData;
+    ? members.filter((member) =>
+        String(member.position || '').toLowerCase().includes(selection.toLowerCase())
+      )
+    : members;
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-[#EFF6FF]/70 via-white to-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
@@ -336,38 +375,71 @@ const Team = () => {
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 w-full mt-10">
-          {filteredTeam.map((team) => (
-            <div
-              key={`${team.id}-${team.name}`}
-              className="group flex flex-col bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all duration-200"
-            >
-              <div className="w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-100">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  style={{ objectPosition: team.objectPos || '50% 28%' }}
-                  src={getimageURL(team.profilePic)}
-                  alt={team.name}
-                />
+        {loading ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 w-full mt-10">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-soft animate-pulse"
+              >
+                <div className="w-full aspect-[4/5] rounded-xl bg-slate-200/80" />
+                <div className="pt-3.5 pb-1 flex flex-col items-center gap-2">
+                  <div className="h-4 w-2/3 rounded bg-slate-200/80" />
+                  <div className="h-5 w-1/2 rounded-full bg-slate-200/60" />
+                </div>
               </div>
-
-              <div className="pt-3.5 pb-1 text-center flex flex-col items-center gap-1.5">
-                <h2 className="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">
-                  {team.name}
-                </h2>
-                <span
-                  className={`inline-block px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-semibold ${getRoleBadgeClass(
-                    team.position
-                  )}`}
+            ))}
+          </div>
+        ) : filteredTeam.length === 0 ? (
+          <div className="mt-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-soft">
+            <p className="font-display font-bold text-[#1E3A8A]">No team members found</p>
+            <p className="mt-1 text-sm text-slate-500">
+              Try selecting a different category filter.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 w-full mt-10">
+            {filteredTeam.map((team) => {
+              const imgSrc = resolveTeamImage(team.profilePic);
+              return (
+                <div
+                  key={`${team._id || team.id}-${team.name}`}
+                  className="group flex flex-col bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  {team.position}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+                  <div className="w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-100">
+                    {imgSrc ? (
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        style={{ objectPosition: team.objectPos || '50% 28%' }}
+                        src={imgSrc}
+                        alt={team.name}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#EFF6FF] font-display text-3xl font-extrabold text-[#1D4ED8]">
+                        {String(team.name || '?').slice(0, 1).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pt-3.5 pb-1 text-center flex flex-col items-center gap-1.5">
+                    <h2 className="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">
+                      {team.name}
+                    </h2>
+                    <span
+                      className={`inline-block px-2.5 py-0.5 rounded-full border text-[11px] sm:text-xs font-semibold ${getRoleBadgeClass(
+                        team.position || ''
+                      )}`}
+                    >
+                      {team.position}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </motion.div>
     </section>
   );
