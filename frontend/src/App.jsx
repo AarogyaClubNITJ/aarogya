@@ -16,6 +16,7 @@ import Quiz from './components/Quiz';
 import LaunchScreen from './components/LaunchScreen';
 import WebsitePopup from './components/WebsitePopup';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import OrientationAdminLogin from './quizorientation/AdminLogin';
 import DisplayScreen from './quizorientation/DisplayScreen';
 import OrientationJoin from './quizorientation/OrientationJoin';
@@ -176,9 +177,11 @@ const router = createBrowserRouter([
 function App() {
   return (
     <AuthProvider>
-      <div className="relative min-h-screen bg-white text-slate-900">
-        <RouterProvider router={router} />
-      </div>
+      <ToastProvider>
+        <div className="relative min-h-screen bg-white text-slate-900">
+          <RouterProvider router={router} />
+        </div>
+      </ToastProvider>
     </AuthProvider>
   );
 }

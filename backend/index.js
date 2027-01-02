@@ -23,6 +23,8 @@ const popupRoutes = require('./routes/popupRoutes');
 const adminPopupRoutes = require('./routes/adminPopupRoutes');
 const linkRoutes = require('./routes/linkRoutes');
 const adminLinkRoutes = require('./routes/adminLinkRoutes');
+const teamRoutes = require('./routes/teamRoutes');
+const adminTeamRoutes = require('./routes/adminTeamRoutes');
 
 const app = express();
 app.set('trust proxy', 1); // Trust first proxy (Render)
@@ -70,6 +72,8 @@ app.use('/api/popup', popupRoutes);
 app.use('/api/admin/popups', adminPopupRoutes);
 app.use('/api/links', linkRoutes);
 app.use('/api/admin/links', adminLinkRoutes);
+app.use('/api/team', teamRoutes);
+app.use('/api/admin/team', adminTeamRoutes);
 
 // Socket connection
 io.on('connection', (socket) => {

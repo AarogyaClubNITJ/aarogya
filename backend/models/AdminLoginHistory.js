@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const adminLoginHistorySchema = new mongoose.Schema(
   {
-    username: { type: String, trim: true, lowercase: true, maxlength: 80 },
+    email: { type: String, trim: true, lowercase: true, maxlength: 120 },
     admin: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
     success: { type: Boolean, required: true },
     failureReason: { type: String, trim: true, maxlength: 80 },

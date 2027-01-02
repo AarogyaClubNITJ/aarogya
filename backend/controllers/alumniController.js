@@ -79,7 +79,10 @@ const buildPublicQuery = (query = {}) => {
     if (Number.isInteger(year)) filter.graduationYear = year;
   }
   if (query.department?.trim()) filter.department = query.department.trim();
-  if (query.currentCompany?.trim()) filter.currentCompany = query.currentCompany.trim();
+  if (query.currentCompany?.trim()) {
+    const escapedCompany = query.currentCompany.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    filter.currentCompany = { $regex: escapedCompany, $options: 'i' };
+  }
   if (query.formerPosition?.trim()) filter.formerPosition = query.formerPosition.trim();
   if (query.featured === 'true') filter.isFeatured = true;
   return filter;

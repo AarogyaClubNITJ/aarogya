@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { IconX } from '@tabler/icons-react';
 import { alumniApi, resolveMediaUrl } from '../utils/alumniApi';
 import {
@@ -46,9 +47,9 @@ const emptyAlumniForm = {
 };
 
 const fieldClass =
-  'mt-1.5 min-h-[42px] w-full rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 text-[14px] text-[#172B45] outline-none transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:ring-2 focus:ring-[#12345A]/15';
+  'mt-1.5 min-h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] text-[#19378C] outline-none transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:ring-2 focus:ring-[#19378C]/15';
 const areaClass =
-  'mt-1.5 w-full rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-[14px] text-[#172B45] outline-none transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:ring-2 focus:ring-[#12345A]/15';
+  'mt-1.5 w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-[14px] text-[#19378C] outline-none transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:ring-2 focus:ring-[#19378C]/15';
 
 const toFormState = (item) => {
   if (!item) return emptyAlumniForm;
@@ -163,23 +164,23 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#172B45]/55 p-3 font-Registan sm:p-6"
+      className="fixed inset-0 z-50 !m-0 overflow-y-auto bg-[#19378C]/55 p-3 font-Registan sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Edit alumni profile' : 'Create alumni profile'}
     >
-      <div className="mx-auto max-w-4xl overflow-hidden rounded-[10px] border border-[#E5EAF0] bg-white">
+      <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white">
         <div className="flex items-center justify-between border-b border-[#E5EAF0] px-6 py-4">
-          <h2 className="text-[18px] font-semibold text-[#12345A]">
+          <h2 className="text-[18px] font-semibold text-[#19378C]">
             {isEditing ? `Edit Profile · ${item.fullName}` : 'Add Alumni Profile'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#E5EAF0] bg-white text-[#718096] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5EAF0] bg-white text-[#718096] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
           >
             <IconX className="h-5 w-5" />
           </button>
@@ -187,15 +188,15 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
 
         <form onSubmit={handleSubmit} className="max-h-[82vh] space-y-6 overflow-y-auto p-6">
           {error && (
-            <div role="alert" className="rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
               {error}
             </div>
           )}
 
           {/* Photo + Basic */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2 flex flex-wrap items-center gap-4 rounded-[8px] border border-[#E5EAF0] bg-[#F7F9FC] p-4">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[8px] border border-[#E5EAF0] bg-white">
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-4 rounded-2xl border border-[#E5EAF0] bg-[#F7F9FC] p-4">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#E5EAF0] bg-white">
                 {photoPreview ? (
                   <img src={photoPreview} alt="Preview" className="h-full w-full object-cover" />
                 ) : (
@@ -203,14 +204,14 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
                 )}
               </div>
               <div className="min-w-[200px] flex-1 space-y-2">
-                <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-[#1D456D]">
+                <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-[#17399D]">
                   Profile Photograph (Cloudinary)
                 </span>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={(e) => handleFileSelect(e, 'profile')}
-                  className="block w-full text-[13px] text-[#718096] file:mr-3 file:rounded-[6px] file:border file:border-[#E5EAF0] file:bg-white file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-[#12345A]"
+                  className="block w-full text-[13px] text-[#718096] file:mr-3 file:rounded-xl file:border file:border-[#E5EAF0] file:bg-white file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-[#19378C]"
                 />
                 <div className="flex items-center gap-2">
                   <input
@@ -218,7 +219,7 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
                     value={form.profileImage}
                     onChange={(e) => update('profileImage', e.target.value)}
                     placeholder="Or paste image URL"
-                    className="min-h-[38px] flex-1 rounded-[6px] border border-[#E5EAF0] bg-white px-3 text-[13px] text-[#172B45] outline-none focus:border-[#12345A]"
+                    className="min-h-[38px] flex-1 rounded-xl border border-[#E5EAF0] bg-white px-3 text-[13px] text-[#19378C] outline-none focus:border-[#19378C]"
                   />
                   {(form.profileImage || photoPreview) && (
                     <button
@@ -228,7 +229,7 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
                         setPhotoPreview('');
                         update('profileImage', '');
                       }}
-                      className="rounded-[6px] border border-[#E5EAF0] bg-white px-3 py-1.5 text-[13px] font-medium text-[#718096] hover:border-[#12345A] hover:text-[#12345A]"
+                      className="rounded-xl border border-[#E5EAF0] bg-white px-3 py-1.5 text-[13px] font-medium text-[#718096] hover:border-[#19378C] hover:text-[#19378C]"
                     >
                       Remove
                     </button>
@@ -238,17 +239,17 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
             </div>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Full Name *</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Full Name *</span>
               <input required type="text" value={form.fullName} onChange={(e) => update('fullName', e.target.value)} className={fieldClass} />
             </label>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Graduation Year</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Graduation Year</span>
               <input type="number" min="1980" max="2100" value={form.graduationYear} onChange={(e) => update('graduationYear', e.target.value)} className={fieldClass} />
             </label>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Department / Branch</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Department / Branch</span>
               <input
                 list="nitj-departments"
                 value={form.department}
@@ -263,7 +264,7 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
             </label>
 
               <label className="hidden">
-              <span className="text-[13px] font-medium text-[#172B45]">Current Location</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Current Location</span>
               <input type="text" value={form.location} onChange={(e) => update('location', e.target.value)} className={fieldClass} />
             </label>
           </div>
@@ -271,7 +272,7 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
           {/* Aarogya & Career */}
           <div className="grid gap-4 border-t border-[#E5EAF0] pt-5 sm:grid-cols-2">
             <label className="hidden">
-              <span className="text-[13px] font-medium text-[#172B45]">Former Aarogya Position</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Former Aarogya Position</span>
               <input
                 list="aarogya-positions"
                 value={form.formerPosition}
@@ -287,81 +288,81 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
 
             <div className="hidden grid grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-[13px] font-medium text-[#172B45]">Year Joined</span>
+                <span className="text-[13px] font-medium text-[#19378C]">Year Joined</span>
                 <input type="number" min="1980" max="2100" value={form.tenureStart} onChange={(e) => update('tenureStart', e.target.value)} className={fieldClass} />
               </label>
               <label className="block">
-                <span className="text-[13px] font-medium text-[#172B45]">Year Left</span>
+                <span className="text-[13px] font-medium text-[#19378C]">Year Left</span>
                 <input type="number" min="1980" max="2100" value={form.tenureEnd} onChange={(e) => update('tenureEnd', e.target.value)} className={fieldClass} />
               </label>
             </div>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Current Company</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Current Company</span>
               <input type="text" value={form.currentCompany} onChange={(e) => update('currentCompany', e.target.value)} className={fieldClass} />
             </label>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Current Designation</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Current Designation</span>
               <input type="text" value={form.currentDesignation} onChange={(e) => update('currentDesignation', e.target.value)} className={fieldClass} />
             </label>
 
             <label className="hidden">
-              <span className="text-[13px] font-medium text-[#172B45]">Industry</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Industry</span>
               <input type="text" value={form.industry} onChange={(e) => update('industry', e.target.value)} className={fieldClass} />
             </label>
 
             <div className="hidden">
-              <span className="text-[13px] font-medium text-[#172B45]">Company Logo (Cloudinary · optional)</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Company Logo (Cloudinary · optional)</span>
               <div className="mt-1.5 flex items-center gap-2">
                 {(logoPreview || form.companyLogo) && (
                   <img
                     src={logoPreview || resolveMediaUrl(form.companyLogo)}
                     alt="Company logo"
-                    className="h-9 w-9 rounded-[6px] border border-[#E5EAF0] object-contain"
+                    className="h-9 w-9 rounded-xl border border-[#E5EAF0] object-contain"
                   />
                 )}
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={(e) => handleFileSelect(e, 'logo')}
-                  className="block w-full text-[13px] text-[#718096] file:mr-2 file:rounded-[6px] file:border file:border-[#E5EAF0] file:bg-[#F7F9FC] file:px-2.5 file:py-1.5 file:text-[13px] file:font-medium file:text-[#12345A]"
+                  className="block w-full text-[13px] text-[#718096] file:mr-2 file:rounded-xl file:border file:border-[#E5EAF0] file:bg-[#F7F9FC] file:px-2.5 file:py-1.5 file:text-[13px] file:font-medium file:text-[#19378C]"
                 />
               </div>
             </div>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">Aarogya Responsibilities &amp; Contributions</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Aarogya Responsibilities &amp; Contributions</span>
               <textarea rows="2" value={form.aarogyaResponsibilities} onChange={(e) => update('aarogyaResponsibilities', e.target.value)} className={areaClass} />
             </label>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">Previous Experience</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Previous Experience</span>
               <textarea rows="2" value={form.previousExperience} onChange={(e) => update('previousExperience', e.target.value)} className={areaClass} />
             </label>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">About Me</span>
+              <span className="text-[13px] font-medium text-[#19378C]">About Me</span>
               <textarea rows="2" value={form.aboutMe} onChange={(e) => update('aboutMe', e.target.value)} className={areaClass} />
             </label>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">My Journey at Aarogya</span>
+              <span className="text-[13px] font-medium text-[#19378C]">My Journey at Aarogya</span>
               <textarea rows="2" value={form.aarogyaJourney} onChange={(e) => update('aarogyaJourney', e.target.value)} className={areaClass} />
             </label>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">Professional Journey</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Professional Journey</span>
               <textarea rows="2" value={form.professionalJourney} onChange={(e) => update('professionalJourney', e.target.value)} className={areaClass} />
             </label>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">Advice for Juniors</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Advice for Juniors</span>
               <textarea rows="2" value={form.adviceForJuniors} onChange={(e) => update('adviceForJuniors', e.target.value)} className={areaClass} />
             </label>
 
             <label className="hidden sm:col-span-2">
-              <span className="text-[13px] font-medium text-[#172B45]">Key Highlights / Achievements (one per line)</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Key Highlights / Achievements (one per line)</span>
               <textarea rows="2" value={form.achievements} onChange={(e) => update('achievements', e.target.value)} className={areaClass} />
             </label>
           </div>
@@ -370,44 +371,44 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
           <div className="grid gap-4 border-t border-[#E5EAF0] pt-5 sm:grid-cols-2">
             <div>
               <label className="block">
-                <span className="text-[13px] font-medium text-[#172B45]">Email</span>
+                <span className="text-[13px] font-medium text-[#19378C]">Email</span>
                 <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} className={fieldClass} />
               </label>
               <label className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#718096]">
-                <input type="checkbox" checked={form.emailPublic} onChange={(e) => update('emailPublic', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+                <input type="checkbox" checked={form.emailPublic} onChange={(e) => update('emailPublic', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Show email publicly
               </label>
             </div>
 
             <div className="hidden">
               <label className="block">
-                <span className="text-[13px] font-medium text-[#172B45]">Mobile Number</span>
+                <span className="text-[13px] font-medium text-[#19378C]">Mobile Number</span>
                 <input type="tel" value={form.mobile} onChange={(e) => update('mobile', e.target.value)} className={fieldClass} />
               </label>
               <label className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#718096]">
-                <input type="checkbox" checked={form.mobilePublic} onChange={(e) => update('mobilePublic', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+                <input type="checkbox" checked={form.mobilePublic} onChange={(e) => update('mobilePublic', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Show mobile publicly
               </label>
             </div>
 
             <div>
               <label className="block">
-                <span className="text-[13px] font-medium text-[#172B45]">LinkedIn URL</span>
+                <span className="text-[13px] font-medium text-[#19378C]">LinkedIn URL</span>
                 <input type="url" value={form.linkedin} onChange={(e) => update('linkedin', e.target.value)} className={fieldClass} />
               </label>
               <label className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#718096]">
-                <input type="checkbox" checked={form.linkedinPublic} onChange={(e) => update('linkedinPublic', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+                <input type="checkbox" checked={form.linkedinPublic} onChange={(e) => update('linkedinPublic', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Show LinkedIn publicly
               </label>
             </div>
 
             <div className="hidden">
               <label className="block">
-                <span className="text-[13px] font-medium text-[#172B45]">Personal Website</span>
+                <span className="text-[13px] font-medium text-[#19378C]">Personal Website</span>
                 <input type="url" value={form.website} onChange={(e) => update('website', e.target.value)} className={fieldClass} />
               </label>
               <label className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#718096]">
-                <input type="checkbox" checked={form.websitePublic} onChange={(e) => update('websitePublic', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+                <input type="checkbox" checked={form.websitePublic} onChange={(e) => update('websitePublic', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Show website publicly
               </label>
             </div>
@@ -416,7 +417,7 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
           {/* Admin Publishing Controls */}
           <div className="grid gap-4 border-t border-[#E5EAF0] pt-5 sm:grid-cols-3">
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Moderation Status</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Moderation Status</span>
               <select value={form.status} onChange={(e) => update('status', e.target.value)} className={fieldClass}>
                 <option value="pending">Pending</option>
                 <option value="approved">Approved</option>
@@ -425,21 +426,21 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
             </label>
 
             <label className="block">
-              <span className="text-[13px] font-medium text-[#172B45]">Display Order</span>
+              <span className="text-[13px] font-medium text-[#19378C]">Display Order</span>
               <input type="number" min="0" value={form.displayOrder} onChange={(e) => update('displayOrder', e.target.value)} className={fieldClass} />
             </label>
 
             <div className="flex flex-col justify-end gap-2 pb-1">
-              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#172B45]">
-                <input type="checkbox" checked={form.isPublic} onChange={(e) => update('isPublic', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#19378C]">
+                <input type="checkbox" checked={form.isPublic} onChange={(e) => update('isPublic', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Visible on public site
               </label>
-              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#172B45]">
-                <input type="checkbox" checked={form.isFeatured} onChange={(e) => update('isFeatured', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#19378C]">
+                <input type="checkbox" checked={form.isFeatured} onChange={(e) => update('isFeatured', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Featured alumnus
               </label>
-              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#172B45]">
-                <input type="checkbox" checked={form.availableForMentorship} onChange={(e) => update('availableForMentorship', e.target.checked)} className="h-4 w-4 accent-[#12345A]" />
+              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#19378C]">
+                <input type="checkbox" checked={form.availableForMentorship} onChange={(e) => update('availableForMentorship', e.target.checked)} className="h-4 w-4 accent-[#19378C]" />
                 Available mentor
               </label>
             </div>
@@ -449,21 +450,22 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] rounded-[6px] border border-[#E5EAF0] bg-white px-5 py-2 text-[14px] font-medium text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+              className="min-h-[40px] rounded-xl border border-[#E5EAF0] bg-white px-5 py-2 text-[14px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[40px] rounded-[6px] bg-[#12345A] px-6 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#1D456D] disabled:opacity-50"
+              className="min-h-[40px] rounded-xl bg-[#19378C] px-6 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#17399D] disabled:opacity-50"
             >
               {saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Create Profile'}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

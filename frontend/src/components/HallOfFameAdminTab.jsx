@@ -41,9 +41,9 @@ const emptyHofForm = {
 };
 
 const fieldClass =
-  'mt-1 min-h-[40px] w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#406ED5]';
+  'mt-1 min-h-[40px] w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#17399D]';
 const areaClass =
-  'mt-1 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#406ED5]';
+  'mt-1 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#17399D]';
 
 const HallOfFameAdminTab = ({
   token,
@@ -286,7 +286,7 @@ const HallOfFameAdminTab = ({
             <button
               type="button"
               onClick={resetForm}
-              className="text-sm font-semibold text-[#406ED5] hover:underline"
+              className="text-sm font-semibold text-[#17399D] hover:underline"
             >
               Cancel edit
             </button>
@@ -306,7 +306,7 @@ const HallOfFameAdminTab = ({
                 type="button"
                 onClick={() => update('mode', 'existing')}
                 className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  form.mode === 'existing' ? 'bg-[#406ED5] text-white' : 'text-gray-700 hover:bg-white'
+                  form.mode === 'existing' ? 'bg-[#17399D] text-white' : 'text-gray-700 hover:bg-white'
                 }`}
               >
                 Select Existing Alumnus
@@ -315,7 +315,7 @@ const HallOfFameAdminTab = ({
                 type="button"
                 onClick={() => update('mode', 'new')}
                 className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  form.mode === 'new' ? 'bg-[#406ED5] text-white' : 'text-gray-700 hover:bg-white'
+                  form.mode === 'new' ? 'bg-[#17399D] text-white' : 'text-gray-700 hover:bg-white'
                 }`}
               >
                 Create New Member
@@ -351,7 +351,7 @@ const HallOfFameAdminTab = ({
                   type="checkbox"
                   checked={form.approveAlumni}
                   onChange={(e) => update('approveAlumni', e.target.checked)}
-                  className="h-4 w-4 accent-[#406ED5]"
+                  className="h-4 w-4 accent-[#17399D]"
                 />
                 Ensure selected alumnus is approved and publicly visible
               </label>
@@ -427,7 +427,7 @@ const HallOfFameAdminTab = ({
                       setNewPortraitFile(file);
                     }
                   }}
-                  className="mt-1 block w-full text-xs text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#E8F1FF] file:px-3 file:py-1.5 file:font-semibold file:text-[#406ED5]"
+                  className="mt-1 block w-full text-xs text-gray-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#E8F1FF] file:px-3 file:py-1.5 file:font-semibold file:text-[#17399D]"
                 />
               </label>
             </div>
@@ -548,7 +548,7 @@ const HallOfFameAdminTab = ({
               <span className="text-xs font-bold uppercase tracking-wider text-gray-700">
                 Tenure Photographs ({form.tenurePhotos.length})
               </span>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#E8F1FF] px-3 py-1.5 text-xs font-semibold text-[#406ED5] hover:bg-[#DCE9FF]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#E8F1FF] px-3 py-1.5 text-xs font-semibold text-[#17399D] hover:bg-[#DCE9FF]">
                 <IconPlus className="h-4 w-4" aria-hidden="true" />
                 {tenureUploading ? 'Uploading…' : 'Upload Photo'}
                 <input
@@ -612,7 +612,7 @@ const HallOfFameAdminTab = ({
                 type="checkbox"
                 checked={form.isFeatured}
                 onChange={(e) => update('isFeatured', e.target.checked)}
-                className="h-4 w-4 accent-[#406ED5]"
+                className="h-4 w-4 accent-[#17399D]"
               />
               Featured in Hall of Fame
             </label>
@@ -621,7 +621,7 @@ const HallOfFameAdminTab = ({
                 type="checkbox"
                 checked={form.isPublished}
                 onChange={(e) => update('isPublished', e.target.checked)}
-                className="h-4 w-4 accent-[#406ED5]"
+                className="h-4 w-4 accent-[#17399D]"
               />
               Published
             </label>
@@ -630,7 +630,7 @@ const HallOfFameAdminTab = ({
           <button
             type="submit"
             disabled={saving || tenureUploading}
-            className="min-h-[44px] w-full rounded-xl bg-[#1E3A8A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#162C6B] disabled:opacity-50"
+            className="min-h-[44px] w-full rounded-xl bg-[#19378C] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#19378C] disabled:opacity-50"
           >
             {saving ? 'Saving…' : editingId ? 'Update Hall of Fame Entry' : 'Save Hall of Fame Entry'}
           </button>
@@ -645,7 +645,7 @@ const HallOfFameAdminTab = ({
           </h2>
           <Link
             to="/hall-of-fame"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#406ED5] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#17399D] hover:underline"
           >
             Open public page <IconArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -675,7 +675,7 @@ const HallOfFameAdminTab = ({
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <h3 className="font-bold text-gray-950">{alumnus.fullName}</h3>
-                          <p className="text-xs font-semibold text-[#406ED5]">{entry.category}</p>
+                          <p className="text-xs font-semibold text-[#17399D]">{entry.category}</p>
                         </div>
                         <span className="rounded bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">
                           Order #{entry.displayOrder ?? 0}
@@ -710,7 +710,7 @@ const HallOfFameAdminTab = ({
                     <button
                       type="button"
                       onClick={() => startEdit(entry)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#E8F1FF] px-3 py-1.5 text-xs font-semibold text-[#406ED5] hover:bg-[#DCE9FF]"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#E8F1FF] px-3 py-1.5 text-xs font-semibold text-[#17399D] hover:bg-[#DCE9FF]"
                     >
                       <IconEdit className="h-3.5 w-3.5" />
                       Edit

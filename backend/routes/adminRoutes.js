@@ -1,5 +1,6 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
 const { v4: uuidv4 } = require('uuid');
 const Admin = require('../models/Admin');
 const AdminLoginHistory = require('../models/AdminLoginHistory');
@@ -18,10 +19,10 @@ const getClientIp = (req) => {
   return req.socket?.remoteAddress || 'Unknown';
 };
 
-const saveLoginHistory = async ({ req, username, adminId, success, failureReason }) => {
+const saveLoginHistory = async ({ req, email, adminId, success, failureReason }) => {
   try {
     await AdminLoginHistory.create({
-      username,
+      email,
       ...(adminId ? { admin: adminId } : {}),
       success,
       ...(failureReason ? { failureReason } : {}),
@@ -34,48 +35,74 @@ const saveLoginHistory = async ({ req, username, adminId, success, failureReason
   }
 };
 
-// Admin Login (MongoDB Admin account)
-router.post('/login', async (req, res, next) => {
+// Strict rate limiter for admin login (5 failed attempts per 15 minutes per IP)
+const adminLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: async (req, res) => {
+    const normalizedEmail = String(req.body?.email || '').trim().toLowerCase();
+    await saveLoginHistory({
+      req,
+      email: normalizedEmail,
+      success: false,
+      failureReason: 'rate_limited',
+    });
+    const retryAfterMinutes = Math.max(
+      1,
+      Math.ceil(((req.rateLimit?.resetTime?.getTime?.() || Date.now() + 15 * 60 * 1000) - Date.now()) / 60000)
+    );
+    return res.status(429).json({
+      success: false,
+      error: `Too many login attempts. Please try again in ${retryAfterMinutes} minute${retryAfterMinutes === 1 ? '' : 's'}.`,
+    });
+  },
+});
+
+// Admin Login (email-based MongoDB Admin account)
+router.post('/login', adminLoginLimiter, async (req, res, next) => {
   try {
-    const { username, password } = req.body;
-    const normalizedUsername = String(username || '').trim().toLowerCase();
-    if (typeof password !== 'string' || !password) {
+    const { email, password } = req.body;
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    if (!normalizedEmail || typeof password !== 'string' || !password) {
       await saveLoginHistory({
         req,
-        username: normalizedUsername,
+        email: normalizedEmail,
         success: false,
-        failureReason: 'missing_password',
+        failureReason: !normalizedEmail ? 'missing_email' : 'missing_password',
       });
-      return res.status(400).json({ success: false, error: 'Username and password are required.' });
+      return res.status(400).json({ success: false, error: 'Email and password are required.' });
     }
 
     const admin = await Admin.findOne({
-      ...(normalizedUsername ? { username: normalizedUsername } : {}),
+      email: normalizedEmail,
       isActive: true,
     }).select('+passwordHash');
 
     if (!admin || !verifyPassword(password, admin.passwordHash)) {
       await saveLoginHistory({
         req,
-        username: normalizedUsername,
+        email: normalizedEmail,
         success: false,
         failureReason: 'invalid_credentials',
       });
-      return res.status(401).json({ success: false, error: 'Invalid username or password.' });
+      return res.status(401).json({ success: false, error: 'Invalid email or password.' });
     }
 
     admin.lastLoginAt = new Date();
     await admin.save();
     await saveLoginHistory({
       req,
-      username: admin.username,
+      email: admin.email,
       adminId: admin._id,
       success: true,
     });
 
     const JWT_SECRET = process.env.JWT_SECRET || 'supersecretkey';
     const token = jwt.sign({ sub: admin._id.toString(), role: admin.role }, JWT_SECRET, { expiresIn: '1d' });
-    return res.json({ success: true, token, role: admin.role });
+    return res.json({ success: true, token, role: admin.role, email: admin.email });
   } catch (error) {
     return next(error);
   }

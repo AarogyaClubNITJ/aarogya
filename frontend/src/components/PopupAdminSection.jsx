@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   IconCheck,
+  IconCrop,
   IconEdit,
   IconExternalLink,
+  IconEye,
   IconPhoto,
   IconPlayerPause,
   IconPlus,
@@ -11,17 +14,20 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { alumniApi, resolveMediaUrl } from '../utils/alumniApi';
+import { useToast } from '../context/ToastContext';
 import { AdminActionButton, AdminRowActionMenu } from './AdminActionButton';
 import AdminConfirmModal from './AdminConfirmModal';
+import PopupImageEditorModal from './PopupImageEditorModal';
+import PopupPreviewModal from './PopupPreviewModal';
 
 const MAX_POSTER_BYTES = 10 * 1024 * 1024;
 const ALLOWED_POSTER_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const inputClass =
-  'mt-1.5 h-[40px] sm:h-[42px] w-full rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#172B45] placeholder:text-[#718096] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15';
+  'mt-1.5 h-[40px] sm:h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15';
 
 const areaClass =
-  'mt-1.5 w-full rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-[14px] font-normal text-[#172B45] placeholder:text-[#718096] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15';
+  'mt-1.5 w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15';
 
 const emptyPopupForm = {
   badge: '',
@@ -59,20 +65,28 @@ const validatePosterFile = (file) => {
   return '';
 };
 
-const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, onAuthError }) => {
+const PopupFormModal = ({ token, item, otherActivePopup, cloudinaryConfigured, onClose, onSaved, onAuthError }) => {
+  const toast = useToast();
   const isEditing = Boolean(item?._id);
-  const [form, setForm] = useState(() => toFormState(item));
+  const hasOtherActive = Boolean(otherActivePopup);
+  const [form, setForm] = useState(() =>
+    item ? toFormState(item) : { ...emptyPopupForm, isActive: !hasOtherActive }
+  );
   const [posterFile, setPosterFile] = useState(null);
   const [posterPreview, setPosterPreview] = useState('');
+  const [imageEditorOpen, setImageEditorOpen] = useState(false);
+  const [draftPreviewOpen, setDraftPreviewOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setForm(toFormState(item));
+    setForm(item ? toFormState(item) : { ...emptyPopupForm, isActive: !otherActivePopup });
     setPosterFile(null);
     setPosterPreview('');
+    setImageEditorOpen(false);
+    setDraftPreviewOpen(false);
     setError('');
-  }, [item]);
+  }, [item]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     return () => {
@@ -81,12 +95,13 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
   }, [posterPreview]);
 
   useEffect(() => {
+    if (imageEditorOpen || draftPreviewOpen) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  }, [onClose, imageEditorOpen, draftPreviewOpen]);
 
   const update = (field, value) => setForm((cur) => ({ ...cur, [field]: value }));
 
@@ -121,6 +136,13 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
     const hasPoster = Boolean(posterFile || form.posterUrl.trim());
     if (!hasTitle && !hasText && !hasPoster) {
       setError('Please add at least a title, message text, or poster image.');
+      return;
+    }
+
+    if (form.isActive && hasOtherActive) {
+      const msg = `"${otherActivePopup.title || 'Poster Announcement'}" is already active. Please deactivate it first before activating another popup.`;
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -166,23 +188,23 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
 
   const displayedPoster = posterPreview || resolveMediaUrl(form.posterUrl);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 font-Registan backdrop-blur-sm"
+      className="fixed inset-0 z-50 !m-0 flex items-center justify-center bg-black/50 p-4 font-Registan backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Edit website popup' : 'Create website popup'}
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[10px] border border-[#E5EAF0] bg-white">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E5EAF0] bg-white">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5EAF0] bg-white px-5 py-4 sm:px-6">
-          <h2 className="text-[18px] font-semibold text-[#12345A]">
+          <h2 className="text-[18px] font-semibold text-[#19378C]">
             {isEditing ? 'Edit Website Popup' : 'Add Website Popup'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close popup editor"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#E5EAF0] text-[#718096] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5EAF0] text-[#718096] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
           >
             <IconX className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -190,20 +212,20 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
 
         <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
           {error && (
-            <div role="alert" className="rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
               {error}
             </div>
           )}
 
           {!cloudinaryConfigured && (
-            <div className="rounded-[6px] border border-[#B89B62] bg-[#F7F9FC] px-4 py-3 text-[13px] font-medium text-[#172B45]">
+            <div className="rounded-xl border border-[#B89B62] bg-[#F7F9FC] px-4 py-3 text-[13px] font-medium text-[#19378C]">
               Cloudinary credentials are not set yet on the backend. Uploaded posters require Cloudinary, or you can paste an external image URL.
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="block text-[13px] font-medium text-[#172B45]">
+              <span className="block text-[13px] font-medium text-[#19378C]">
                 Badge / Label (Optional)
               </span>
               <input
@@ -216,7 +238,7 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
             </label>
 
             <label className="block">
-              <span className="block text-[13px] font-medium text-[#172B45]">
+              <span className="block text-[13px] font-medium text-[#19378C]">
                 Heading / Title
               </span>
               <input
@@ -230,7 +252,7 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
           </div>
 
           <label className="block">
-            <span className="block text-[13px] font-medium text-[#172B45]">
+            <span className="block text-[13px] font-medium text-[#19378C]">
               Popup Message / Text
             </span>
             <textarea
@@ -245,32 +267,47 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
           {/* Poster Upload (Cloudinary) + URL fallback */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[13px] font-medium text-[#172B45]">
+              <span className="text-[13px] font-medium text-[#19378C]">
                 Poster Image (Optional · JPG, PNG, WebP up to 10 MB)
               </span>
               {displayedPoster && (
-                <button
-                  type="button"
-                  onClick={clearPoster}
-                  className="text-[13px] font-medium text-red-700 hover:underline"
-                >
-                  Remove poster
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setImageEditorOpen(true)}
+                    className="inline-flex items-center gap-1 text-[13px] font-medium text-[#19378C] hover:underline"
+                  >
+                    <IconCrop className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Edit image</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearPoster}
+                    className="text-[13px] font-medium text-red-700 hover:underline"
+                  >
+                    Remove poster
+                  </button>
+                </div>
               )}
             </div>
 
             {displayedPoster && (
-              <div className="overflow-hidden rounded-[8px] border border-[#E5EAF0] bg-[#F7F9FC] p-2">
+              <div className="relative overflow-hidden rounded-2xl border border-[#E5EAF0] bg-[#F7F9FC] p-2">
                 <img
                   src={displayedPoster}
                   alt="Poster preview"
-                  className="mx-auto max-h-56 w-auto rounded-[6px] object-contain"
+                  className="mx-auto max-h-56 w-auto rounded-xl object-contain"
                 />
+                {posterFile && (
+                  <p className="mt-1.5 text-center text-[11px] font-medium text-[#718096]">
+                    Ready to upload: {posterFile.name} ({Math.max(1, Math.round(posterFile.size / 1024))} KB)
+                  </p>
+                )}
               </div>
             )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-dashed border-[#E5EAF0] bg-[#F7F9FC] px-4 py-2 text-[13px] font-medium text-[#12345A] transition-colors hover:border-[#12345A]/60">
+              <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#E5EAF0] bg-[#F7F9FC] px-4 py-2 text-[13px] font-medium text-[#19378C] transition-colors hover:border-[#19378C]/60">
                 <IconUpload className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{posterFile ? posterFile.name : 'Upload Poster to Cloudinary'}</span>
                 <input
@@ -295,14 +332,14 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
                   }));
                 }}
                 placeholder="Or paste poster image URL (https://...)"
-                className="h-[42px] w-full rounded-[6px] border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#172B45] placeholder:text-[#718096] transition-colors hover:border-[#1D456D]/50 focus:border-[#12345A] focus:outline-none focus:ring-2 focus:ring-[#12345A]/15"
+                className="h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
             <label className="block sm:col-span-8">
-              <span className="block text-[13px] font-medium text-[#172B45]">
+              <span className="block text-[13px] font-medium text-[#19378C]">
                 Action Link URL (Optional)
               </span>
               <input
@@ -315,7 +352,7 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
             </label>
 
             <label className="block sm:col-span-4">
-              <span className="block text-[13px] font-medium text-[#172B45]">
+              <span className="block text-[13px] font-medium text-[#19378C]">
                 Button Label
               </span>
               <input
@@ -328,51 +365,102 @@ const PopupFormModal = ({ token, item, cloudinaryConfigured, onClose, onSaved, o
             </label>
           </div>
 
-          <label className="flex items-start gap-2.5 rounded-[8px] border border-[#E5EAF0] bg-[#F7F9FC] px-4 py-3 text-[13px] text-[#172B45]">
+          <label className="flex items-start gap-2.5 rounded-2xl border border-[#E5EAF0] bg-[#F7F9FC] px-4 py-3 text-[13px] text-[#19378C]">
             <input
               type="checkbox"
               checked={form.isActive}
-              onChange={(e) => update('isActive', e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[#E5EAF0] text-[#12345A]"
+              disabled={hasOtherActive && !form.isActive}
+              onChange={(e) => {
+                if (e.target.checked && hasOtherActive) {
+                  const msg = `"${otherActivePopup.title || 'Poster Announcement'}" is already active. Please deactivate it first before activating another popup.`;
+                  toast.error(msg);
+                  return;
+                }
+                update('isActive', e.target.checked);
+              }}
+              className="mt-0.5 h-4 w-4 rounded border-[#E5EAF0] text-[#19378C] disabled:cursor-not-allowed disabled:opacity-50"
             />
             <span>
-              <span className="font-medium text-[#12345A]">Show active popup on website</span>
+              <span className="font-medium text-[#19378C]">Show active popup on website</span>
               <span className="mt-0.5 block font-normal text-[#718096]">
-                Activating this popup displays it to public website visitors and pauses any previously active popup.
+                {hasOtherActive
+                  ? `"${otherActivePopup.title || 'Poster Announcement'}" is already active. Deactivate it first before activating another popup.`
+                  : 'Only one popup can be active at a time on the public website.'}
               </span>
             </span>
           </label>
 
-          <div className="flex justify-end gap-3 border-t border-[#E5EAF0] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-4">
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-[6px] border border-[#E5EAF0] bg-white px-4 py-2 text-[14px] font-medium text-[#172B45] transition-colors hover:border-[#12345A] hover:text-[#12345A]"
+              onClick={() => setDraftPreviewOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5EAF0] bg-[#F7F9FC] px-4 py-2 text-[14px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:bg-white"
             >
-              Cancel
+              <IconEye className="h-4 w-4" aria-hidden="true" />
+              <span>Preview Popup</span>
             </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-[6px] bg-[#12345A] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#1D456D] disabled:opacity-60"
-            >
-              {saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Create Popup'}
-            </button>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-xl border border-[#E5EAF0] bg-white px-4 py-2 text-[14px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="rounded-xl bg-[#19378C] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#17399D] disabled:opacity-60"
+              >
+                {saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Create Popup'}
+              </button>
+            </div>
           </div>
         </form>
       </div>
-    </div>
+
+      {imageEditorOpen && displayedPoster && (
+        <PopupImageEditorModal
+          imageSrc={displayedPoster}
+          fileName={posterFile?.name || form.title || 'popup-poster'}
+          onCancel={() => setImageEditorOpen(false)}
+          onApply={(editedFile) => {
+            if (posterPreview) URL.revokeObjectURL(posterPreview);
+            setPosterFile(editedFile);
+            setPosterPreview(URL.createObjectURL(editedFile));
+            setImageEditorOpen(false);
+          }}
+        />
+      )}
+
+      {draftPreviewOpen && (
+        <PopupPreviewModal
+          popup={{
+            badge: form.badge.trim(),
+            title: form.title.trim(),
+            text: form.text.trim(),
+            linkUrl: form.linkUrl.trim(),
+            linkLabel: form.linkLabel.trim() || 'Learn More',
+          }}
+          posterSrc={displayedPoster}
+          onClose={() => setDraftPreviewOpen(false)}
+        />
+      )}
+    </div>,
+    document.body
   );
 };
 
 const PopupAdminSection = ({ token, onAuthError }) => {
+  const toast = useToast();
   const [popups, setPopups] = useState([]);
   const [cloudinaryConfigured, setCloudinaryConfigured] = useState(true);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
-  const [notice, setNotice] = useState({ error: '', message: '' });
   const [editorItem, setEditorItem] = useState(null);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [previewItem, setPreviewItem] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
 
   const loadPopups = useCallback(async () => {
@@ -387,11 +475,11 @@ const PopupAdminSection = ({ token, onAuthError }) => {
         onAuthError();
         return;
       }
-      setNotice({ error: err.message || 'Failed to load website popups.', message: '' });
+      toast.error(err.message || 'Failed to load website popups.');
     } finally {
       setLoading(false);
     }
-  }, [token, onAuthError]);
+  }, [token, onAuthError, toast]);
 
   useEffect(() => {
     loadPopups();
@@ -399,23 +487,30 @@ const PopupAdminSection = ({ token, onAuthError }) => {
 
   const toggleActive = async (item) => {
     const nextValue = !item.isActive;
+    if (nextValue) {
+      const existingActive = popups.find((p) => p._id !== item._id && p.isActive);
+      if (existingActive) {
+        toast.error(
+          `"${existingActive.title || 'Poster Announcement'}" is already active. Please deactivate it first before activating another popup.`
+        );
+        return;
+      }
+    }
     setBusyId(item._id);
-    setNotice({ error: '', message: '' });
     try {
       await alumniApi.adminTogglePopupActive(token, item._id, nextValue);
-      setNotice({
-        error: '',
-        message: nextValue
-          ? `"${item.title || 'Popup'}" is now live on the website.`
-          : `"${item.title || 'Popup'}" has been deactivated.`,
-      });
+      if (nextValue) {
+        toast.success(`"${item.title || 'Popup'}" is now live on the website.`);
+      } else {
+        toast.info(`"${item.title || 'Popup'}" has been deactivated.`);
+      }
       await loadPopups();
     } catch (err) {
       if (err.status === 401 || err.status === 403) {
         onAuthError();
         return;
       }
-      setNotice({ error: err.message || 'Unable to update popup status.', message: '' });
+      toast.error(err.message || 'Unable to update popup status.');
     } finally {
       setBusyId('');
     }
@@ -426,10 +521,9 @@ const PopupAdminSection = ({ token, onAuthError }) => {
     const item = pendingDelete;
     const label = item.title || 'Poster Announcement';
     setBusyId(item._id);
-    setNotice({ error: '', message: '' });
     try {
       await alumniApi.adminDeletePopup(token, item._id);
-      setNotice({ error: '', message: `Deleted "${label}".` });
+      toast.success(`Deleted "${label}".`);
       setPendingDelete(null);
       await loadPopups();
     } catch (err) {
@@ -437,7 +531,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
         onAuthError();
         return;
       }
-      setNotice({ error: err.message || 'Unable to delete popup.', message: '' });
+      toast.error(err.message || 'Unable to delete popup.');
       setPendingDelete(null);
     } finally {
       setBusyId('');
@@ -449,7 +543,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
   };
 
   return (
-    <section className="space-y-5" aria-label="Website Popup Management">
+    <section className="flex flex-col gap-5" aria-label="Website Popup Management">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[14px] font-medium text-[#718096]">
           Saved popups ({popups.length})
@@ -461,31 +555,20 @@ const PopupAdminSection = ({ token, onAuthError }) => {
             setEditorItem(null);
             setEditorOpen(true);
           }}
-          className="inline-flex h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-[8px] bg-[#12345A] px-3.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#1D456D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12345A]/30 focus-visible:ring-offset-1"
+          className="inline-flex h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-2xl bg-[#19378C] px-3.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#17399D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19378C]/30 focus-visible:ring-offset-1"
         >
           <IconPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Add Popup</span>
         </button>
       </div>
 
-      {notice.error && (
-        <div role="alert" className="rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
-          {notice.error}
-        </div>
-      )}
-      {notice.message && (
-        <div role="status" className="rounded-[6px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
-          {notice.message}
-        </div>
-      )}
-
       {loading ? (
-        <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-8 text-center text-[14px] text-[#718096]">
+        <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center text-[14px] text-[#718096]">
           Loading website popups…
         </div>
       ) : popups.length === 0 ? (
-        <div className="rounded-[10px] border border-[#E5EAF0] bg-white p-8 text-center">
-          <p className="text-[14px] font-medium text-[#172B45]">
+        <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center">
+          <p className="text-[14px] font-medium text-[#19378C]">
             No website popups created yet.
           </p>
           <p className="mt-1 text-[13px] font-normal text-[#718096]">
@@ -493,7 +576,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
           </p>
         </div>
       ) : (
-        <div className="rounded-[10px] border border-[#E2E8F0] bg-white">
+        <div className="rounded-3xl border border-[#E2E8F0] bg-white">
           <table className="w-full border-collapse text-left">
             <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC]">
               <tr>
@@ -521,6 +604,14 @@ const PopupAdminSection = ({ token, onAuthError }) => {
               {popups.map((item, index) => {
                 const isBusy = busyId === item._id;
                 const menuItems = [
+                  {
+                    key: 'preview',
+                    label: 'Preview',
+                    variant: 'neutral',
+                    title: 'Preview how this popup looks on the website',
+                    icon: <IconEye className="h-4 w-4 shrink-0" aria-hidden="true" />,
+                    onClick: () => setPreviewItem(item),
+                  },
                   {
                     key: 'toggle',
                     label: item.isActive ? 'Deactivate' : 'Activate',
@@ -563,10 +654,10 @@ const PopupAdminSection = ({ token, onAuthError }) => {
                         <img
                           src={resolveMediaUrl(item.posterUrl)}
                           alt={item.title || 'Popup poster'}
-                          className="h-12 w-16 rounded-[6px] border border-[#E2E8F0] bg-[#F7F9FC] object-contain"
+                          className="h-12 w-16 rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] object-contain"
                         />
                       ) : (
-                        <div className="flex h-12 w-16 items-center justify-center rounded-[6px] border border-[#E2E8F0] bg-[#F7F9FC] text-[#718096]">
+                        <div className="flex h-12 w-16 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] text-[#718096]">
                           <IconPhoto className="h-4 w-4" aria-hidden="true" />
                         </div>
                       )}
@@ -574,7 +665,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
 
                     <td className="max-w-[260px] px-3.5 py-3 align-middle sm:px-4">
                       {item.badge && (
-                        <p className="text-[13px] font-medium text-[#12345A]">
+                        <p className="text-[13px] font-medium text-[#19378C]">
                           {item.badge}
                         </p>
                       )}
@@ -591,14 +682,14 @@ const PopupAdminSection = ({ token, onAuthError }) => {
                     <td className="hidden max-w-[200px] px-4 py-3 align-middle lg:table-cell">
                       {item.linkUrl ? (
                         <div>
-                          <p className="text-[13px] font-medium text-[#12345A]">
+                          <p className="text-[13px] font-medium text-[#19378C]">
                             {item.linkLabel || 'Learn More'}
                           </p>
                           <a
                             href={item.linkUrl}
                             target={item.linkUrl.startsWith('/') ? '_self' : '_blank'}
                             rel="noopener noreferrer"
-                            className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate text-[13px] font-normal text-[#718096] hover:text-[#12345A] hover:underline"
+                            className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate text-[13px] font-normal text-[#718096] hover:text-[#19378C] hover:underline"
                           >
                             <span className="truncate">{item.linkUrl}</span>
                             {!item.linkUrl.startsWith('/') && (
@@ -613,7 +704,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
 
                     <td className="whitespace-nowrap px-3.5 py-3 align-middle sm:px-4">
                       <span
-                        className={`inline-flex rounded-[6px] border px-2.5 py-0.5 text-[13px] font-medium ${
+                        className={`inline-flex rounded-xl border px-2.5 py-0.5 text-[13px] font-medium ${
                           item.isActive
                             ? 'border-[#168A55]/30 bg-[#168A55]/10 text-[#168A55]'
                             : 'border-[#E2E8F0] bg-[#F7F9FC] text-[#718096]'
@@ -635,6 +726,16 @@ const PopupAdminSection = ({ token, onAuthError }) => {
 
                     <td className="whitespace-nowrap px-3.5 py-3 text-right align-middle sm:px-4">
                       <div className="hidden sm:inline-flex sm:flex-nowrap sm:items-center sm:justify-end sm:gap-1.5">
+                        <AdminActionButton
+                          variant="neutral"
+                          disabled={isBusy}
+                          title="Preview how this popup looks on the website"
+                          onClick={() => setPreviewItem(item)}
+                        >
+                          <IconEye className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>Preview</span>
+                        </AdminActionButton>
+
                         <AdminActionButton
                           variant={item.isActive ? 'neutral' : 'approve'}
                           disabled={isBusy}
@@ -714,6 +815,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
         <PopupFormModal
           token={token}
           item={editorItem}
+          otherActivePopup={popups.find((p) => p.isActive && p._id !== editorItem?._id) || null}
           cloudinaryConfigured={cloudinaryConfigured}
           onClose={() => {
             setEditorOpen(false);
@@ -722,10 +824,18 @@ const PopupAdminSection = ({ token, onAuthError }) => {
           onSaved={async (msg) => {
             setEditorOpen(false);
             setEditorItem(null);
-            setNotice({ error: '', message: msg });
+            toast.success(msg);
             await loadPopups();
           }}
           onAuthError={onAuthError}
+        />
+      )}
+
+      {previewItem && (
+        <PopupPreviewModal
+          popup={previewItem}
+          posterSrc={resolveMediaUrl(previewItem.posterUrl)}
+          onClose={() => setPreviewItem(null)}
         />
       )}
     </section>

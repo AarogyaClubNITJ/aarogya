@@ -73,11 +73,11 @@ export const alumniApi = {
 
   getHallOfFameById: (id) => requestJson(`/api/hall-of-fame/${encodeURIComponent(id)}`),
 
-  adminLogin: (username, password) =>
+  adminLogin: (email, password) =>
     requestJson('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     }),
 
   adminChangePassword: (token, oldPassword, newPassword) =>
@@ -307,6 +307,76 @@ export const alumniApi = {
     const body = new FormData();
     body.append('poster', file);
     return requestJson('/api/admin/popups/upload-poster', {
+      method: 'POST',
+      headers: adminHeaders(token),
+      body,
+    });
+  },
+
+  // Public Team
+  listTeam: (params = {}) => {
+    const searchParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        searchParams.set(key, String(value));
+      }
+    });
+    const qs = searchParams.toString();
+    return requestJson(`/api/team${qs ? `?${qs}` : ''}`);
+  },
+
+  // Admin Team Management
+  adminListTeam: (token, params = {}) => {
+    const searchParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        searchParams.set(key, String(value));
+      }
+    });
+    const qs = searchParams.toString();
+    return requestJson(`/api/admin/team${qs ? `?${qs}` : ''}`, {
+      headers: adminHeaders(token),
+    });
+  },
+
+  adminCreateTeamMember: (token, payload) =>
+    requestJson('/api/admin/team', {
+      method: 'POST',
+      headers: adminHeaders(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(payload),
+    }),
+
+  adminUpdateTeamMember: (token, id, payload) =>
+    requestJson(`/api/admin/team/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: adminHeaders(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(payload),
+    }),
+
+  adminToggleTeamVisibility: (token, id, value) =>
+    requestJson(`/api/admin/team/${encodeURIComponent(id)}/visibility`, {
+      method: 'PATCH',
+      headers: adminHeaders(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ value }),
+    }),
+
+  adminMoveTeamMember: (token, id, direction) =>
+    requestJson(`/api/admin/team/${encodeURIComponent(id)}/move`, {
+      method: 'PATCH',
+      headers: adminHeaders(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ direction }),
+    }),
+
+  adminDeleteTeamMember: (token, id) =>
+    requestJson(`/api/admin/team/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: adminHeaders(token),
+    }),
+
+  adminUploadTeamImage: (token, file) => {
+    const body = new FormData();
+    body.append('image', file);
+    return requestJson('/api/admin/team/upload-image', {
       method: 'POST',
       headers: adminHeaders(token),
       body,

@@ -1,6 +1,9 @@
 # Dependency directories
 node_modules/
 
+# Uploaded local media fallback
+uploads/
+
 # Environment variables
 .env
 .env.local
