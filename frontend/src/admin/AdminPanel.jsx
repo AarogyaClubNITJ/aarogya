@@ -8,6 +8,7 @@ const AdminPanel = () => {
   const navigate = useNavigate();
   const token = localStorage.getItem('adminToken');
   const [summary, setSummary] = useState({ total: 0, pending: 0, approved: 0, hidden: 0 });
+  const [teamSummary, setTeamSummary] = useState({ total: 0, public: 0, hidden: 0 });
   const [activePopupTitle, setActivePopupTitle] = useState('');
   const [loaded, setLoaded] = useState(false);
 
@@ -23,8 +24,9 @@ const AdminPanel = () => {
     Promise.allSettled([
       alumniApi.adminList(token, { limit: 1 }),
       alumniApi.adminListPopups(token),
+      alumniApi.adminListTeam(token),
     ])
-      .then(([alumniResult, popupsResult]) => {
+      .then(([alumniResult, popupsResult, teamResult]) => {
         if (!active) return;
 
         if (alumniResult.status === 'rejected') {
@@ -42,6 +44,10 @@ const AdminPanel = () => {
           setActivePopupTitle(
             activePopup ? activePopup.title || 'Poster Announcement' : ''
           );
+        }
+
+        if (teamResult.status === 'fulfilled' && teamResult.value?.summary) {
+          setTeamSummary(teamResult.value.summary);
         }
       })
       .finally(() => {
@@ -63,6 +69,12 @@ const AdminPanel = () => {
       actionLabel: 'Manage',
     },
     {
+      section: 'Team Management',
+      status: loaded ? `${teamSummary.public} visible · ${teamSummary.total} total` : '—',
+        to: '/admin/dashboard?tab=team',
+      actionLabel: 'Manage',
+    },
+    {
       section: 'Website Popup',
       status: loaded
         ? activePopupTitle
@@ -73,7 +85,7 @@ const AdminPanel = () => {
       actionLabel: 'Manage',
     },
     {
-      section: 'Gallery Upload',
+      section: 'Gallery',
       status: 'Cloudinary Events Storage',
         to: '/admin/dashboard?tab=gallery',
       actionLabel: 'Upload',

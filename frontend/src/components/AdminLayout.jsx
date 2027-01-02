@@ -11,6 +11,7 @@ import {
   IconMenu2,
   IconPhoto,
   IconUsers,
+  IconUsersGroup,
   IconUserPlus,
   IconX,
 } from '@tabler/icons-react';
@@ -29,6 +30,12 @@ const NAV_ITEMS = [
     icon: IconUsers,
   },
   {
+    key: 'team',
+    label: 'Team Management',
+    to: '/admin/dashboard?tab=team',
+    icon: IconUsersGroup,
+  },
+  {
     key: 'popup',
     label: 'Website Popup',
     to: '/admin/dashboard?tab=popup',
@@ -36,9 +43,15 @@ const NAV_ITEMS = [
   },
   {
     key: 'gallery',
-    label: 'Gallery Upload',
+    label: 'Gallery',
     to: '/admin/dashboard?tab=gallery',
     icon: IconPhoto,
+  },
+   {
+    key: 'links',
+    label: 'Link Page',
+    to: '/admin/dashboard?tab=links',
+    icon: IconLink,
   },
   {
     key: 'security',
@@ -52,12 +65,7 @@ const NAV_ITEMS = [
     to: '/admin/dashboard?tab=login-history',
     icon: IconHistory,
   },
-  {
-    key: 'links',
-    label: 'Link Page',
-    to: '/admin/dashboard?tab=links',
-    icon: IconLink,
-  },
+ 
 ];
 
 const AdminLayout = ({
@@ -215,7 +223,7 @@ const AdminLayout = ({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-8">
+        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-8">
           {children}
         </main>
       </div>

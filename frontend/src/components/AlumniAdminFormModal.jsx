@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { IconX } from '@tabler/icons-react';
 import { alumniApi, resolveMediaUrl } from '../utils/alumniApi';
 import {
@@ -163,9 +164,9 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#19378C]/55 p-3 font-Registan sm:p-6"
+      className="fixed inset-0 z-50 !m-0 overflow-y-auto bg-[#19378C]/55 p-3 font-Registan sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Edit alumni profile' : 'Create alumni profile'}
@@ -463,7 +464,8 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

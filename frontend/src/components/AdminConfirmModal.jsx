@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { IconAlertTriangle, IconX } from '@tabler/icons-react';
 
 const AdminConfirmModal = ({
@@ -45,9 +46,9 @@ const AdminConfirmModal = ({
     onConfirm(inputValue.trim());
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 font-Registan backdrop-blur-sm"
+      className="fixed inset-0 z-50 !m-0 flex items-center justify-center bg-black/50 p-4 font-Registan backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -142,7 +143,8 @@ const AdminConfirmModal = ({
           </button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body
   );
 };
 

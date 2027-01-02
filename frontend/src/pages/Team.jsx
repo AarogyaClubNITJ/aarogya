@@ -1,271 +1,8 @@
 // Route-level page component.
-import { getimageURL } from '../utils/image-utils';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useRef, useEffect } from 'react';
 import { IconChevronDown, IconCheck } from '@tabler/icons-react';
-
-const teamData = [
-  // Student Coordinators
-  {
-    id: 2,
-    name: "Aman Gautam",
-    position: "Student Coordinator",
-    profilePic: "Aman_Gautam.webp",
-  },
-  {
-    id: 8,
-    name: "Amrinder Singh",
-    position: "Student Coordinator",
-    profilePic: "amrindersingh.webp",
-  },
-  {
-    id: 4,
-    name: "Pratistha Jadia",
-    position: "Student Coordinator",
-    profilePic: "pratisthajadia.webp",
-  },
-
-  // Mentors
-  {
-    id: 1,
-    name: "Sarthak Maheshwari",
-    position: "Mentor",
-    profilePic: "Sarthak Maheshwari.webp",
-  },
-  {
-    id: 5,
-    name: "Abhishek Yadav",
-    position: "Mentor",
-    profilePic: "abhishek_yadav.webp",
-    objectPos: "50% 56%",
-  },
-  {
-    id: 13,
-    name: "Anuj Yadav",
-    position: "Mentor",
-    profilePic: "anujyadav.webp",
-  },
-  {
-    id: 12,
-    name: "Ajay Saini",
-    position: "Technical Head",
-    profilePic: "ajaysaini.webp",
-  },
-  {
-    id: 22,
-    name: "Dipesh Rewar",
-    position: "Technical Head",
-    profilePic: "dipesh.webp",
-  },
-  {
-    id: 11,
-    name: "Pradeep Kumar Awasthi",
-    position: "Technical Lead",
-    profilePic: "pradeepawasthi.webp",
-  },
-  {
-    id: 10,
-    name: "Vrinda ",
-    position: "Technical Lead",
-    profilePic: "vrinda copy.webp",
-    objectPos: "50% 72%",
-  },
-  {
-    id: 24,
-    name: "Kritika Joshi",
-    position: "Technical Executive",
-    profilePic: "KritikaJoshi.webp",
-  },
-  {
-    id: 18,
-    name: "Nikhil Yadav",
-    position: "Technical Executive",
-    profilePic: "nikhil_ydv.webp",
-  },
-  {
-    id: 30,
-    name: "Rahul Saini",
-    position: "Outreach Head",
-    profilePic: "rahulsaini.webp",
-  },
-  {
-    id: 31,
-    name: "Archita ",
-    position: "Outreach Head",
-    profilePic: "archita.webp",
-  },
-
-  // Technical Team
-  {
-    id: 32,
-    name: "Harshita",
-    position: "Outreach Head",
-    profilePic: "harshita.webp",
-  },
-  {
-    id: 33,
-    name: "Shivank Shukla",
-    position: "Outreach Executive",
-    profilePic: "shivank.webp",
-  },
-  {
-    id: 9,
-    name: "Tanisha",
-    position: "Outreach Executive",
-    profilePic: "tanisha.webp",
-  },
-  {
-    id: 26,
-    name: "Pankaj Sharma",
-    position: "Outreach Executive",
-    profilePic: "pankajsharma.webp",
-  },
-  {
-    id: 27,
-    name: "Ayush Yadav",
-    position: "Management Head",
-    profilePic: "ayushyadav.webp",
-    objectPos: "65% 60%",
-  },
-
-  // Content Creation
-  {
-    id: 21,
-    name: "Sourav Sharma",
-    position: "Management Head",
-    profilePic: "sourav.webp",
-    objectPos: "50% 48%",
-  },
-  {
-    id: 6,
-    name: "Karan Bhagel",
-    position: "Management Lead",
-    profilePic: "karanbaghel.webp",
-  },
-  {
-    id: 7,
-    name: "Basant",
-    position: "Management Lead",
-    profilePic: "basant.webp",
-    objectPos: "50% 44%",
-  },
-  {
-    id: 35,
-    name: "Unnati",
-    position: "Management Executive",
-    profilePic: "unnati.webp",
-    objectPos: "42% 85%",
-  },
-  {
-    id: 20,
-    name: "Jigyasa",
-    position: "Management Executive",
-    profilePic: "JIGYASA.webp",
-    objectPos: "50% 15%",
-  },
-  {
-    id: 37,
-    name: "Aakash",
-    position: "Management Executive",
-    profilePic: "akash.webp",
-    objectPos: "50% 18%",
-  },
-  {
-    id: 17,
-    name: "Muskan ",
-    position: "Design Head",
-    profilePic: "muskan.webp",
-  },
-
-  // Social Media Team
-  {
-    id: 19,
-    name: "Ayush Soni",
-    position: "Design Head",
-    profilePic: "ius.webp",
-  },
-  {
-    id: 36,
-    name: "Diya Joshi",
-    position: "Design Lead",
-    profilePic: "diya.webp",
-  },
-  {
-    id: 16,
-    name: "Ayush Gupta",
-    position: "Design Lead",
-    profilePic: "ayushgupta.webp",
-  },
-  {
-    id: 15,
-    name: "Karan Gupta",
-    position: "Design Executive",
-    profilePic: "karangupta.webp",
-  },
-  {
-    id: 23,
-    name: "Aditi Mahajan",
-    position: "Social Media Head",
-    profilePic: "aditimahajan.webp",
-    objectPos: "50% 40%",
-  },
-  {
-    id: 24,
-    name: "Sakshi ",
-    position: "Social Media Lead",
-    profilePic: "sakshi copy.webp",
-    objectPos: "50% 58%",
-  },
-  {
-    id: 25,
-    name: "Gurmeet Singh",
-    position: "Social Media Lead",
-    profilePic: "gurmeetsingh.webp",
-  },
-  {
-    id: 26,
-    name: "Aryan Shukla",
-    position: "Social Media Executive",
-    profilePic: "aryanshukla.webp",
-    objectPos: "50% 62%",
-  },
-  {
-    id: 28,
-    name: "Atharva",
-    position: "Social Media Executive",
-    profilePic: "atharav.webp",
-  },
-  {
-    id: 29,
-    name: "Anshu Verma",
-    position: "Content Head",
-    profilePic: "anshumam.webp",
-  },
-  {
-    id: 30,
-    name: "Ashish Gautam",
-    position: "Content Head",
-    profilePic: "ashish.webp",
-  },
-  {
-    id: 31,
-    name: "Tanishqa",
-    position: "Content Lead",
-    profilePic: "tanishqa.webp"
-  },
-  {
-    id: 32,
-    name: "Ansh Kailwal",
-    position: "Content Lead",
-    profilePic: "ansh.webp",
-  },
-  {
-    id: 33,
-    name: "Bhavy",
-    position: "Content Executive",
-    profilePic: "bhavi.webp",
-  },
-];
+import { alumniApi } from '../utils/alumniApi';
 
 const getRoleBadgeClass = (position) => {
   if (position.includes('Coordinator')) return 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]';
@@ -450,9 +187,27 @@ const TeamCardArtwork = ({ theme }) => {
 };
 
 const Team = () => {
+  const [teamMembers, setTeamMembers] = useState([]);
   const [selection, setSelection] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    alumniApi
+      .listTeam()
+      .then((res) => {
+        if (active && Array.isArray(res?.items)) {
+          setTeamMembers(res.items);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load team members:', err);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onOutsideClick = (e) => {
@@ -469,8 +224,8 @@ const Team = () => {
 
   // Filter team members
   const filteredTeam = selection
-    ? teamData.filter((member) => member.position.includes(selection))
-    : teamData;
+    ? teamMembers.filter((member) => member.position.includes(selection))
+    : teamMembers;
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-[#EFF6FF]/70 via-white to-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
@@ -605,7 +360,7 @@ const Team = () => {
               return (
                 <motion.div
                   layout
-                  key={`${team.id}-${team.name}`}
+                  key={team._id || `${team.name}-${index}`}
                   initial={{ opacity: 0, y: 24, scale: 0.95 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.18 } }}
@@ -628,7 +383,7 @@ const Team = () => {
                       decoding="async"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       style={{ objectPosition: team.objectPos || '50% 28%' }}
-                      src={getimageURL(team.profilePic)}
+                      src={team.profilePic}
                       alt={team.name}
                     />
                   </div>

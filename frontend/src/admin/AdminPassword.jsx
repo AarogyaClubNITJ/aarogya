@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { IconEye, IconEyeOff, IconLock } from '@tabler/icons-react';
 import { alumniApi } from '../utils/alumniApi';
+import { useToast } from '../context/ToastContext';
 import AdminLayout from '../components/AdminLayout';
 
 const AdminPassword = () => {
   const navigate = useNavigate();
+  const toast = useToast();
   const token = localStorage.getItem('adminToken');
   const [form, setForm] = useState({ oldPassword: '', newPassword: '', confirmPassword: '' });
   const [visible, setVisible] = useState({ oldPassword: false, newPassword: false, confirmPassword: false });
-  const [status, setStatus] = useState({ error: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
 
   const handleSignOut = () => {
@@ -19,9 +20,8 @@ const AdminPassword = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setStatus({ error: '', message: '' });
     if (form.newPassword !== form.confirmPassword) {
-      setStatus({ error: 'New passwords do not match.', message: '' });
+      toast.error('New passwords do not match.');
       return;
     }
 
@@ -29,13 +29,13 @@ const AdminPassword = () => {
     try {
       const result = await alumniApi.adminChangePassword(token, form.oldPassword, form.newPassword);
       setForm({ oldPassword: '', newPassword: '', confirmPassword: '' });
-      setStatus({ error: '', message: result.message || 'Password changed successfully.' });
+      toast.success(result.message || 'Password changed successfully.');
     } catch (error) {
       if (error.status === 401 || error.status === 403) {
         handleSignOut();
         return;
       }
-      setStatus({ error: error.message || 'Unable to change password.', message: '' });
+      toast.error(error.message || 'Unable to change password.');
     } finally {
       setSubmitting(false);
     }
@@ -57,17 +57,6 @@ const AdminPassword = () => {
       onSignOut={handleSignOut}
     >
       <section className="max-w-lg rounded-3xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
-        {status.error && (
-          <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
-            {status.error}
-          </div>
-        )}
-        {status.message && (
-          <div role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13px] font-medium text-emerald-800">
-            {status.message}
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-4">
           {passwordFields.map(([name, label, autoComplete]) => (
             <label key={name} className="block">

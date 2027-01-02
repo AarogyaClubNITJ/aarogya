@@ -21,6 +21,8 @@ import MainBlood from './pages/MainBlood';
 import Quiz from './pages/Quiz';
 import LaunchScreen from './pages/LaunchScreen';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import SmoothScroll from './components/SmoothScroll';
 import AdminLogin from './admin/AdminLogin';
 import AdminPanel from './admin/AdminPanel';
 import AdminPassword from './admin/AdminPassword';
@@ -44,13 +46,21 @@ const ScrollManager = () => {
       const timer = requestAnimationFrame(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.__lenis) {
+            window.__lenis.scrollTo(el, { duration: 0.9 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       });
       return () => cancelAnimationFrame(timer);
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     return undefined;
   }, [pathname, hash]);
 
@@ -289,24 +299,27 @@ function App() {
 
   return (
     <AuthProvider>
-      <div className="relative min-h-screen bg-white text-[#182230]">
-        <RouterProvider router={router} />
-        <AnimatePresence>
-          {isLoading && <HealthLoader key="health-loader" />}
-          {isOffline && (
-            <NoInternet
-              key="no-internet"
-              onRetry={() => {
-                if (navigator.onLine) {
-                  setIsOffline(false);
-                } else {
-                  window.location.reload();
-                }
-              }}
-            />
-          )}
-        </AnimatePresence>
-      </div>
+      <ToastProvider>
+        <SmoothScroll />
+        <div className="relative min-h-screen bg-white text-[#182230]">
+          <RouterProvider router={router} />
+          <AnimatePresence>
+            {isLoading && <HealthLoader key="health-loader" />}
+            {isOffline && (
+              <NoInternet
+                key="no-internet"
+                onRetry={() => {
+                  if (navigator.onLine) {
+                    setIsOffline(false);
+                  } else {
+                    window.location.reload();
+                  }
+                }}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+      </ToastProvider>
     </AuthProvider>
   );
 }

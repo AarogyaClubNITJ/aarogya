@@ -58,12 +58,14 @@ const validatePopupPayload = (data) => {
   return errors;
 };
 
-const deactivateOtherPopups = async (keepId) => {
-  await Popup.updateMany(
-    { _id: { $ne: keepId }, isActive: true },
-    { $set: { isActive: false } }
-  );
+const findOtherActivePopup = async (excludeId = null) => {
+  const filter = { isActive: true };
+  if (excludeId) filter._id = { $ne: excludeId };
+  return Popup.findOne(filter).select('_id title').lean();
 };
+
+const activeConflictMessage = (existing) =>
+  `"${existing?.title || 'Poster Announcement'}" is already active. Please deactivate it first before activating another popup.`;
 
 const cleanupCloudinaryPoster = async (publicId) => {
   if (!publicId || !isCloudinaryConfigured()) return;
@@ -134,10 +136,17 @@ const createAdminPopup = async (req, res) => {
       return res.status(400).json({ message: errors[0], errors });
     }
 
-    const created = await Popup.create(payload);
-    if (created.isActive) {
-      await deactivateOtherPopups(created._id);
+    if (payload.isActive) {
+      const existingActive = await findOtherActivePopup();
+      if (existingActive) {
+        return res.status(409).json({
+          message: activeConflictMessage(existingActive),
+          activePopupId: existingActive._id,
+        });
+      }
     }
+
+    const created = await Popup.create(payload);
     return res.status(201).json({ item: created.toObject() });
   } catch (error) {
     return handleError(res, error);
@@ -164,13 +173,20 @@ const updateAdminPopup = async (req, res) => {
       return res.status(400).json({ message: errors[0], errors });
     }
 
+    if (merged.isActive) {
+      const existingActive = await findOtherActivePopup(current._id);
+      if (existingActive) {
+        return res.status(409).json({
+          message: activeConflictMessage(existingActive),
+          activePopupId: existingActive._id,
+        });
+      }
+    }
+
     Object.assign(current, patch);
     if (current.linkUrl && !current.linkLabel) current.linkLabel = 'Learn More';
     await current.save();
 
-    if (current.isActive) {
-      await deactivateOtherPopups(current._id);
-    }
     if (previousPublicId && previousPublicId !== current.posterPublicId) {
       await cleanupCloudinaryPoster(previousPublicId);
     }
@@ -187,6 +203,16 @@ const toggleAdminPopupActive = async (req, res) => {
       return res.status(404).json({ message: 'Popup entry not found.' });
     }
     const nextActive = req.body.value === true || req.body.value === 'true';
+    if (nextActive) {
+      const existingActive = await findOtherActivePopup(req.params.id);
+      if (existingActive) {
+        return res.status(409).json({
+          message: activeConflictMessage(existingActive),
+          activePopupId: existingActive._id,
+        });
+      }
+    }
+
     const item = await Popup.findByIdAndUpdate(
       req.params.id,
       { $set: { isActive: nextActive } },
@@ -196,9 +222,6 @@ const toggleAdminPopupActive = async (req, res) => {
       .lean();
     if (!item) {
       return res.status(404).json({ message: 'Popup entry not found.' });
-    }
-    if (nextActive) {
-      await deactivateOtherPopups(item._id);
     }
     return res.json({ item });
   } catch (error) {

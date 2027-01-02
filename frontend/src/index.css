@@ -14,11 +14,27 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #FFFFFF;
     color: #182230;
     font-family: 'Registan', 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
@@ -241,6 +257,11 @@
   background-color: #F4F7FF;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M25 18h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%2319378C' fill-opacity='0.045'/%3E%3C/svg%3E");
   background-size: 56px 56px;
+}
+
+@keyframes aarogya-toast-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

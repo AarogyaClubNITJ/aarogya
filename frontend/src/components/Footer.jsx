@@ -14,7 +14,7 @@ const quickLinks = [
   { label: 'Events', to: '/#events', isHash: true },
   { label: 'Teams', to: '/team' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'Alumni Network', to: '/alumni' },
+  { label: 'Alumni Connect', to: '/alumni' },
 ];
 
 const Footer = () => {
@@ -48,8 +48,8 @@ const Footer = () => {
         <div className="flex flex-col items-center md:items-start">
           <Link to="/" className="inline-flex items-center gap-3 group">
             <div className="bg-white rounded-2xl p-1.5 flex items-center gap-1.5 shadow-sm shrink-0">
-              <img src={aarogya} alt="Aarogya Club logo" className="w-10 h-10 object-contain" />
               <img src={logo} alt="NIT Jalandhar logo" className="w-9 h-9 object-contain" />
+              <img src={aarogya} alt="Aarogya Club logo" className="w-10 h-10 object-contain" />
             </div>
             <div className="text-left">
               <p className="font-display font-bold text-lg text-white leading-tight">

@@ -9,6 +9,7 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { alumniApi } from '../utils/alumniApi';
+import { useToast } from '../context/ToastContext';
 import AdminConfirmModal from './AdminConfirmModal';
 
 const MAX_GALLERY_FILES = 20;
@@ -19,6 +20,7 @@ const inputClass =
   'h-[40px] sm:h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15';
 
 const GalleryAdminSection = ({ token, onAuthError }) => {
+  const toast = useToast();
   const [configured, setConfigured] = useState(true);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -31,7 +33,6 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
   const [deletingId, setDeletingId] = useState('');
   const [pendingDeletePhoto, setPendingDeletePhoto] = useState(null);
   const [openFolders, setOpenFolders] = useState({});
-  const [notice, setNotice] = useState({ error: '', message: '' });
 
   const loadGallery = useCallback(async () => {
     if (!token) return;
@@ -53,11 +54,11 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
         onAuthError();
         return;
       }
-      setNotice({ error: err.message || 'Unable to load Cloudinary gallery.', message: '' });
+      toast.error(err.message || 'Unable to load Cloudinary gallery.');
     } finally {
       setLoading(false);
     }
-  }, [token, onAuthError]);
+  }, [token, onAuthError, toast]);
 
   useEffect(() => {
     loadGallery();
@@ -101,7 +102,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
       return merged;
     });
 
-    setNotice({ error: errors[0] || '', message: '' });
+    if (errors[0]) toast.error(errors[0]);
   };
 
   const removeQueuedFile = (id) => {
@@ -119,20 +120,19 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
 
   const handleUpload = async (event) => {
     event.preventDefault();
-    setNotice({ error: '', message: '' });
 
     if (!queuedFiles.length) {
-      setNotice({ error: 'Please select at least one photo to upload.', message: '' });
+      toast.info('Please select at least one photo to upload.');
       return;
     }
 
     if (mode === 'existing' && !selectedFolder) {
-      setNotice({ error: 'Please select an existing event folder.', message: '' });
+      toast.info('Please select an existing event folder.');
       return;
     }
 
     if (mode === 'new' && !newEventName.trim()) {
-      setNotice({ error: 'Please enter a name for the event.', message: '' });
+      toast.info('Please enter a name for the event.');
       return;
     }
 
@@ -153,14 +153,14 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
         setSelectedFolder(res.folder);
         setOpenFolders((cur) => ({ ...cur, [res.folder]: true }));
       }
-      setNotice({ error: '', message: res.message || 'Gallery images uploaded to Cloudinary.' });
+      toast.success(res.message || 'Gallery images uploaded to Cloudinary.');
       await loadGallery();
     } catch (err) {
       if (err.status === 401 || err.status === 403) {
         onAuthError();
         return;
       }
-      setNotice({ error: err.message || 'Failed to upload gallery images.', message: '' });
+      toast.error(err.message || 'Failed to upload gallery images.');
     } finally {
       setUploading(false);
     }
@@ -170,10 +170,9 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
     if (!pendingDeletePhoto?.publicId) return;
     const { publicId } = pendingDeletePhoto;
     setDeletingId(publicId);
-    setNotice({ error: '', message: '' });
     try {
       await alumniApi.adminDeleteGalleryPhoto(token, publicId);
-      setNotice({ error: '', message: 'Photo removed from gallery.' });
+      toast.success('Photo removed from gallery.');
       setPendingDeletePhoto(null);
       await loadGallery();
     } catch (err) {
@@ -181,7 +180,7 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
         onAuthError();
         return;
       }
-      setNotice({ error: err.message || 'Unable to delete photo.', message: '' });
+      toast.error(err.message || 'Unable to delete photo.');
       setPendingDeletePhoto(null);
     } finally {
       setDeletingId('');
@@ -193,15 +192,13 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
   };
 
   return (
-    <section className="space-y-6" aria-label="Event Gallery Management">
+    <section className="flex flex-col gap-6" aria-label="Event Gallery Management">
       {/* Upload Card */}
       <div className="rounded-3xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5EAF0] pb-4">
           <div>
             <h2 className="text-[18px] font-semibold text-[#19378C]">Upload Gallery Photos</h2>
-            <p className="mt-1 text-[14px] font-normal text-[#718096]">
-              Photos are stored in Cloudinary under <span className="font-medium text-[#19378C]">Events</span> and appear directly on the public Gallery page.
-            </p>
+            
           </div>
           <Link
             to="/gallery"
@@ -215,18 +212,6 @@ const GalleryAdminSection = ({ token, onAuthError }) => {
         {!configured && !loading && (
           <div className="mt-4 rounded-xl border border-[#B89B62] bg-[#F7F9FC] px-4 py-3 text-[13px] font-medium text-[#19378C]">
             Cloudinary is not configured yet on the backend. Add your Cloudinary key to upload gallery and alumni images.
-          </div>
-        )}
-
-        {notice.error && (
-          <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
-            {notice.error}
-          </div>
-        )}
-
-        {notice.message && (
-          <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
-            {notice.message}
           </div>
         )}
 

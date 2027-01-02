@@ -1,8 +1,11 @@
 const multer = require('multer');
+const sharp = require('sharp');
 const cloudinary = require('../cloudinary');
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_GALLERY_IMAGE_BYTES = 10 * 1024 * 1024;
+const WEBP_QUALITY = 80;
+const DEFAULT_MAX_DIMENSION = 1920;
 const ALLOWED_MIME_REGEX = /^image\/(jpeg|jpg|png|webp)$/;
 
 const createUploadMiddleware = (maxBytes) =>
@@ -60,6 +63,30 @@ const streamToCloudinary = (buffer, options) =>
     stream.end(buffer);
   });
 
+const convertAndCompressToWebp = async (buffer, opts = {}) => {
+  const maxWidth = Number(opts.maxWidth) || DEFAULT_MAX_DIMENSION;
+  const maxHeight = Number(opts.maxHeight) || DEFAULT_MAX_DIMENSION;
+  const quality = Number(opts.quality) || WEBP_QUALITY;
+
+  try {
+    return await sharp(buffer, { failOn: 'none' })
+      .rotate()
+      .resize({
+        width: maxWidth,
+        height: maxHeight,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
+      .webp({ quality, effort: 4 })
+      .toBuffer();
+  } catch (err) {
+    const error = new Error('Unable to process the uploaded image. Please upload a valid JPG, PNG, or WebP file.');
+    error.statusCode = 400;
+    error.cause = err;
+    throw error;
+  }
+};
+
 const uploadBufferImage = async (file, folderOrOptions = 'alumni') => {
   if (!file || !file.buffer) {
     const error = new Error('Please choose an image file to upload.');
@@ -96,18 +123,22 @@ const uploadBufferImage = async (file, folderOrOptions = 'alumni') => {
     targetAssetFolder = `Aarogya/${safeSubFolder}`;
   }
 
+  const webpBuffer = await convertAndCompressToWebp(file.buffer, opts);
+
   let result;
   try {
-    result = await streamToCloudinary(file.buffer, {
+    result = await streamToCloudinary(webpBuffer, {
       asset_folder: targetAssetFolder,
       resource_type: 'image',
+      format: 'webp',
     });
   } catch (err) {
     // Fallback cleanly for legacy Cloudinary Fixed Folder Mode accounts
     if (/asset_folder/i.test(err?.message || '')) {
-      result = await streamToCloudinary(file.buffer, {
+      result = await streamToCloudinary(webpBuffer, {
         folder: targetAssetFolder,
         resource_type: 'image',
+        format: 'webp',
       });
     } else {
       throw err;
@@ -130,5 +161,6 @@ module.exports = {
   uploadGalleryImages: handleMulterUpload(galleryUpload.array('images', 20), '10 MB'),
   uploadPosterImage: handleMulterUpload(galleryUpload.single('poster'), '10 MB'),
   detectImageSignature,
+  convertAndCompressToWebp,
   uploadBufferImage,
 };
