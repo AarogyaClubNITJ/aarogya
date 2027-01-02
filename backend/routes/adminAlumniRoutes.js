@@ -10,6 +10,7 @@ const {
   toggleAlumniFeatured,
   deleteAdminAlumni,
   uploadAdminAlumniImage,
+  seedCurrentAlumni,
 } = require('../controllers/alumniController');
 
 const router = express.Router();
@@ -17,6 +18,7 @@ const router = express.Router();
 router.use(authenticateAdmin, authorizeRoles('admin'));
 router.get('/', getAdminAlumni);
 router.post('/', createAdminAlumni);
+router.post('/seed-current', seedCurrentAlumni);
 router.post('/upload-image', uploadSingleImage, uploadAdminAlumniImage);
 router.put('/:id', updateAdminAlumni);
 router.patch('/:id/status', updateAlumniStatus);

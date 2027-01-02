@@ -113,6 +113,12 @@ export const alumniApi = {
       body: JSON.stringify(payload),
     }),
 
+  adminSeedCurrentAlumni: (token) =>
+    requestJson('/api/admin/alumni/seed-current', {
+      method: 'POST',
+      headers: adminHeaders(token),
+    }),
+
   adminUpdate: (token, id, payload) =>
     requestJson(`/api/admin/alumni/${encodeURIComponent(id)}`, {
       method: 'PUT',

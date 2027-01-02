@@ -24,10 +24,10 @@ const MAX_POSTER_BYTES = 10 * 1024 * 1024;
 const ALLOWED_POSTER_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const inputClass =
-  'mt-1.5 h-[40px] sm:h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15';
+  'mt-1.5 h-[42px] w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-3.5 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-all hover:border-blue-300 focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1D4ED8]/10';
 
 const areaClass =
-  'mt-1.5 w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-[14px] font-normal text-[#19378C] placeholder:text-[#718096] transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:outline-none focus:ring-2 focus:ring-[#19378C]/15';
+  'mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-all hover:border-blue-300 focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1D4ED8]/10';
 
 const emptyPopupForm = {
   badge: '',
@@ -190,27 +190,28 @@ const PopupFormModal = ({ token, item, otherActivePopup, cloudinaryConfigured, o
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 !m-0 flex items-center justify-center bg-black/50 p-4 font-Registan backdrop-blur-sm"
+      className="fixed inset-0 z-50 !m-0 flex items-center justify-center bg-slate-900/45 p-4 font-sans backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Edit website popup' : 'Create website popup'}
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E5EAF0] bg-white">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5EAF0] bg-white px-5 py-4 sm:px-6">
-          <h2 className="text-[18px] font-semibold text-[#19378C]">
+      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift">
+        <div className="h-1 w-full shrink-0 bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A]" />
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-100 bg-white px-5 py-4 sm:px-6">
+          <h2 className="font-display text-[19px] font-bold text-[#1E3A8A]">
             {isEditing ? 'Edit Website Popup' : 'Add Website Popup'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close popup editor"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5EAF0] text-[#718096] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-blue-300 hover:bg-[#EFF6FF] hover:text-[#1E3A8A]"
           >
             <IconX className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
+        <form onSubmit={handleSubmit} className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
           {error && (
             <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
               {error}
@@ -390,28 +391,28 @@ const PopupFormModal = ({ token, item, otherActivePopup, cloudinaryConfigured, o
             </span>
           </label>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
             <button
               type="button"
               onClick={() => setDraftPreviewOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5EAF0] bg-[#F7F9FC] px-4 py-2 text-[14px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-[#EFF6FF] px-4 py-2 text-[13.5px] font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-100"
             >
               <IconEye className="h-4 w-4" aria-hidden="true" />
               <span>Preview Popup</span>
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-[#E5EAF0] bg-white px-4 py-2 text-[14px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
+                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-[#19378C] px-5 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#17399D] disabled:opacity-60"
+                className="rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] px-5 py-2 text-[13.5px] font-semibold text-white shadow-sm transition-all hover:opacity-95 disabled:opacity-60"
               >
                 {saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Create Popup'}
               </button>
@@ -542,12 +543,38 @@ const PopupAdminSection = ({ token, onAuthError }) => {
     setPendingDelete(item);
   };
 
+  const activePopup = popups.find((p) => p.isActive);
+
   return (
     <section className="flex flex-col gap-5" aria-label="Website Popup Management">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[14px] font-medium text-[#718096]">
-          Saved popups ({popups.length})
-        </p>
+      {/* Live Status Banner */}
+      <div
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 shadow-soft ${
+          activePopup
+            ? 'border-emerald-200 bg-[#ECFDF5]'
+            : 'border-slate-200/80 bg-white'
+        }`}
+      >
+        <div className="flex items-center gap-2.5">
+          <span
+            className={`h-2.5 w-2.5 rounded-full ${
+              activePopup ? 'bg-[#15803D] ring-4 ring-emerald-200' : 'bg-slate-300'
+            }`}
+            aria-hidden="true"
+          />
+          <p className="text-[13.5px] font-medium text-slate-700">
+            {activePopup ? (
+              <>
+                Live on website:{' '}
+                <strong className="font-display font-bold text-[#15803D]">
+                  {activePopup.title || 'Poster Announcement'}
+                </strong>
+              </>
+            ) : (
+              <>No popup is currently live. Activate one below to display it to visitors.</>
+            )}
+          </p>
+        </div>
 
         <button
           type="button"
@@ -555,7 +582,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
             setEditorItem(null);
             setEditorOpen(true);
           }}
-          className="inline-flex h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-2xl bg-[#19378C] px-3.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#17399D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19378C]/30 focus-visible:ring-offset-1"
+          className="inline-flex h-[38px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] px-4 text-[13px] font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1D4ED8]/20"
         >
           <IconPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Add Popup</span>
@@ -563,39 +590,40 @@ const PopupAdminSection = ({ token, onAuthError }) => {
       </div>
 
       {loading ? (
-        <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center text-[14px] text-[#718096]">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-10 text-center text-[14px] text-slate-500 shadow-soft">
           Loading website popups…
         </div>
       ) : popups.length === 0 ? (
-        <div className="rounded-3xl border border-[#E5EAF0] bg-white p-8 text-center">
-          <p className="text-[14px] font-medium text-[#19378C]">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-10 text-center shadow-soft">
+          <p className="font-display text-[16px] font-bold text-[#1E3A8A]">
             No website popups created yet.
           </p>
-          <p className="mt-1 text-[13px] font-normal text-[#718096]">
+          <p className="mt-1 text-[13px] text-slate-500">
             Click &ldquo;Add Popup&rdquo; above to publish a poster, message, or registration link.
           </p>
         </div>
       ) : (
-        <div className="rounded-3xl border border-[#E2E8F0] bg-white">
+        <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft">
+          <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
-            <thead className="border-b border-[#E2E8F0] bg-[#F7F9FC]">
+            <thead className="border-b border-slate-200/80 bg-[#F8FBFF]">
               <tr>
-                <th scope="col" className="hidden px-4 py-3 text-[13px] font-medium text-[#718096] md:table-cell">
+                <th scope="col" className="hidden px-4 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500 md:table-cell">
                   Poster
                 </th>
-                <th scope="col" className="px-3.5 py-3 text-[13px] font-medium text-[#718096] sm:px-4">
+                <th scope="col" className="px-3.5 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500 sm:px-4">
                   Popup Content
                 </th>
-                <th scope="col" className="hidden px-4 py-3 text-[13px] font-medium text-[#718096] lg:table-cell">
+                <th scope="col" className="hidden px-4 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500 lg:table-cell">
                   Action Link
                 </th>
-                <th scope="col" className="px-3.5 py-3 text-[13px] font-medium text-[#718096] sm:px-4">
+                <th scope="col" className="px-3.5 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500 sm:px-4">
                   Status
                 </th>
-                <th scope="col" className="hidden px-4 py-3 text-[13px] font-medium text-[#718096] xl:table-cell">
+                <th scope="col" className="hidden px-4 py-3 text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500 xl:table-cell">
                   Updated
                 </th>
-                <th scope="col" className="px-3.5 py-3 text-right text-[13px] font-medium text-[#718096] sm:px-4">
+                <th scope="col" className="px-3.5 py-3 text-right text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500 sm:px-4">
                   Actions
                 </th>
               </tr>
@@ -704,13 +732,13 @@ const PopupAdminSection = ({ token, onAuthError }) => {
 
                     <td className="whitespace-nowrap px-3.5 py-3 align-middle sm:px-4">
                       <span
-                        className={`inline-flex rounded-xl border px-2.5 py-0.5 text-[13px] font-medium ${
+                        className={`inline-flex rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${
                           item.isActive
-                            ? 'border-[#168A55]/30 bg-[#168A55]/10 text-[#168A55]'
-                            : 'border-[#E2E8F0] bg-[#F7F9FC] text-[#718096]'
+                            ? 'border-emerald-200 bg-[#ECFDF5] text-[#15803D]'
+                            : 'border-slate-200 bg-slate-100 text-slate-600'
                         }`}
                       >
-                        {item.isActive ? 'Active' : 'Inactive'}
+                        {item.isActive ? 'Live' : 'Inactive'}
                       </span>
                     </td>
 
@@ -797,6 +825,7 @@ const PopupAdminSection = ({ token, onAuthError }) => {
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

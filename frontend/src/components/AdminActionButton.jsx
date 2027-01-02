@@ -3,26 +3,26 @@ import { IconDotsVertical } from '@tabler/icons-react';
 
 const ACTION_BUTTON_VARIANTS = {
   approve:
-    'border-[#168A55]/45 bg-transparent text-[#168A55] hover:border-[#168A55] focus-visible:ring-[#168A55]/40',
+    'border-emerald-200 bg-[#ECFDF5] text-[#15803D] hover:border-emerald-400 hover:bg-emerald-100 focus-visible:ring-emerald-400/40',
   reject:
-    'border-[#C0392B]/35 bg-transparent text-[#C0392B] hover:border-[#C0392B] focus-visible:ring-[#C0392B]/30',
+    'border-rose-200 bg-[#FFF1F2] text-[#E11D48] hover:border-rose-300 hover:bg-rose-100 focus-visible:ring-rose-400/40',
   edit:
-    'border-[#E2E8F0] bg-transparent text-[#19378C] hover:border-[#19378C]/50 focus-visible:ring-[#19378C]/25',
+    'border-blue-200 bg-[#EFF6FF] text-[#1D4ED8] hover:border-blue-300 hover:bg-blue-100 focus-visible:ring-blue-400/40',
   neutral:
-    'border-[#E2E8F0] bg-transparent text-[#24364B] hover:border-[#19378C]/40 focus-visible:ring-[#19378C]/25',
+    'border-slate-200 bg-white text-slate-700 hover:border-blue-200 hover:bg-[#EFF6FF] hover:text-[#1E3A8A] focus-visible:ring-blue-400/30',
   hiddenState:
-    'border-[#CBD5E1] bg-transparent text-[#64748B] hover:border-[#19378C]/40 hover:text-[#24364B] focus-visible:ring-[#19378C]/25',
+    'border-slate-200 bg-slate-100 text-slate-600 hover:border-blue-300 hover:bg-[#EFF6FF] hover:text-[#1E3A8A] focus-visible:ring-blue-400/30',
   featured:
-    'border-[#B89B62] bg-transparent text-[#B89B62] hover:border-[#9E824D] focus-visible:ring-[#B89B62]/40',
+    'border-amber-300 bg-[#FFFBEB] text-amber-800 hover:border-amber-400 hover:bg-amber-100 focus-visible:ring-amber-400/40',
   danger:
-    'border-[#C0392B]/35 bg-transparent text-[#C0392B] hover:border-[#C0392B] focus-visible:ring-[#C0392B]/30',
+    'border-rose-200 bg-white text-[#E11D48] hover:border-rose-300 hover:bg-[#FFF1F2] focus-visible:ring-rose-400/40',
 };
 
 const BASE_BUTTON_CLASSES =
-  'inline-flex h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-2xl border px-2 xl:px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-[12.5px] font-semibold whitespace-nowrap transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100';
 
 /**
- * Standardized compact button for admin table row actions.
+ * Standardized compact pill button for admin table row actions.
  */
 export const AdminActionButton = ({
   variant = 'neutral',
@@ -42,13 +42,13 @@ export const AdminActionButton = ({
 );
 
 const MENU_ITEM_TONES = {
-  approve: 'text-[#168A55] hover:bg-[#168A55]/10',
-  reject: 'text-[#C0392B] hover:bg-[#C0392B]/[0.08]',
-  danger: 'text-[#C0392B] hover:bg-[#C0392B]/[0.08]',
-  featured: 'text-[#19378C] bg-[#B89B62]/10 hover:bg-[#B89B62]/20',
-  edit: 'text-[#19378C] hover:bg-[#F8FAFC]',
-  neutral: 'text-[#24364B] hover:bg-[#F8FAFC]',
-  hiddenState: 'text-[#24364B] bg-[#F8FAFC] hover:bg-[#E2E8F0]/50',
+  approve: 'text-[#15803D] hover:bg-[#ECFDF5]',
+  reject: 'text-[#E11D48] hover:bg-[#FFF1F2]',
+  danger: 'text-[#E11D48] hover:bg-[#FFF1F2]',
+  featured: 'text-amber-800 bg-[#FFFBEB]/70 hover:bg-amber-100',
+  edit: 'text-[#1D4ED8] hover:bg-[#EFF6FF]',
+  neutral: 'text-slate-700 hover:bg-slate-50',
+  hiddenState: 'text-slate-600 bg-slate-50 hover:bg-slate-100',
 };
 
 /**
@@ -94,15 +94,15 @@ export const AdminRowActionMenu = ({
         aria-label={label}
         title={label}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-2xl border border-[#E2E8F0] bg-transparent p-0 text-[#24364B] transition-colors duration-150 hover:border-[#19378C]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19378C]/25 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-slate-200 bg-white p-0 text-slate-600 shadow-sm transition-colors duration-150 hover:border-blue-300 hover:bg-[#EFF6FF] hover:text-[#1E3A8A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/35 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45"
       >
-        <IconDotsVertical className="h-4 w-4 shrink-0 text-[#24364B]" aria-hidden="true" />
+        <IconDotsVertical className="h-4 w-4 shrink-0" aria-hidden="true" />
       </button>
 
       {open && (
         <div
           role="menu"
-          className={`absolute right-0 z-40 w-44 rounded-2xl border border-[#E2E8F0] bg-white p-1.5 shadow-sm ${
+          className={`absolute right-0 z-40 w-48 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lift ${
             openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
           }`}
         >
@@ -117,7 +117,7 @@ export const AdminRowActionMenu = ({
                 setOpen(false);
                 action.onClick();
               }}
-              className={`flex h-[36px] w-full items-center gap-2 rounded-xl px-2.5 text-left text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19378C]/25 disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`flex h-[36px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/30 disabled:cursor-not-allowed disabled:opacity-45 ${
                 MENU_ITEM_TONES[action.variant] || MENU_ITEM_TONES.neutral
               }`}
             >

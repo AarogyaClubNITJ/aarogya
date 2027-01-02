@@ -21,7 +21,7 @@ const PopupPreviewModal = ({ popup, posterSrc, onClose }) => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] !m-0 flex flex-col bg-[#07182B]/75 font-Registan backdrop-blur-md"
+      className="fixed inset-0 z-[60] !m-0 flex flex-col bg-slate-950/75 font-sans backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Website popup live preview"

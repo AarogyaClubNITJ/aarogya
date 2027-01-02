@@ -278,7 +278,7 @@ const PopupImageEditorModal = ({ imageSrc, fileName = 'popup-poster', onCancel, 
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] !m-0 flex items-center justify-center bg-[#07182B]/75 p-3 font-Registan backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-[70] !m-0 flex items-center justify-center bg-slate-950/75 p-3 font-sans backdrop-blur-md sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label="Edit popup poster image"
@@ -291,7 +291,7 @@ const PopupImageEditorModal = ({ imageSrc, fileName = 'popup-poster', onCancel, 
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E5EAF0] px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#19378C]">Edit Poster Image</h2>
+            <h2 className="font-display text-[18px] font-bold text-[#1E3A8A]">Edit Poster Image</h2>
             <p className="text-[12px] text-[#718096]">
               Crop, rotate, flip, and tune your poster before uploading (saved as compressed WebP).
             </p>

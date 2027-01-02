@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Alumni = require('../models/Alumni');
 const { HallOfFame } = require('../models/HallOfFame');
+const { CURRENT_ALUMNI_SEED, toAlumniDocument } = require('../data/currentAlumniSeed');
 const { uploadBufferImage } = require('../utils/alumniUpload');
 const {
   sanitizeText,
@@ -394,6 +395,47 @@ const uploadAdminAlumniImage = async (req, res) => {
   }
 };
 
+const seedCurrentAlumni = async (_req, res) => {
+  try {
+    let added = 0;
+    let skipped = 0;
+
+    for (let index = 0; index < CURRENT_ALUMNI_SEED.length; index += 1) {
+      const entry = CURRENT_ALUMNI_SEED[index];
+      const email = entry.email.trim().toLowerCase();
+      const existing = await Alumni.findOne({ email }).select('_id').lean();
+      if (existing) {
+        skipped += 1;
+        continue;
+      }
+
+      const doc = toAlumniDocument(entry, index);
+      await Alumni.findOneAndUpdate(
+        { email },
+        { $setOnInsert: doc },
+        { returnDocument: 'after', upsert: true, runValidators: true }
+      );
+      added += 1;
+    }
+
+    const total = await Alumni.countDocuments(REAL_ALUMNI_FILTER);
+    const message =
+      added > 0
+        ? `Loaded ${added} site ${added === 1 ? 'alumnus' : 'alumni'}${skipped > 0 ? ` (${skipped} already present)` : ''}.`
+        : `All ${CURRENT_ALUMNI_SEED.length} site alumni are already in the database.`;
+
+    return res.json({
+      success: true,
+      added,
+      skipped,
+      total,
+      message,
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
 module.exports = {
   getAlumni,
   getAlumniById,
@@ -406,4 +448,5 @@ module.exports = {
   toggleAlumniFeatured: setAlumniBooleanFlag('isFeatured'),
   deleteAdminAlumni,
   uploadAdminAlumniImage,
+  seedCurrentAlumni,
 };

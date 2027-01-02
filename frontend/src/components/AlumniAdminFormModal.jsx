@@ -47,9 +47,9 @@ const emptyAlumniForm = {
 };
 
 const fieldClass =
-  'mt-1.5 min-h-[42px] w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 text-[14px] text-[#19378C] outline-none transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:ring-2 focus:ring-[#19378C]/15';
+  'mt-1.5 min-h-[42px] w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-3.5 text-[14px] text-slate-900 outline-none transition-all hover:border-blue-300 focus:border-[#1D4ED8] focus:bg-white focus:ring-4 focus:ring-[#1D4ED8]/10';
 const areaClass =
-  'mt-1.5 w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-[14px] text-[#19378C] outline-none transition-colors hover:border-[#17399D]/50 focus:border-[#19378C] focus:ring-2 focus:ring-[#19378C]/15';
+  'mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition-all hover:border-blue-300 focus:border-[#1D4ED8] focus:bg-white focus:ring-4 focus:ring-[#1D4ED8]/10';
 
 const toFormState = (item) => {
   if (!item) return emptyAlumniForm;
@@ -166,27 +166,28 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 !m-0 overflow-y-auto bg-[#19378C]/55 p-3 font-Registan sm:p-6"
+      className="fixed inset-0 z-50 !m-0 flex items-center justify-center overflow-y-auto bg-slate-900/45 p-3 font-sans backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Edit alumni profile' : 'Create alumni profile'}
     >
-      <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white">
-        <div className="flex items-center justify-between border-b border-[#E5EAF0] px-6 py-4">
-          <h2 className="text-[18px] font-semibold text-[#19378C]">
+      <div className="mx-auto flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lift">
+        <div className="h-1 w-full shrink-0 bg-gradient-to-r from-[#1D4ED8] via-[#E5A538] to-[#16A34A]" />
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-6 py-4">
+          <h2 className="font-display text-[19px] font-bold text-[#1E3A8A]">
             {isEditing ? `Edit Profile · ${item.fullName}` : 'Add Alumni Profile'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5EAF0] bg-white text-[#718096] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-colors hover:border-blue-300 hover:bg-[#EFF6FF] hover:text-[#1E3A8A]"
           >
             <IconX className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="max-h-[82vh] space-y-6 overflow-y-auto p-6">
+        <form onSubmit={handleSubmit} className="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
           {error && (
             <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700">
               {error}
@@ -446,18 +447,18 @@ const AlumniAdminFormModal = ({ token, item, onClose, onSaved, onAuthError }) =>
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 border-t border-[#E5EAF0] pt-4">
+          <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] rounded-xl border border-[#E5EAF0] bg-white px-5 py-2 text-[14px] font-medium text-[#19378C] transition-colors hover:border-[#19378C] hover:text-[#19378C]"
+              className="min-h-[40px] rounded-full border border-slate-200 bg-white px-5 py-2 text-[13.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[40px] rounded-xl bg-[#19378C] px-6 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#17399D] disabled:opacity-50"
+              className="min-h-[40px] rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] px-6 py-2 text-[13.5px] font-semibold text-white shadow-sm transition-all hover:opacity-95 disabled:opacity-50"
             >
               {saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Create Profile'}
             </button>
